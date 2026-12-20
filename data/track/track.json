@@ -1,0 +1,14 @@
+{
+ "length_m": 5828.8,
+ "stations": 2914,
+ "lap_time_s": 162.2,
+ "min_width_m": 7.8,
+ "median_width_m": 10.5,
+ "height_range_m": [
+  -0.0,
+  11.3
+ ],
+ "top_speed_kmh": 129.6,
+ "min_speed_kmh": 84.6,
+ "racing_line_inside_bounds": true
+}

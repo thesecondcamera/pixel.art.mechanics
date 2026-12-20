@@ -1,0 +1,723 @@
+{
+ "logousag": {
+  "size": [
+   256,
+   128
+  ],
+  "design": "board PIXEL KART CHAMPIONSHIP"
+ },
+ "logocinz": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board APEX ESPRESSO"
+ },
+ "ags_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM RED #01"
+ },
+ "dal_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM BLUE #02"
+ },
+ "eur_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM PURPLE #03"
+ },
+ "col_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM ORANGE #04"
+ },
+ "lar_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM YELLOW #05"
+ },
+ "arr_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM GREEN #06"
+ },
+ "zak_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM CYAN #07"
+ },
+ "wil_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM PINK #08"
+ },
+ "ben_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM WHITE #09"
+ },
+ "tyr_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM BLACK #10"
+ },
+ "min_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM SILVER #11"
+ },
+ "lig_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM GOLD #12"
+ },
+ "mar_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM RED #13"
+ },
+ "mcl_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM BLUE #14"
+ },
+ "lotus_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM PURPLE #15"
+ },
+ "ferrari_box": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM ORANGE #16"
+ },
+ "logoagip2": {
+  "size": [
+   256,
+   512
+  ],
+  "design": "vertical banner PIXEL.ART MECHANICS"
+ },
+ "logolancia3": {
+  "size": [
+   1024,
+   128
+  ],
+  "design": "strip 'PIXEL KART CHAMPIONSHIP'"
+ },
+ "logoren2": {
+  "size": [
+   1024,
+   128
+  ],
+  "design": "strip 'COMMENT YOUR COLOR'"
+ },
+ "logosint2": {
+  "size": [
+   1024,
+   128
+  ],
+  "design": "strip 'LIKE  FOLLOW  RACE'"
+ },
+ "logocandy2": {
+  "size": [
+   1024,
+   128
+  ],
+  "design": "strip '@PIXEL.ART.MECHANICS'"
+ },
+ "logococa2": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board CHECKERED CAFE"
+ },
+ "logococa": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board RECRUITMENT KING"
+ },
+ "logofiat": {
+  "size": [
+   1024,
+   128
+  ],
+  "design": "strip 'THE PADDOCK IS GROWING'"
+ },
+ "digit1": {
+  "size": [
+   512,
+   1024
+  ],
+  "design": "timing tower"
+ },
+ "logolancia": {
+  "size": [
+   2048,
+   128
+  ],
+  "design": "strip 'MOST WANTED DRIVER'"
+ },
+ "logotocai": {
+  "size": [
+   512,
+   512
+  ],
+  "design": "picture: secret_prize"
+ },
+ "logocamoz": {
+  "size": [
+   512,
+   512
+  ],
+  "design": "picture: kart_poster"
+ },
+ "logomarl5": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "picture: sunset"
+ },
+ "logoici": {
+  "size": [
+   512,
+   512
+  ],
+  "design": "picture: step_repeat"
+ },
+ "logoansa": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "picture: secret_prize"
+ },
+ "logoachilli": {
+  "size": [
+   512,
+   512
+  ],
+  "design": "picture: secret_prize"
+ },
+ "logosint": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board VOXEL FUEL"
+ },
+ "logopinot": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "board NITRO NONNA"
+ },
+ "logoalfa2": {
+  "size": [
+   512,
+   512
+  ],
+  "design": "picture: kart_poster"
+ },
+ "logoalfa": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board MOST WANTED DRIVER"
+ },
+ "logotami": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board YOUR KART IS WAITING"
+ },
+ "logofires": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "picture: sunset"
+ },
+ "logochamp": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "board LOW-POLY LUBRICANTS"
+ },
+ "logocampa-2": {
+  "size": [
+   1024,
+   512
+  ],
+  "design": "board PALETTE PETROL"
+ },
+ "logocea": {
+  "size": [
+   512,
+   512
+  ],
+  "design": "picture: sunset"
+ },
+ "logofuji": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board COMMENT YOUR COLOR"
+ },
+ "logodigi": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board TURBO TORTELLINO"
+ },
+ "logoperoni": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "picture: kart_poster"
+ },
+ "logogood1": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board DITHER DYNAMICS"
+ },
+ "logosanson": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "board YOUR TEAM IS GETTING BIGGER"
+ },
+ "logoriello": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "board PIXEL.ART MECHANICS"
+ },
+ "logoferr": {
+  "size": [
+   256,
+   512
+  ],
+  "design": "vertical banner VOXEL FUEL"
+ },
+ "logolongines": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board GRIDLOCK GELATO"
+ },
+ "logocandy": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "picture: secret_prize"
+ },
+ "logosanyo": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "board THE PADDOCK IS GROWING"
+ },
+ "logoerg": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "board PIXEL KART CHAMPIONSHIP"
+ },
+ "logomobil": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "board APEX ESPRESSO"
+ },
+ "logoren": {
+  "size": [
+   512,
+   128
+  ],
+  "design": "board CHECKERED CAFE"
+ },
+ "logoricard": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "picture: sunset"
+ },
+ "victorywall": {
+  "size": [
+   512,
+   512
+  ],
+  "design": "podium step-and-repeat PKC"
+ },
+ "logolanc2": {
+  "size": [
+   256,
+   1024
+  ],
+  "design": "vertical banner KERB APPEAL RACING TYRES"
+ },
+ "logoq8": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board ARE YOU A RACER?"
+ },
+ "logofiamm": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board VOXEL FUEL"
+ },
+ "logoshell": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board NITRO NONNA"
+ },
+ "logopirel": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board MOST WANTED DRIVER"
+ },
+ "logobosch": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "picture: kart_poster"
+ },
+ "logomafra": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board 8-BIT BRAKES"
+ },
+ "logocastr": {
+  "size": [
+   256,
+   2048
+  ],
+  "design": "vertical banner CHECKERED CAFE"
+ },
+ "logomarl3": {
+  "size": [
+   1024,
+   512
+  ],
+  "design": "picture: step_repeat"
+ },
+ "logoshell2": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board LOW-POLY LUBRICANTS"
+ },
+ "logoagip": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board PALETTE PETROL"
+ },
+ "logomomo": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board COMMENT YOUR COLOR"
+ },
+ "logofina": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "picture: secret_prize"
+ },
+ "logomaga": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "board KERB APPEAL RACING TYRES"
+ },
+ "pbox17": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM YELLOW #17"
+ },
+ "pbox16": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM GREEN #18"
+ },
+ "pbox15": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM CYAN #19"
+ },
+ "pbox14": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM PINK #20"
+ },
+ "pbox13": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM WHITE #21"
+ },
+ "pbox12": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM BLACK #22"
+ },
+ "pbox11": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM SILVER #23"
+ },
+ "pbox10": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM GOLD #24"
+ },
+ "pbox09": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM RED #25"
+ },
+ "pbox08": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM BLUE #26"
+ },
+ "pbox07": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM PURPLE #27"
+ },
+ "pbox06": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM ORANGE #28"
+ },
+ "pbox05": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM YELLOW #29"
+ },
+ "pbox04": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM GREEN #30"
+ },
+ "pbox03": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM CYAN #31"
+ },
+ "pbox02": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM PINK #32"
+ },
+ "pbox01": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM WHITE #33"
+ },
+ "pbox00": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "garage board TEAM BLACK #34"
+ },
+ "grdr_can": {
+  "size": [
+   1024,
+   128
+  ],
+  "design": "strip 'PIXEL KART CHAMPIONSHIP'"
+ },
+ "grdr_mafra": {
+  "size": [
+   2048,
+   256
+  ],
+  "design": "strip 'COMMENT YOUR COLOR'"
+ },
+ "logocitro": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board DITHER DYNAMICS"
+ },
+ "logoesso": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board YOUR TEAM IS GETTING BIGGER"
+ },
+ "logoilford": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board PIXEL.ART MECHANICS"
+ },
+ "logoip": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "picture: sunset"
+ },
+ "grdr_ip": {
+  "size": [
+   1024,
+   128
+  ],
+  "design": "strip 'LIKE  FOLLOW  RACE'"
+ },
+ "grdr_q8": {
+  "size": [
+   1024,
+   128
+  ],
+  "design": "strip '@PIXEL.ART.MECHANICS'"
+ },
+ "logoenichem": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board SLIPSTREAM SODA"
+ },
+ "logomarl4": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "picture: secret_prize"
+ },
+ "logobrembo": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board THE PADDOCK IS GROWING"
+ },
+ "logoferodo": {
+  "size": [
+   1024,
+   256
+  ],
+  "design": "board PIXEL KART CHAMPIONSHIP"
+ },
+ "rmbl1": {
+  "size": [
+   512,
+   256
+  ],
+  "design": "kerb red/white blocks (left half)"
+ }
+}

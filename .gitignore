@@ -1,0 +1,23 @@
+# Source assets: large, and the circuit's licence is unconfirmed. Never commit or publish.
+assets_raw/
+*.glb
+*.zip
+# Render and cache output
+renders/
+cache/
+*.exr
+__pycache__/
+.venv/
+.env
+secrets/
+# derived, large, reproducible from the circuit GLB via pkc_sim/build_masks.py
+data/track/masks.npz
+data/blend/
+renders/
+
+# Public repository: keep these local
+config/*.local.yaml
+# owner's music track: licence to confirm before publishing
+assets/audio/music/
+# frames from third-party reference Reels
+docs/img/ref_*

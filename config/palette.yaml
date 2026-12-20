@@ -1,0 +1,28 @@
+# Championship colour system. Kart colours are what participants pick in comments.
+# aliases/emoji are used by the comment parser (Phase 8); ramp is used by the pixel post-processor (Phase 5).
+kart_colors:
+  red:    {hex: "#E8333A", metallic: 0.0, aliases: [red, rosso, rossa], emoji: ["🔴", "❤️", "♥️"]}
+  blue:   {hex: "#2F6BFF", metallic: 0.0, aliases: [blue, blu], emoji: ["🔵", "💙"]}
+  purple: {hex: "#8B3CFF", metallic: 0.0, aliases: [purple, violet, viola], emoji: ["🟣", "💜"]}
+  orange: {hex: "#FF8A1F", metallic: 0.0, aliases: [orange, arancione, arancio], emoji: ["🟠", "🧡"]}
+  yellow: {hex: "#FFD93B", metallic: 0.0, aliases: [yellow, giallo, gialla], emoji: ["🟡", "💛"]}
+  green:  {hex: "#2FCB5A", metallic: 0.0, aliases: [green, verde], emoji: ["🟢", "💚"]}
+  cyan:   {hex: "#2FE0F0", metallic: 0.0, aliases: [cyan, aqua, turquoise, ciano, azzurro, azzurra], emoji: ["🩵"]}
+  pink:   {hex: "#FF5FB2", metallic: 0.0, aliases: [pink, rosa], emoji: ["🩷", "🌸"]}
+  white:  {hex: "#F4F4F0", metallic: 0.0, aliases: [white, bianco, bianca], emoji: ["⚪", "🤍"]}
+  black:  {hex: "#1A1A22", metallic: 0.0, aliases: [black, nero, nera], emoji: ["⚫", "🖤"]}
+  silver: {hex: "#AEB6C2", metallic: 0.9, aliases: [silver, argento], emoji: ["🩶"]}
+  gold:   {hex: "#E0A82E", metallic: 0.9, aliases: [gold, oro], emoji: ["🥇", "🏆"]}
+
+# Brand / scene colours (Ref A inspired, golden hour)
+brand:
+  navy:   "#0B1030"
+  ink:    "#040918"
+  indigo: "#26205A"
+  violet: "#5B2BB0"
+  orange: "#FF8A1F"
+  gold:   "#E0A82E"
+  cyan:   "#2FE0F0"
+  pink:   "#FF5FB2"
+  cream:  "#F4F0E0"
+  red:    "#E8333A"

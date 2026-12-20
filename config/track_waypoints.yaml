@@ -1,0 +1,19 @@
+# Guide points for centreline extraction, world metres (X, Z), in racing order (clockwise).
+# Only need to sit on the correct branch where the asphalt network forks (junior loop, paddock, access roads);
+# each is snapped to the widest nearby drivable pixel before path search.
+start_finish: [150, 262]      # start/finish line on the pit straight (refined after extraction)
+waypoints:
+  - [700, 258]     # pit straight, after Parabolica exit
+  - [150, 262]     # start/finish
+  - [-300, 270]    # approach to 1st chicane
+  - [-640, 284]    # after 1st chicane
+  - [-940, 200]    # Curva Grande
+  - [-1060, -50]   # run to Roggia
+  - [-1210, -600]  # after Roggia
+  - [-1230, -790]  # Lesmo 1
+  - [-1000, -820]  # Lesmo 2
+  - [-460, -250]   # Serraglio, under the oval bridge
+  - [-180, -60]    # Ascari
+  - [300, 4]       # back straight
+  - [800, 6]       # back straight end
+  - [1020, 90]     # Parabolica

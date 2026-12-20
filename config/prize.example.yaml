@@ -1,0 +1,6 @@
+# Copy to config/prize.local.yaml (git-ignored) and fill in. The public repo never contains the real prize.
+episode: 1
+public_title: "SECRET PRIZE"
+private_description: "<what the winner gets>"
+delivery: "<how it is delivered>"
+legal_note: "<review notes>"
