@@ -44,3 +44,12 @@
 | 11 | Prize delivery | Owner delivers the prize manually | No integration; the system only reports the winner |
 | 12 | Rules | **State the rules in the Reel** | On-screen rule card in the call-to-action section + the same text in the caption |
 | 13 | Launch | **In a few days** | Trailer-first schedule: look-dev → trailer animation + animatic → graphics/audio → overnight render → QA. The registration app follows in parallel; comments are read retroactively, so nobody who comments early is lost |
+
+## 2026-12-20: Owner answers, third round
+| Topic | Decision | Consequence in the build |
+|---|---|---|
+| Voice | **Kokoro `am_fenrir`** (the mixed demo) | Used for all VO lines |
+| First line | Owner wants **"Are you a racist?"** (pun on race) instead of "Are you a racer?" | Both versions produced (`renders/audio/vo_tests/hook_mix_fenrir_racist.mp3` / `_racer.mp3`). Flagged: out of context the line can read as an accusation and attract reports on Instagram; owner's call |
+| Rights | Music, reference Reels and logo are the owner's own creations | Music track and reference frames are kept in the (public) repository. The prize stays private (`config/prize.local.yaml`) so it remains a secret |
+| Karts | **A kart exists on track only if someone claims it**: one comment = one kart | No unclaimed or placeholder karts in races. One kart per account (a later comment changes the colour, it does not add a kart) unless the owner says otherwise. Trailer scenes with many karts: treatment to confirm |
+| Registration app | Runs on the owner's **Windows** computer | Windows packaging (one-click start), local database |

@@ -17,7 +17,3 @@ renders/
 
 # Public repository: keep these local
 config/*.local.yaml
-# owner's music track: licence to confirm before publishing
-assets/audio/music/
-# frames from third-party reference Reels
-docs/img/ref_*

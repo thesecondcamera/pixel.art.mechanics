@@ -138,7 +138,7 @@ Visible wing height as the camera rises behind the kart: 5 cm at 0°, 8 cm at 15
   - The palette maps shadows into Ref A's indigo/purple and highlights into orange/gold. That keeps Ref A's colour identity and satisfies the sunlight requirement.
   - The secret-prize scene stays dark and void-like.
 
-*(Reference frames kept out of this public repository: third-party content.)*
+![ref A](img/ref_A_style_contact_sheet.png)
 
 ---
 
