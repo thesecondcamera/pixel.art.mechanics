@@ -73,6 +73,14 @@ def test_example_handles_can_never_be_real_accounts(cfg):
         assert c.lower() in pal
 
 
+def test_demo_buttons_are_spoken_on_the_tap(cfg):
+    ev = cfg["events"]
+    parts = next(ln for ln in cfg["voice"]["lines"] if ln["id"] == "L08")["parts"]
+    word = {p["text"].strip("!.").lower(): p["t"] for p in parts}
+    for w, k in (("comment", "click_post"), ("follow", "click_follow"), ("like", "click_like")):
+        assert 0.0 < ev[k] - word[w] < 0.35, w          # the word starts just before its tap
+
+
 def test_music_window_fits_the_track(cfg):
     m = cfg["music"]
     assert m["start"] + cfg["duration"] < 174.4              # Final_Lap_Triumphs.mp3 is 174.4 s long

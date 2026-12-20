@@ -87,3 +87,9 @@
 | Camera shake | **The constant shake looked unnatural and confusing** | No constant shake. Only 3 impacts (prize, drop, landing), 2–4 px, settling in ~0.3 s |
 | How to get a kart | **More intuitive**: a cursor on a mock social post, the colour typed typewriter-style in the comment and posted, then FOLLOW and LIKE, then the kart comes from above | New scene S05 "HOW IT WORKS" (`pkc_trailer/phone.py`): generic pixel social-post layout in the project's colours (no third-party logo or interface art), EXAMPLE label, step pills 1 COMMENT · 2 FOLLOW · 3 LIKE |
 | Sound | (added) | First pass of procedural sound effects (`pkc_audio/sfx.py`): engine, impacts, taps, typing, pops, beam, landings, beeps |
+
+## 2026-12-20: Owner answers, sixth round
+| Topic | Decision | Consequence in the build |
+|---|---|---|
+| Animatic v2 | **Approved**, including the phone scene | Next: M4 animation |
+| Button voice | The voice says **"Comment!" on POST, "Follow!" on FOLLOW, "Like!" on the heart** | Three voice pieces in L08, placed so the stressed syllable lands on each tap (measured on the mix: within ±0.04 s); a test keeps each word just before its tap |

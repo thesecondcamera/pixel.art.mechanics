@@ -32,7 +32,12 @@ voice:
       parts:
         - {t: 12.75,  text: "But this track...", speed: 0.9}
         - {t: 14.046, text: "is empty.", speed: 0.9}   # on the bar line, after a held breath
-    - {id: L08, t: 15.52, text: "Here's how it works."}  # over the phone demo
+    - id: L08                                        # over the phone demo: each button has its word,
+      parts:                                         # the stressed syllable lands on the tap
+        - {t: 15.52,  text: "Here's how it works."}
+        - {t: 17.335, text: "Comment!"}              # POST tap 17.575 (stress +0.24 s)
+        - {t: 18.39,  text: "Follow!"}               # FOLLOW tap 18.634
+        - {t: 19.55,  text: "Like!"}                 # heart tap 19.692 (vowel peak ~+0.14 s)
     - {id: L09, t: 21.55, text: "Every follower gets their own kart.", speed: 1.0}
     - id: L10
       parts:
