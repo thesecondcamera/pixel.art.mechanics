@@ -22,6 +22,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from pkc_trailer import overlays as ov  # noqa: E402
+from pkc_trailer.phone import PhoneDemo  # noqa: E402
 
 SB = os.path.join(ROOT, "renders/trailer/storyboard")
 OUT = os.path.join(ROOT, "renders/trailer")
@@ -65,11 +66,9 @@ def edit(cfg):
         st = sh["still"]
         if isinstance(st, str):
             segs.append((sh["t0"], sh["t1"], st, sh))
-        elif sh["id"] == "S05":
-            # the first comment pops over the still-empty track, the kart falls on the bar, lands a beat later
-            segs += [(sh["t0"], ev["kart_drop"], "empty_straight", sh),
-                     (ev["kart_drop"], ev["kart_land"], st[0], sh),
-                     (ev["kart_land"], sh["t1"], st[1], sh)]
+        elif sh["kind"] == "drop":
+            # the kart falls on the bar and lands a beat later: cut to the wing on the impact
+            segs += [(sh["t0"], ev["kart_land"], st[0], sh), (ev["kart_land"], sh["t1"], st[1], sh)]
         else:
             cuts = [b for b in bars if sh["t0"] - 1e-3 <= b <= sh["t1"] + 1e-3]
             if len(cuts) != len(st) + 1:
@@ -80,17 +79,13 @@ def edit(cfg):
 
 # ------------------------------------------------------------------------------------- camera fx
 def shake_events(cfg):
-    """(t, amplitude px, decay s, frequency Hz): physical kicks that ring down, not random noise."""
-    ev, bars = cfg["events"], cfg["music"]["bars"]
-    out = [(ev["prize_hit"], 3.0, 0.25, 9.0), (ev["drop"], 5.0, 0.35, 11.0), (ev["kart_land"], 7.0, 0.30, 13.0)]
-    f0, f1 = ev["flood"]
-    beat = 60.0 / cfg["music"]["bpm"]
-    out += [(t, 1.5, 0.12, 12.0) for t in np.arange(f0 + beat, f1 - 0.05, beat)]   # karts landing on the beat
-    out += [(t, 2.0, 0.18, 10.0) for t in ev["lights"]]
-    return out
+    """(t, amplitude px, decay s, frequency Hz): only real impacts kick the camera, and it settles fast.
+    No constant shake: on a pixel grid any rumble reads as the whole picture jittering."""
+    ev = cfg["events"]
+    return [(ev["prize_hit"], 2.0, 0.12, 10.0), (ev["drop"], 3.0, 0.15, 11.0), (ev["kart_land"], 4.0, 0.15, 12.0)]
 
 
-def shake(t, kicks, seg):
+def shake(t, kicks, seg=None):
     dx = dy = 0.0
     for (t0, a, tau, f) in kicks:
         if 0 <= t - t0 < 5 * tau:
@@ -98,9 +93,6 @@ def shake(t, kicks, seg):
             env = a * math.exp(-u / tau)
             dx += env * math.sin(2 * math.pi * f * u)
             dy += env * 0.7 * math.cos(2 * math.pi * f * 1.3 * u)
-    if seg[3]["id"] == "S07":           # speed rumble in the race shots: two detuned low sines, 1 px
-        dx += 0.8 * math.sin(2 * math.pi * 7.3 * t) + 0.4 * math.sin(2 * math.pi * 17.1 * t)
-        dy += 0.9 * math.sin(2 * math.pi * 9.7 * t + 1.0)
     return int(round(dx)), int(round(dy))
 
 
@@ -143,6 +135,9 @@ class Overlays:
         # race order (pid) before / after the overtake: your-name takes the lead from your-rival
         self.order0 = [3, 1, 4, 2, 6, 5]
         self.order1 = [1, 3, 4, 2, 6, 5]
+        u, c = self.drivers[0]
+        others = [(self.drivers[k][0], self.drivers[k][1], self.pal[self.drivers[k][1]]) for k in (2, 3, 1)]
+        self.phone = PhoneDemo(self.ev, stills["reveal_aerial"].img, u, c, self.pal[c], others)
 
     def hexof(self, pid):
         return self.pal[self.drivers[pid - 1][1]]
@@ -152,23 +147,35 @@ class Overlays:
 
     def draw(self, im, t, seg):
         ev, sh, still = self.ev, seg[3], seg[2]
-        sid = sh["id"]
-        if sid == "S02":
+        kind = sh["kind"]
+        if kind == "prize":
             ov.secret_prize(im, t - ev["prize_hit"], self.prize_bg, self.st["prize"].anchors["prize"],
                             title_at=ev["prize_title"] - ev["prize_hit"],
                             question_at=ev["prize_question"] - ev["prize_hit"])
-        elif sid == "S03":
+        elif kind == "reveal":
             ov.title(im, t - ev["drop"])
-        elif sid == "S04":
+        elif kind == "empty":
             ov.drivers_counter(im, 0, t, blink=True)
-        elif sid == "S05":
+        elif kind == "tutorial":
+            self.tutorial(im, t)
+        elif kind == "drop":
             self.kart_drop(im, t, still)
-        elif sid == "S06":
+        elif kind == "flood":
             self.flood(im, t)
-        elif sid == "S07":
-            self.race(im, t, still)
-        elif sid == "S08":
+        elif kind == "race":
+            self.race(im, t, still, sh["t0"])
+        elif kind == "cta":
             self.cta(im, t)
+
+    def tutorial(self, im, t):
+        ev = self.ev
+        if t >= ev["phone_out"] + 0.2:          # the sky opens: the beam builds up before the kart falls
+            s = self.st["drop_air"]; a = s.anchors["kart:1"]
+            k = min(1.0, (t - ev["phone_out"] - 0.2) / max(ev["kart_drop"] - ev["phone_out"] - 0.2, 1e-3))
+            ov.beam(im, t, (a[0], 40 + 160 * k, a[2]), self.st["empty_straight"].depth, a[2], strength=0.3 + 0.5 * k)
+        self.phone.draw(im, t)
+        if t >= ev["phone_out"]:                 # the step pills leave with the phone; the counter is back
+            ov.drivers_counter(im, 0, t, blink=False)
 
     def kart_drop(self, im, t, still):
         ev = self.ev
@@ -177,10 +184,7 @@ class Overlays:
         if still == "drop_air":
             s = self.st["drop_air"]; a = s.anchors["kart:1"]
             ov.beam(im, t - ev["kart_drop"], a, s.depth, a[2])
-        if not landed:
-            ticks = [x - ev["first_comment"] for x in ev["first_ticks"]]
-            ov.comment_card(im, t - ev["first_comment"], u, c, self.pal[c], ticks=ticks, y=392)
-        ov.drivers_counter(im, 1 if landed else 0, t, blink=not landed)
+        ov.drivers_counter(im, 1 if landed else 0, t)
         if landed:
             ov.kart_assigned(im, t - ev["kart_land"], u, self.pal[c], number=1, x=14, y=446)
 
@@ -195,16 +199,16 @@ class Overlays:
             ov.comment_card(im, t - self.arrivals[k], u, c, self.pal[c], y=y, compact=True,
                             alpha=1.0 if j < 3 else 0.55)
 
-    def race(self, im, t, still):
+    def race(self, im, t, still, t0):
         ev = self.ev
         order = self.order1 if t >= ev["overtake"] else self.order0
         q = math.floor(t * 4) / 4                       # the timing tower ticks four times a second
         rows = []
         for i, pid in enumerate(order):
-            gap = "LEADER" if i == 0 else f"+{0.18 + 0.37 * i + 0.011 * i * (q - 28.0):.3f}"
+            gap = "LEADER" if i == 0 else f"+{0.18 + 0.37 * i + 0.011 * i * (q - t0):.3f}"
             rows.append((self.name(pid), self.hexof(pid), gap))
         changed = {self.name(1)} if 0 <= t - ev["overtake"] < 1.5 else None
-        ov.leaderboard(im, t - 28.144, rows, lap="LAP 1/5", changed=changed)
+        ov.leaderboard(im, t - t0, rows, lap="LAP 1/5", changed=changed)
         if still == "race_overtake":                      # floating tags only in the wide shots:
             self.tags(im, self.st[still], max_depth=12.0)  # the two rivals of the overtake
         elif still == "race_corner":
@@ -272,7 +276,7 @@ def main():
     fps = int(os.environ.get("PKC_FPS", 30))
     save_stills = os.environ.get("PKC_STILLS") == "1"
     segs = edit(cfg)
-    stills = {n: Still(n) for n in {s[2] for s in segs}}
+    stills = {n: Still(n) for n in {s[2] for s in segs} | {"drop_air", "reveal_aerial", "empty_straight", "prize"}}
     ovl = Overlays(cfg, stills)
     kicks = shake_events(cfg)
     dur = cfg["duration"]

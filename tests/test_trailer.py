@@ -32,7 +32,7 @@ def test_animatic_edit_is_contiguous(cfg):
     assert segs[0][0] == 0 and segs[-1][1] == pytest.approx(cfg["duration"])
     for a, b in zip(segs, segs[1:]):
         assert a[1] == pytest.approx(b[0]) and a[1] > a[0]
-    race = [s for s in segs if s[3]["id"] == "S07"]
+    race = [s for s in segs if s[3]["kind"] == "race"]
     assert len(race) == 6
     bars = cfg["music"]["bars"]
     assert all(min(abs(s[0] - b) for b in bars) < 1e-6 for s in race)     # race cuts on bar lines
@@ -40,8 +40,16 @@ def test_animatic_edit_is_contiguous(cfg):
 
 def test_events_are_ordered_and_inside_their_shots(cfg):
     ev = cfg["events"]
+    shot = {s["kind"]: s for s in cfg["shots"]}
     assert list(ev["lights"]) == sorted(ev["lights"])
-    assert ev["first_comment"] < ev["kart_drop"] < ev["kart_land"]
+    demo = [ev["phone_in"], ev["click_field"], *ev["type_keys"], ev["click_post"], ev["click_follow"],
+            ev["click_like"], ev["phone_out"]]
+    assert demo == sorted(demo)                              # comment -> post -> follow -> like -> phone away
+    assert shot["tutorial"]["t0"] <= ev["phone_in"] and ev["phone_out"] < shot["tutorial"]["t1"]
+    assert ev["kart_drop"] == pytest.approx(shot["drop"]["t0"]) and ev["kart_drop"] < ev["kart_land"]
+    assert shot["reveal"]["t0"] == pytest.approx(ev["drop"])
+    bars = cfg["music"]["bars"]
+    assert min(abs(ev["drop"] - b) for b in bars) < 1e-6     # the music drop is on a bar line
     assert ev["rules_in"] < ev["rules_ticks"][0] and ev["rules_out"] <= ev["end_card"] < cfg["duration"]
     assert len(ev["rules_ticks"]) == len(cfg["rules_card"]["steps"])
 
@@ -63,6 +71,32 @@ def test_example_handles_can_never_be_real_accounts(cfg):
         assert c in pal
     for c in cfg["rules_card"]["colors"]:
         assert c.lower() in pal
+
+
+def test_music_window_fits_the_track(cfg):
+    m = cfg["music"]
+    assert m["start"] + cfg["duration"] < 174.4              # Final_Lap_Triumphs.mp3 is 174.4 s long
+    bar = 4 * 60.0 / m["bpm"]
+    assert all(abs((b - a) - bar) < 0.002 for a, b in zip(m["bars"], m["bars"][1:]))
+
+
+def test_phone_demo_draws_every_step(cfg):
+    from pkc_trailer.phone import PhoneDemo, PX, PY, PW, PH
+    ev, pal = cfg["events"], cfg["palette_hex"]
+    demo = PhoneDemo(ev, Image.new("RGBA", (360, 640), (40, 60, 40, 255)), "your-name", "red", pal["red"],
+                     [("your-rival", "gold", pal["gold"])])
+    assert PX >= ov.SAFE["left"] and PX + PW <= ov.SAFE["right"] and PY + PH <= ov.SAFE["bottom"]
+    frames = []
+    for t in (ev["phone_in"] + 0.5, ev["type_keys"][-1] + 0.05, ev["click_post"] + 0.3, ev["click_like"] + 0.2):
+        im = Image.new("RGBA", (360, 640), (0, 0, 0, 255))
+        demo.draw(im, t)
+        frames.append(np.asarray(im)[PY:PY + PH, PX:PX + PW, :3].astype(int))
+    for a, b in zip(frames, frames[1:]):
+        assert np.abs(a - b).sum() > 0                       # each step changes the phone
+    # the cursor reaches every button before its click
+    for tc, (x, y) in demo.targets():
+        cx, cy = demo.cursor_pos(tc)
+        assert abs(cx - x) < 1.5 and abs(cy - y) < 1.5
 
 
 def test_overlays_draw_inside_the_frame(cfg):

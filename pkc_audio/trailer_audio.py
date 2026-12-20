@@ -4,7 +4,7 @@
 
 Outputs renders/trailer/audio/: lines/Lxx.wav (raw TTS), vo.wav (processed, -16 LUFS), music.wav (edit),
 trailer_mix.wav (48 kHz stereo, -14 LUFS, true peak -1 dB) + trailer_mix.mp3, timing.json (line ends,
-overlap warnings). Sound effects are added in M4 (pkc_audio/sfx.py).
+overlap warnings). Procedural sound effects come from pkc_audio/sfx.py (sfx.wav), mixed in here.
 """
 from __future__ import annotations
 import json
@@ -19,6 +19,7 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from pkc_audio.vo_kokoro import SR, say  # noqa: E402
+from pkc_audio import sfx  # noqa: E402
 
 OUT = os.path.join(ROOT, "renders/trailer/audio")
 VO_CHAIN = ("highpass=f=90,equalizer=f=180:t=q:w=1.0:g=3,equalizer=f=3200:t=q:w=1.2:g=4,"
@@ -98,11 +99,13 @@ def mix(cfg):
     fc = ("[0:a]aformat=sample_rates=48000:channel_layouts=stereo[m];"
           "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad[v];[v]asplit=2[v1][v2];"
           "[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.6[w];"
+          "[3:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.85,apad[x];"
           "[m][v1]sidechaincompress=threshold=0.035:ratio=6:attack=12:release=320[md];"
-          f"[md][v2][w]amix=inputs=3:duration=first:normalize=0,atrim=0:{dur}[out]")
+          f"[md][v2][w][x]amix=inputs=4:duration=first:normalize=0,alimiter=limit=0.6:attack=2:release=60:level=false,"
+          f"atrim=0:{dur}[out]")
     pre = os.path.join(OUT, "mix_pre.wav")
     ff("-i", os.path.join(OUT, "music.wav"), "-i", os.path.join(OUT, "vo.wav"), "-i", os.path.join(OUT, "wind.wav"),
-       "-filter_complex", fc, "-map", "[out]", pre)
+       "-i", os.path.join(OUT, "sfx.wav"), "-filter_complex", fc, "-map", "[out]", pre)
     js = loudnorm_2pass(pre, os.path.join(OUT, "trailer_mix.wav"), I=-14.0, TP=-1.0, LRA=11.0)
     ff("-i", os.path.join(OUT, "trailer_mix.wav"), "-codec:a", "libmp3lame", "-b:a", "256k",
        os.path.join(OUT, "trailer_mix.mp3"))
@@ -115,6 +118,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     timing, warnings = build_vo(cfg)
     build_music(cfg)
+    sfx.main()
     loud = mix(cfg)
     with open(os.path.join(OUT, "timing.json"), "w") as f:
         json.dump({"lines": timing, "warnings": warnings, "mix_input_loudness": loud}, f, indent=1)

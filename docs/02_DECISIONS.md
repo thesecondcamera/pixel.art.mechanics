@@ -77,3 +77,13 @@
 | One timeline | Shots, voice, events and bars all in `config/trailer.yaml` | Picture, graphics and sound effects move together when a time changes |
 | Unclaimed karts in the trailer | The trailer only shows the 29 EXAMPLE karts that "dropped" from example comments; the grid has one empty glowing slot, "YOUR SLOT" | Consistent with "a kart exists only if someone claims it" |
 | Rules card | 1. LIKE · 2. FOLLOW · 3. COMMENT + the 12 colours + ANY LANGUAGE WORKS · 1 ACCOUNT = 1 KART · YOUR FIRST COLOR IS FINAL · RACE 1 WINNER: SECRET PRIZE | Owner: "state the rules in the reel"; same text for the caption |
+
+## 2026-12-20: Owner answers, fifth round (animatic review)
+| Topic | Decision | Consequence in the build |
+|---|---|---|
+| Timing | Good, except **hook and prize scene too long** | Music starts 3 bars later: the drop moves from 12.61 s to 8.40 s (intro 12.6 s → 8.4 s); voice lines tightened. The 3 bars go to the new "how it works" scene, total still 45.1 s |
+| Hook | A parked kart "without sense" is not liked (fine for a demo) | M4: the hook kart comes alive: engine start, revs, wheelspin, smoke, launch past the camera |
+| Karts standing still | Expected at animatic stage | M4 animation |
+| Camera shake | **The constant shake looked unnatural and confusing** | No constant shake. Only 3 impacts (prize, drop, landing), 2–4 px, settling in ~0.3 s |
+| How to get a kart | **More intuitive**: a cursor on a mock social post, the colour typed typewriter-style in the comment and posted, then FOLLOW and LIKE, then the kart comes from above | New scene S05 "HOW IT WORKS" (`pkc_trailer/phone.py`): generic pixel social-post layout in the project's colours (no third-party logo or interface art), EXAMPLE label, step pills 1 COMMENT · 2 FOLLOW · 3 LIKE |
+| Sound | (added) | First pass of procedural sound effects (`pkc_audio/sfx.py`): engine, impacts, taps, typing, pops, beam, landings, beeps |

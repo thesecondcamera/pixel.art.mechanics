@@ -34,9 +34,9 @@ Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `mon
 | Look-dev | `.venv/bin/python -I pkc_render/lookdev.py` (`PKC_POST_ONLY=1` to re-run only the look) | `renders/lookdev/` + sheets |
 | Motion test | `.venv/bin/python -I pkc_render/motion_test.py` | `renders/motion_test/*.mp4` |
 | Trailer stills | `.venv/bin/python -I pkc_render/storyboard.py` (`PKC_FRAMES=a,b` for some) | `renders/trailer/storyboard/` |
-| Trailer audio | `.venv/bin/python -I pkc_audio/trailer_audio.py` | `renders/trailer/audio/trailer_mix.wav` + `timing.json` |
+| Trailer audio | `.venv/bin/python -I pkc_audio/trailer_audio.py` (voice, music, sound effects, mix) | `renders/trailer/audio/trailer_mix.wav` + `timing.json` |
 | Animatic | `.venv/bin/python -I pkc_trailer/animatic.py` | `renders/trailer/animatic.mp4` |
-| Tests | `.venv/bin/python -m pytest -q tests` | 40 tests |
+| Tests | `.venv/bin/python -m pytest -q tests` | 42 tests |
 
 ## Code map
 | Package | Role |
@@ -45,8 +45,8 @@ Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `mon
 | `pkc_sim/` | track extraction; later the race simulator (no Blender) |
 | `pkc_render/` | Blender: circuit, lighting, kart template/factory, decals, tags, render passes, look-dev and test renders |
 | `pkc_look/` | pixel-art post-process: OKLab colour, palettes/ramps, grading, sky, dithering (no Blender) |
-| `pkc_audio/` | voice-over (Kokoro TTS), trailer music edit and mix |
-| `pkc_trailer/` | trailer graphics (pixel broadcast overlays) and the animatic |
+| `pkc_audio/` | voice-over (Kokoro TTS), procedural sound effects, trailer music edit and mix |
+| `pkc_trailer/` | trailer graphics (pixel broadcast overlays, "how it works" phone demo) and the animatic |
 | `config/` | kart colour palette, look (`look.yaml`), trailer timeline (`trailer.yaml`), track waypoints |
 | `tools/` | audit and contact-sheet scripts |
 
