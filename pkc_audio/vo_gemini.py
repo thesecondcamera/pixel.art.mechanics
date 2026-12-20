@@ -83,10 +83,17 @@ def pieces(cfg):
     return out
 
 
+_client = None
+
+
 def client():
-    from google import genai
-    # the proxy replaces this placeholder with the key saved for generativelanguage.googleapis.com
-    return genai.Client(api_key=os.environ.get("GEMINI_API_KEY", "set-by-the-session-proxy"))
+    """One client for the whole run (a temporary one is closed before its request is sent)."""
+    global _client
+    if _client is None:
+        from google import genai
+        # the proxy replaces this placeholder with the key saved for generativelanguage.googleapis.com
+        _client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY", "set-by-the-session-proxy"))
+    return _client
 
 
 def synth(items, voice, retries=3):
@@ -98,7 +105,7 @@ def synth(items, voice, retries=3):
                     "annotations": [{"type": "speech_metadata", "style": f"{PROFILE}\nTHIS LINE: {note}"}]})
     for attempt in range(retries):
         try:
-            r = client().interactions.create(model=MODEL, input=inp, response_format={"type": "audio"},
+            r = client().interactions.create(model=MODEL, api_version="v1beta", input=inp, response_format={"type": "audio"},
                                              generation_config={"speech_config": [{"voice": voice}]})
             raw = base64.b64decode(r.output_audio.data)
             if raw[:4] == b"RIFF":
