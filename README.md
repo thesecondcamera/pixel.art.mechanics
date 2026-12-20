@@ -16,7 +16,7 @@ animatic). Next: M4 trailer animation, sound effects, overnight render.
 
 ## Setup
 ```
-python3 -m venv .venv && .venv/bin/pip install bpy==5.3.1 numpy scipy scikit-image pillow pyyaml pygltflib pytest OpenEXR librosa soundfile kokoro-onnx
+python3 -m venv .venv && .venv/bin/pip install bpy==5.3.1 numpy scipy scikit-image pillow pyyaml pygltflib pytest OpenEXR librosa soundfile kokoro-onnx "google-genai>=2.24.0"
 # Eevee/headless GL only: apt-get install libegl1 libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers libvulkan1
 ```
 Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `monza/textures/`, `kart/modular_go-kart.glb`.
@@ -36,7 +36,8 @@ Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `mon
 | Trailer stills | `.venv/bin/python -I pkc_render/storyboard.py` (`PKC_FRAMES=a,b` for some) | `renders/trailer/storyboard/` |
 | Trailer audio | `.venv/bin/python -I pkc_audio/trailer_audio.py` (voice, music, sound effects, mix) | `renders/trailer/audio/trailer_mix.wav` + `timing.json` |
 | Animatic | `.venv/bin/python -I pkc_trailer/animatic.py` | `renders/trailer/animatic.mp4` |
-| Tests | `.venv/bin/python -m pytest -q tests` | 42 tests |
+| Voice casting (Gemini) | `.venv/bin/python -I pkc_audio/vo_gemini.py audition Fenrir Algenib Puck Orus` | `renders/audio/vo_tests/gemini_audition_*.wav` |
+| Tests | `.venv/bin/python -m pytest -q tests` | 45 tests |
 
 ## Code map
 | Package | Role |
@@ -45,7 +46,7 @@ Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `mon
 | `pkc_sim/` | track extraction; later the race simulator (no Blender) |
 | `pkc_render/` | Blender: circuit, lighting, kart template/factory, decals, tags, render passes, look-dev and test renders |
 | `pkc_look/` | pixel-art post-process: OKLab colour, palettes/ramps, grading, sky, dithering (no Blender) |
-| `pkc_audio/` | voice-over (Kokoro TTS), procedural sound effects, trailer music edit and mix |
+| `pkc_audio/` | voice-over (Kokoro offline, or directed Gemini TTS), procedural sound effects, trailer music edit and mix |
 | `pkc_trailer/` | trailer graphics (pixel broadcast overlays, "how it works" phone demo) and the animatic |
 | `config/` | kart colour palette, look (`look.yaml`), trailer timeline (`trailer.yaml`), track waypoints |
 | `tools/` | audit and contact-sheet scripts |

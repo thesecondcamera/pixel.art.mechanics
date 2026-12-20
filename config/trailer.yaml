@@ -12,8 +12,9 @@ music:
   bars: [1.342, 2.754, 4.165, 5.577, 6.988, 8.400, 9.812, 11.223, 12.635, 14.046, 15.458, 16.869, 18.281, 19.692, 21.104, 22.515, 23.927, 25.338, 26.750, 28.161, 29.573, 30.984, 32.396, 33.807, 35.219, 36.630, 38.042, 39.453, 40.865, 42.276, 43.688, 45.100]
 
 voice:
-  engine: kokoro
-  voice: am_fenrir
+  engine: kokoro            # kokoro (offline) | gemini (directed, pkc_audio/vo_gemini.py; needs the API key)
+  voice: am_fenrir          # Kokoro voice
+  gemini_voice: Algenib     # Gemini prebuilt voice, chosen after the casting takes
   opening_word: racist      # owner's request; "racer" = the brief's line
   # t: start time, text, speed. A line may be split into `parts`, each synthesised on its own and
   # placed on its own time: this gives real dramatic pauses and lets words land on beats and cuts.

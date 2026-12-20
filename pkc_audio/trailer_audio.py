@@ -51,14 +51,21 @@ def build_vo(cfg):
     dur = cfg["duration"]
     track = np.zeros(int((dur + 1.0) * SR), dtype=np.float32)
     timing, warnings = [], []
+    gem = None
+    if v.get("engine") == "gemini":               # directed takes, cached (see pkc_audio/vo_gemini.py)
+        from pkc_audio import vo_gemini
+        gem = vo_gemini.take(cfg, v["gemini_voice"])
     pieces = []                                   # every synthesised piece, in timeline order
     for ln in v["lines"]:
         parts = ln.get("parts") or [{"t": ln["t"], "text": ln["text"], "speed": ln.get("speed", 1.0)}]
         line_parts = []
         for k, p in enumerate(parts):
             text = p["text"].format(opening_word=v.get("opening_word", "racer"))
-            a = say(text, v["voice"], p.get("speed", ln.get("speed", 1.0))).astype(np.float32)
             pid = ln["id"] if len(parts) == 1 else f"{ln['id']}{'abcdefgh'[k]}"
+            if gem is not None:
+                a = gem[pid].astype(np.float32)
+            else:
+                a = say(text, v["voice"], p.get("speed", ln.get("speed", 1.0))).astype(np.float32)
             sf.write(os.path.join(OUT, "lines", f"{pid}.wav"), a, SR)
             i0 = int(round(p["t"] * SR))
             track[i0:i0 + len(a)] += a[:len(track) - i0]

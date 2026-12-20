@@ -93,3 +93,9 @@
 |---|---|---|
 | Animatic v2 | **Approved**, including the phone scene | Next: M4 animation |
 | Button voice | The voice says **"Comment!" on POST, "Follow!" on FOLLOW, "Like!" on the heart** | Three voice pieces in L08, placed so the stressed syllable lands on each tap (measured on the mix: within ±0.04 s); a test keeps each word just before its tap |
+
+## 2026-12-20: Owner answers, seventh round
+| Topic | Decision | Consequence in the build |
+|---|---|---|
+| Voice | Kokoro sounds **mechanical, not conversational** | Switch to **Gemini 3.8 Flash TTS** (`gemini-3.8-flash-tts`), free tier with an AI Studio key: a directed performance (audio profile, scene, director's notes per line, inline pauses). `pkc_audio/vo_gemini.py` sends the whole script in one request per voice (free-tier daily limits), splits the take at the longest pauses and caches the pieces; `voice.engine: gemini` in `config/trailer.yaml` switches the build. Casting takes first (four male voices), then the full script. The script text goes to Google; free-tier data may be used by Google to improve its products |
+| Key storage | Personal cloud environment **pixel.art.mechanics** for this repository | The key is a network secret for `generativelanguage.googleapis.com` (header `x-goog-api-key`), added by the owner in the environment settings; never in the repository or the chat. The environment's setup script reinstalls the Python tools and the Kokoro model in new sessions (not yet proven on a fresh session). Source assets (`assets_raw/`) are not in the repository and must be uploaded again in a new machine |
