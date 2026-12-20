@@ -23,6 +23,8 @@ CLASS_INDEX = {
     "road": 10, "markings": 11, "kerb": 12, "pitlane": 13, "oval": 14, "gravel": 15, "grass": 16,
     "vegetation": 17, "barrier": 18, "stands": 19, "crowd": 20, "buildings": 21, "pitboxes": 22,
     "vehicles": 23, "signs": 24, "lights": 25, "backdrop": 26, "misc": 27,
+    # storyboard / trailer props (not circuit collections)
+    "prize": 900, "fx": 901, "void": 902,
 }
 DECAL_MATERIAL_INDEX = 1
 # material pass_index for kart parts that may carry specular glints (shiny); everything else stays 0
@@ -37,7 +39,7 @@ def setup_passes(scene):
     vl.use_pass_material_index = True
     vl.use_pass_glossy_direct = True
     for cls, idx in CLASS_INDEX.items():
-        col = bpy.data.collections.get(f"circuit_{cls}")
+        col = bpy.data.collections.get(f"circuit_{cls}") if idx < 900 else None
         if col:
             for o in col.all_objects:
                 o.pass_index = idx
@@ -60,9 +62,9 @@ def tag_kart(root):
     return idx
 
 
-def frame_meta(scene, cam, sun, kart_roots=()):
+def frame_meta(scene, cam, sun, kart_roots=(), look_overrides=None):
     """Camera frame corner directions (world), sun direction, index maps."""
-    bpy.context.view_layer.update()
+    scene.view_layers[0].update()
     R = cam.matrix_world.to_3x3()
     corners = [Vector(v) for v in cam.data.view_frame(scene=scene)]
     dirs = {}
@@ -78,13 +80,14 @@ def frame_meta(scene, cam, sun, kart_roots=()):
         "karts": {str(KART_BASE + int(r["pkc_participant_id"])): r["pkc_color_key"] for r in kart_roots},
         "usernames": {str(KART_BASE + int(r["pkc_participant_id"])): r["pkc_username"] for r in kart_roots},
         "frame": scene.frame_current,
+        **({"look_overrides": look_overrides} if look_overrides else {}),
     }
 
 
 def render_with_passes(scene, base, meta):
     """Render the current frame and write <base>.png / .exr / .json."""
     os.makedirs(os.path.dirname(base), exist_ok=True)
-    bpy.ops.render.render()
+    bpy.ops.render.render(scene=scene.name)
     img = bpy.data.images["Render Result"]
     st = scene.render.image_settings
     st.media_type = "IMAGE"; st.file_format = "PNG"; st.color_mode = "RGB"; st.color_depth = "8"

@@ -4,13 +4,15 @@ Reusable pipeline for a cinematic 3D pixel-art kart championship on Instagram:
 trailer production (Blender), race simulator, participant registration (official Meta API),
 championship scoring, referrals and episode continuity.
 
-Status: **M2 complete** (circuit, track data, personalised karts with username decals, floating tags,
-pixel-art look pipeline tested on stills and motion). Next: M3 trailer animatic.
+Status: **M3 animatic ready for approval** (circuit, track data, personalised karts with username decals,
+floating tags, pixel-art look, trailer storyboard, voice-over, music edit and mix, broadcast graphics,
+animatic). Next: M4 trailer animation, sound effects, overnight render.
 
 - [docs/01_AUDIT_AND_PLAN.md](docs/01_AUDIT_AND_PLAN.md): asset audit, architecture, plan
 - [docs/02_DECISIONS.md](docs/02_DECISIONS.md): owner decisions
 - [docs/03_M1_REPORT.md](docs/03_M1_REPORT.md): M1 results and username readability
 - [docs/04_M2_REPORT.md](docs/04_M2_REPORT.md): pixel-art look, engine choice, render cost
+- [docs/05_TRAILER_STORYBOARD.md](docs/05_TRAILER_STORYBOARD.md): trailer shots, voice, graphics, animatic
 
 ## Setup
 ```
@@ -31,7 +33,10 @@ Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `mon
 | Kart tests | `PKC_SAMPLES=32 .venv/bin/python -I pkc_render/test_kart.py` | `renders/tests/kart/` + `readability.json` |
 | Look-dev | `.venv/bin/python -I pkc_render/lookdev.py` (`PKC_POST_ONLY=1` to re-run only the look) | `renders/lookdev/` + sheets |
 | Motion test | `.venv/bin/python -I pkc_render/motion_test.py` | `renders/motion_test/*.mp4` |
-| Tests | `.venv/bin/python -m pytest -q tests` | 34 tests |
+| Trailer stills | `.venv/bin/python -I pkc_render/storyboard.py` (`PKC_FRAMES=a,b` for some) | `renders/trailer/storyboard/` |
+| Trailer audio | `.venv/bin/python -I pkc_audio/trailer_audio.py` | `renders/trailer/audio/trailer_mix.wav` + `timing.json` |
+| Animatic | `.venv/bin/python -I pkc_trailer/animatic.py` | `renders/trailer/animatic.mp4` |
+| Tests | `.venv/bin/python -m pytest -q tests` | 40 tests |
 
 ## Code map
 | Package | Role |
@@ -40,8 +45,9 @@ Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `mon
 | `pkc_sim/` | track extraction; later the race simulator (no Blender) |
 | `pkc_render/` | Blender: circuit, lighting, kart template/factory, decals, tags, render passes, look-dev and test renders |
 | `pkc_look/` | pixel-art post-process: OKLab colour, palettes/ramps, grading, sky, dithering (no Blender) |
-| `pkc_audio/` | voice-over (Kokoro TTS) and audio processing |
-| `config/` | kart colour palette, look (`look.yaml`), track waypoints |
+| `pkc_audio/` | voice-over (Kokoro TTS), trailer music edit and mix |
+| `pkc_trailer/` | trailer graphics (pixel broadcast overlays) and the animatic |
+| `config/` | kart colour palette, look (`look.yaml`), trailer timeline (`trailer.yaml`), track waypoints |
 | `tools/` | audit and contact-sheet scripts |
 
 ## Audit tools

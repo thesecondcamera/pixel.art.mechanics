@@ -1,0 +1,144 @@
+# Trailer "Episode 0": timeline, voice-over, shots, overlays. Times in seconds from the first frame.
+# Bar lines (4 beats, 172 BPM) from the music edit: ... 2.742 4.158 5.551 6.991 8.407 9.800 11.217
+# | 12.610 (DROP) 14.026 15.443 16.859 18.276 19.692 21.085 22.502 23.918 25.335 26.751 28.144 29.561
+# 30.977 32.393 33.787 35.203 36.619 38.036 39.452 40.869 42.285 43.678 45.095
+fps: 60
+duration: 45.095
+music:
+  file: assets/audio/music/final_lap_triumphs.mp3
+  start: 108.9            # trailer t=0 -> track 1:48.9; the drop (track 2:01.5) lands on t=12.61
+  gain_db: -4.5
+  muffle: [16.859, 19.692]  # "this track is empty": music low-passed for two bars, wind on top
+  fade_out: [43.678, 45.095]
+  bpm: 172.27
+  # bar lines (4 beats) of the edit, measured on the track; the drop is 12.610
+  bars: [2.742, 4.158, 5.551, 6.991, 8.407, 9.800, 11.217, 12.610, 14.026, 15.443, 16.859, 18.276, 19.692,
+         21.085, 22.502, 23.918, 25.335, 26.751, 28.144, 29.561, 30.977, 32.393, 33.787, 35.203, 36.619,
+         38.036, 39.452, 40.869, 42.285, 43.678, 45.095]
+
+voice:
+  engine: kokoro
+  voice: am_fenrir
+  opening_word: racist      # owner's request; "racer" = the brief's line
+  # t: start time, text, speed. A line may be split into `parts`, each synthesised on its own and
+  # placed on its own time: this gives real dramatic pauses and lets words land on beats and cuts.
+  lines:
+    - {id: L01, t: 0.60,  text: "Are you a {opening_word}?", speed: 0.95}
+    - {id: L02, t: 2.45,  text: "Because this is YOUR race.", speed: 1.0}
+    - {id: L03, t: 4.45,  text: "And there's something else...", speed: 0.9}
+    - {id: L04, t: 6.35,  text: "The winner of the first race gets a secret prize.", speed: 1.0}
+    - id: L05
+      parts:
+        - {t: 9.35,  text: "You don't know what it is."}
+        - {t: 10.60, text: "But trust us...", speed: 0.95}
+        - {t: 11.80, text: "you'll want it."}           # ends just before the drop (12.61)
+    - {id: L06, t: 12.85, text: "Welcome to the ultimate follower championship!", speed: 1.0}
+    - id: L07
+      parts:
+        - {t: 16.95,  text: "But this track...", speed: 0.9}
+        - {t: 18.276, text: "is empty.", speed: 0.9}   # on the bar line, after a held breath
+    - {id: L08, t: 21.55, text: "Every follower gets their own kart.", speed: 1.0}
+    - id: L09
+      parts:
+        - {t: 23.55, text: "Your username."}
+        - {t: 24.45, text: "Your color."}
+        - {t: 25.30, text: "Your machine."}           # stress lands on the cut to the grid filling
+    - id: L10
+      parts:
+        - {t: 29.60,  text: "Hundreds of drivers."}
+        - {t: 30.977, text: "One track."}              # on the cut
+        - {t: 32.393, text: "One champion."}           # on the cut
+    - id: L11
+      parts:
+        - {t: 36.70, text: "Like."}                    # rules card ticks follow these words
+        - {t: 37.25, text: "Follow."}
+        - {t: 37.95, text: "Pick your color."}
+        - {t: 38.85, text: "Comment below and claim your kart!", speed: 1.05}
+    - {id: L12, t: 42.40, text: "Your kart is waiting.", speed: 0.9}
+
+# Picture/sound events shared by the animatic, the animation and the sound effects (seconds).
+events:
+  engine_start: 0.30
+  prize_hit: 4.158          # cut to the void, impact
+  prize_title: 8.00         # "SECRET PRIZE" slams in on the words
+  prize_question: 9.35      # "???" on "You don't know what it is"
+  drop: 12.610              # music drop: flash, circuit reveal, title slam
+  first_comment: 19.692
+  first_ticks: [20.040, 20.389, 20.738]   # LIKE / FOLLOW / COMMENT ticks, one per beat
+  kart_drop: 21.085         # beam, kart falls
+  kart_land: 21.433         # one beat later: impact, KART #001 ASSIGNED
+  flood: [25.335, 28.144]   # comments flood in, karts rain, counter to 029
+  overtake: 34.50           # leaderboard swap in the overtake shot
+  rules_in: 36.619
+  rules_ticks: [36.70, 37.25, 37.95]
+  lights: [39.452, 39.800, 40.149, 40.497, 40.869]
+  rules_out: 40.869         # card leaves; five red lights + the empty glowing slot hold
+  end_card: 42.285
+
+# Example drivers for the "kart drop" demo. Hyphens are not allowed in Instagram usernames, so none of
+# these can be a real person's account. Shown with an EXAMPLE label.
+demo_drivers:
+  - [your-name, red]
+  - [your-best-friend, cyan]
+  - [your-rival, gold]
+  - [your-crush, pink]
+  - [your-cousin, green]
+  - [your-boss, black]
+  - [your-gym-buddy, orange]
+  - [your-roommate, purple]
+  - [your-sister, yellow]
+  - [your-brother, blue]
+  - [your-coach, silver]
+  - [your-neighbor, white]
+  - [your-teammate, red]
+  - [your-classmate, cyan]
+  - [your-barber, gold]
+  - [your-nonna, pink]
+  - [your-uncle, green]
+  - [your-bestie, purple]
+  - [your-colleague, orange]
+  - [your-group-chat, yellow]
+  - [your-dentist, blue]
+  - [your-landlord, silver]
+  - [your-dog, white]
+  - [your-alter-ego, black]
+  - [your-teacher, red]
+  - [your-ex, cyan]
+  - [your-plumber, gold]
+  - [your-mechanic, green]
+  - [your-twin, purple]
+
+rules_card:
+  title: "HOW TO GET YOUR KART"
+  steps: ["LIKE", "FOLLOW", "COMMENT"]
+  grid_title: "COMMENT ONE OF THESE COLORS:"
+  colors: [RED, BLUE, PURPLE, ORANGE, YELLOW, GREEN, CYAN, PINK, WHITE, BLACK, SILVER, GOLD]
+  notes: ["ANY LANGUAGE WORKS", "1 ACCOUNT = 1 KART", "YOUR FIRST COLOR IS FINAL", "RACE 1 WINNER: SECRET PRIZE"]
+
+# Shots. `still` = storyboard frame rendered by pkc_render/storyboard.py (look-dev frames are reused
+# where the framing already exists). Overlays are drawn by pkc_trailer/overlays.py.
+shots:
+  - {id: S01, t0: 0.000,  t1: 4.158,  name: HOOK,
+     desc: "Black. Engine starts. Low front close-up of a kart in darkness, cyan rim light.",
+     still: hook_closeup, overlays: []}
+  - {id: S02, t0: 4.158,  t1: 12.610, name: SECRET PRIZE,
+     desc: "Dark void, golden backlit silhouette of a trophy-shaped object, light rays. Never revealed.",
+     still: prize, overlays: [secret_prize]}
+  - {id: S03, t0: 12.610, t1: 16.859, name: CIRCUIT REVEAL,
+     desc: "DROP. Aerial sweep over the empty circuit at golden hour, title slam.",
+     still: reveal_aerial, overlays: [title]}
+  - {id: S04, t0: 16.859, t1: 19.692, name: EMPTY TRACK,
+     desc: "Low wide on the empty pit straight. Music muffled, wind. DRIVERS: 0.",
+     still: empty_straight, overlays: [drivers_counter]}
+  - {id: S05, t0: 19.692, t1: 25.335, name: FIRST KART DROP,
+     desc: "Example comment pops (like/follow/comment ticks); a red kart falls from the sky onto the grid; push in to the wing: YOUR-NAME.",
+     still: [drop_air, drop_wing], overlays: [comment_first, drivers_counter, kart_assigned]}
+  - {id: S06, t0: 25.335, t1: 28.144, name: THE GRID FILLS,
+     desc: "Example comments every beat; karts rain onto the grid; counter races up.",
+     still: grid_rain, overlays: [comment_flood, drivers_counter]}
+  - {id: S07, t0: 28.144, t1: 36.619, name: RACE,
+     desc: "One bar per shot: low tracking, side tracking, rear-wheel close-up, onboard, overtake, sweeping corner. Live leaderboard.",
+     still: [race_low, race_side, race_wheel, race_onboard, race_overtake, race_corner], overlays: [leaderboard]}
+  - {id: S08, t0: 36.619, t1: 45.095, name: CALL TO ACTION,
+     desc: "Starting grid from behind, one empty glowing slot. Five red lights on the beat. Rules card. End card.",
+     still: cta_grid, overlays: [lights, rules_card, end_card]}

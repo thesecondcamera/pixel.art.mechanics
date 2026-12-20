@@ -140,9 +140,12 @@ classes:
   lights: structures
   misc: structures
   signs: signs
+  prize: prize
+  fx: fx
+  void: void
 
 groups:
-  sky:        [sky, light]
+  sky:        [sky, light, ink]
   road:       [asphalt, concrete, line_yellow, ink, light]
   kerb:       [red, concrete, asphalt, ink, light]
   gravel:     [gravel, asphalt, concrete, ink]
@@ -151,6 +154,9 @@ groups:
   structures: [concrete, asphalt, lavender, red, blue, yellow, cyan, pink, foliage, ink, light]
   signs:      [concrete, red, orange, yellow, blue, cyan, pink, lavender, grass, ink, light, white]
   fallback:   [concrete, asphalt, foliage, grass, sky, ink, light]
+  prize:      [yellow, orange, red, ink, light, white]
+  fx:         [cyan, light, white, ink]
+  void:       [ink, kart_dark, lavender, cyan, orange, yellow, red]
   # karts: [kart ramp generated from config/palette.yaml] + kart_parts
   kart_parts: [kart_dark, lavender, light]
   decal:      [kart_dark, white, light, ink]

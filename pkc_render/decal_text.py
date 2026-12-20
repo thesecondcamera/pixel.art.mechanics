@@ -39,7 +39,7 @@ def candidates(text: str):
     line 1, the username is never altered), and a mid-word split for long names without good separators."""
     out = [("single", [text])]
     for i, ch in enumerate(text):
-        if ch in "._" and 0 < i < len(text) - 1:
+        if ch in "._-" and 0 < i < len(text) - 1:
             out.append(("separator", [text[:i + 1], text[i + 1:]]))
     if len(text) >= 11:
         h = (len(text) + 1) // 2

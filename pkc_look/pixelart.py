@@ -83,6 +83,24 @@ def palette_for(look_path=os.path.join(ROOT, "config/look.yaml")):
     return Palette(load_look(look_path))
 
 
+def merge(base, over):
+    """Deep-merge `over` into a copy of `base` (dicts only)."""
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = merge(base[k], v) if isinstance(v, dict) and isinstance(base.get(k), dict) else v
+    return out
+
+
+_PAL_CACHE = {}
+
+
+def _palette_cached(look):
+    key = repr(sorted((k, repr(v)) for k, v in look.items() if k in ("ramps", "groups", "kart_ramp")))
+    if key not in _PAL_CACHE:
+        _PAL_CACHE[key] = Palette(look)
+    return _PAL_CACHE[key]
+
+
 # -------------------------------------------------------------------------------------------- utils
 def smoothstep(e0, e1, x):
     t = np.clip((x - e0) / (e1 - e0), 0.0, 1.0)
@@ -136,7 +154,9 @@ def neighbours(a, fill):
 # --------------------------------------------------------------------------------------------- main
 def stylise(beauty, depth, obj, mat, glossy, meta, look=None, prev=None, return_debug=False):
     look = look or load_look()
-    pal = palette_for() if look is load_look() else Palette(look)
+    if meta.get("look_overrides"):                       # per-shot tweaks (e.g. no sky in the dark void)
+        look = merge(look, meta["look_overrides"])
+    pal = palette_for() if look is load_look() else _palette_cached(look)
     H, W = depth.shape
     obj = np.rint(obj).astype(np.int32); mat = np.rint(mat).astype(np.int32)
     sky = depth > SKY_DEPTH
@@ -205,6 +225,8 @@ def stylise(beauty, depth, obj, mat, glossy, meta, look=None, prev=None, return_
     if look["sky"]["enabled"]:
         slab, _ = sky_lab(dirs, look, sun)
         lab[sky] = slab[sky]
+    else:
+        lab[sky] = srgb_to_oklab(hex_to_srgb(look["sky"].get("background", "#05060F")))
     fg = look["fog"]
     if fg["enabled"]:
         hz = np.radians(fg["horizon_elevation_deg"])

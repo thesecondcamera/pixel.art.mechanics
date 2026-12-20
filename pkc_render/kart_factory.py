@@ -31,7 +31,7 @@ DECAL_DIR = os.path.join(ROOT, "cache/decals")
 
 _palette = None
 _template_info = None
-DECAL_VERSION = 2          # bump when decal_text layout/look changes (cache key)
+DECAL_VERSION = 3          # bump when decal_text layout/look changes (cache key)
 
 
 def palette():
@@ -67,8 +67,12 @@ def load_master(scene) -> bpy.types.Collection:
         col = dst.collections[0]
     if col.name not in scene.collection.children:
         scene.collection.children.link(col)
-    for vl in scene.view_layers:                       # masters never render
-        vl.layer_collection.children[col.name].exclude = True
+    col.hide_render = True                             # masters never render, in any scene
+    for vl in scene.view_layers:                       # ... and stay out of the depsgraph where possible
+        root_lc = vl.layer_collection
+        lc = root_lc.children.get(col.name) if root_lc is not None else None
+        if lc is not None:
+            lc.exclude = True
     return col
 
 

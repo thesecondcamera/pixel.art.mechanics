@@ -61,3 +61,19 @@
 | Look | Per-surface palettes + Bayer dither between ramp neighbours, painted sky, aerial haze, kart outlines and glints (`config/look.yaml`) | A sophisticated pixel look rather than a blanket filter; decals never dithered so names stay crisp |
 | Sun | Default "back" (sun ahead, orange sky and sun disc in frame); "front" for lit kart close-ups; chosen per shot | Most cinematic in tests; per-shot choice costs nothing |
 | Sky dither | Screen-space | Direction-anchored variant tested: ~7x more shimmer under camera shake |
+
+## 2026-12-20: Owner answers, fourth round
+| Topic | Decision | Consequence in the build |
+|---|---|---|
+| Licences and credits | The owner writes all licences and credits in the Reel caption | The build keeps the credit list in `README.md` (kart CC BY 4.0, fonts OFL, circuit source) for the owner to copy |
+| Trailer concept | VO says **"This track is empty."**; then a graphic demo with **example comments and example user tags**: each comment (+ like + follow) **drops a kart onto the track** with the commenter's name and chosen colour | New storyboard (`config/trailer.yaml`, `docs/05_TRAILER_STORYBOARD.md`). Example handles use hyphens (`your-name`, `your-rival`...): Instagram usernames cannot contain hyphens, so an example can never be a real person's account. Comment cards are labelled EXAMPLE and drawn in the project's own pixel style (no copy of Instagram's interface) |
+| Karts per account | **One kart per account. Once generated, nothing can be changed** | Registration: the **first** valid colour comment creates the kart; later comments from the same account never change colour or name (they are kept only as engagement). Supersedes the brief's "most recent colour wins" |
+| Opening line | No answer yet on racist/racer | Trailer audio built with **"Are you a racist?"** (the owner's explicit request); "racer" is a one-line switch in `config/trailer.yaml` |
+
+## 2026-12-20: M3 animatic choices (technical, reversible)
+| Topic | Decision | Why |
+|---|---|---|
+| Voice pacing | Some lines are synthesised in pieces and placed on beats and cuts ("But this track…" / "is empty."; "Like." "Follow." "Pick your color."…) | Real dramatic pauses, and words land exactly on the graphics they trigger |
+| One timeline | Shots, voice, events and bars all in `config/trailer.yaml` | Picture, graphics and sound effects move together when a time changes |
+| Unclaimed karts in the trailer | The trailer only shows the 29 EXAMPLE karts that "dropped" from example comments; the grid has one empty glowing slot, "YOUR SLOT" | Consistent with "a kart exists only if someone claims it" |
+| Rules card | 1. LIKE · 2. FOLLOW · 3. COMMENT + the 12 colours + ANY LANGUAGE WORKS · 1 ACCOUNT = 1 KART · YOUR FIRST COLOR IS FINAL · RACE 1 WINNER: SECRET PRIZE | Owner: "state the rules in the reel"; same text for the caption |
