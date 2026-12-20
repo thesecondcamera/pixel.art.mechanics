@@ -53,3 +53,11 @@
 | Rights | Music, reference Reels and logo are the owner's own creations | Music track and reference frames are kept in the (public) repository. The prize stays private (`config/prize.local.yaml`) so it remains a secret |
 | Karts | **A kart exists on track only if someone claims it**: one comment = one kart | No unclaimed or placeholder karts in races. One kart per account (a later comment changes the colour, it does not add a kart) unless the owner says otherwise. Trailer scenes with many karts: treatment to confirm |
 | Registration app | Runs on the owner's **Windows** computer | Windows packaging (one-click start), local database |
+
+## 2026-12-20: M2 look-dev choices (technical, reversible)
+| Topic | Decision | Why |
+|---|---|---|
+| Engine | Cycles on CPU, 360x640 internal, x3 nearest upscale | 3-9 s per frame here; Eevee needs a GPU (software OpenGL did not finish one frame in ~9 min) |
+| Look | Per-surface palettes + Bayer dither between ramp neighbours, painted sky, aerial haze, kart outlines and glints (`config/look.yaml`) | A sophisticated pixel look rather than a blanket filter; decals never dithered so names stay crisp |
+| Sun | Default "back" (sun ahead, orange sky and sun disc in frame); "front" for lit kart close-ups; chosen per shot | Most cinematic in tests; per-shot choice costs nothing |
+| Sky dither | Screen-space | Direction-anchored variant tested: ~7x more shimmer under camera shake |

@@ -1,0 +1,162 @@
+# Pixel-art look ("golden hour arcade"). Read by pkc_look/pixelart.py. Every value is tweakable;
+# change here, re-run tools/lookdev.py, compare sheets. Colours are sRGB hex, ramps dark -> light.
+#
+# Pipeline per frame (internal resolution, e.g. 360x640):
+#   Cycles beauty (AgX) + data passes (depth, object index, material index, glossy direct)
+#   -> grade in OKLab (curve, split-tone, saturation)
+#   -> stylised sky (from camera ray directions, world-stable) + aerial-perspective fog (from depth)
+#   -> per-surface-class palette mapping with ordered (Bayer) dithering between ramp neighbours
+#   -> selective outlines on karts, specular glints from the glossy pass
+#   -> nearest-neighbour upscale (x3 -> 1080x1920)
+
+internal_resolution: [360, 640]
+upscale: 3
+
+grade:
+  exposure_ev: 0.15          # applied in linear light before everything else
+  contrast: 1.12             # S-curve on OKLab L around pivot
+  pivot: 0.50
+  saturation: 1.28           # OKLab chroma multiplier
+  shadow_tint: [0.012, -0.040]   # OKLab (a, b) added in shadows: violet-blue
+  highlight_tint: [0.012, 0.030] # added in highlights: warm gold
+  shadow_range: [0.10, 0.50]     # L where shadow tint fades out
+  highlight_range: [0.55, 0.95]  # L where highlight tint fades in
+  black_lift: 0.035              # lifts the darkest L so shadows read as navy, not black
+
+sky:
+  enabled: true
+  # key colours by elevation angle (deg), toward the sun and away from it (blended by azimuth);
+  # the gradient is built in OKLab and dithered by the palette step
+  stops:
+    - [-5,  "#E8A27A"]
+    - [0,   "#FFC48A"]
+    - [3,   "#FFB07E"]
+    - [8,   "#F59A78"]
+    - [16,  "#C77A98"]
+    - [30,  "#7A66B0"]
+    - [55,  "#3E3F92"]
+    - [90,  "#22266A"]
+  stops_away:
+    - [-5,  "#A88AA8"]
+    - [0,   "#E2A6A6"]
+    - [3,   "#D497A8"]
+    - [8,   "#B487AE"]
+    - [16,  "#8A78B4"]
+    - [30,  "#5E62A8"]
+    - [55,  "#3E4290"]
+    - [90,  "#22266A"]
+  sun_side_power: 1.5        # weight of `stops` = ((1 + cos(azimuth to sun)) / 2) ** power
+  sun_glow: {color: "#FFC070", sigma_deg: 14.0, strength: 0.85}
+  sun_disc: {color: "#FFF4D6", radius_deg: 1.6, halo: "#FFD890", halo_deg: 2.8}
+
+fog:
+  enabled: true
+  start_m: 25.0
+  scale_m: 420.0             # 1 - exp(-(d - start) / scale)
+  max: 0.62
+  horizon_elevation_deg: 1.5 # fog colour = sky colour seen just above the horizon in the pixel's direction
+
+dither:
+  matrix: 4                  # Bayer 4x4 (screen-space)
+  # (tested: direction-anchored sky dither flickers ~7x more than screen-space under camera shake)
+  strength: {default: 0.85, sky: 1.0, road: 0.5, kart: 0.55, decal: 0.0}
+  max_pair_distance: 0.16    # only dither between two palette colours closer than this (OKLab)
+
+outline:
+  karts: true
+  depth_jump_m: 0.25         # neighbour farther than this -> kart silhouette pixel
+  environment: true
+  env_relative_jump: 0.18    # depth discontinuity (relative) for environment silhouettes
+  env_max_depth_m: 160.0
+  env_darken: 0.07           # OKLab L removed on environment silhouette pixels (before palette)
+
+glint:
+  enabled: true
+  materials: [2, 3, 4, 5, 6] # material pass indices that may glint (paint, helmet, visor, silver, rims)
+  top_fraction: 0.012        # brightest share of a kart's shiny pixels (glossy-direct) -> lightest ramp colour
+  hot_fraction: 0.003        # brightest of all -> near-white
+  min_glossy: 1.0            # never glint below this glossy-direct luminance (linear)
+
+tone:
+  # per surface group: OKLab L offset and chroma multiplier, after the global grade
+  road: {dL: -0.07, sat: 1.0, contrast: 1.15}
+  kerb: {dL: -0.02, sat: 1.1, contrast: 1.0}
+  grass: {dL: -0.03, sat: 1.0, contrast: 1.0}
+
+texture:
+  # Flattens photo-texture noise per surface group (keeps lighting & shadows): L/a/b pulled toward a
+  # local mean computed inside the same group. 1.0 = untouched, 0 = flat colour fields.
+  sigma_px: 1.6
+  keep: {road: 0.35, kerb: 0.7, gravel: 0.5, grass: 0.45, vegetation: 0.8, structures: 0.75, signs: 1.0,
+         fallback: 0.7, kart: 1.0, decal: 1.0, sky: 1.0}
+
+temporal:
+  hysteresis: 0.012          # keep last frame's palette colour unless the new one is clearly closer
+
+# ------------------------------------------------------------------------------------- palettes
+ramps:
+  ink:      ["#05060F", "#0B1030", "#161A45"]
+  light:    ["#FFE2A8", "#FFF4DC"]
+  white:    ["#FFFFFF"]
+  sky:      ["#1C2058", "#2A2E70", "#3E3F92", "#5A5AA8", "#7A66B0", "#A070A8", "#C77A98", "#E58A82", "#F59A78",
+             "#FFB07E", "#FFC48A", "#FFD9A0", "#FFEBC0"]
+  asphalt:  ["#121222", "#1C1B2E", "#28263A", "#353146", "#433D52", "#544B5E", "#685B68", "#7E6E72", "#98837E",
+             "#B49C8C", "#D0B69C"]
+  concrete: ["#24203A", "#352F4C", "#4A4260", "#615774", "#7C708A", "#9A8C9E", "#B8A8B2", "#D4C2C0", "#EBD9CC",
+             "#FFF0DC"]
+  grass:    ["#0B1F26", "#0F2C2C", "#123B32", "#174D36", "#1F6039", "#2E763C", "#4A8C3C", "#72A440", "#A2BA52",
+             "#D0CE70"]
+  foliage:  ["#060E1A", "#0A1823", "#0E232B", "#132F30", "#193D33", "#224C35", "#305C36", "#476C37", "#68803A",
+             "#94984A"]
+  gravel:   ["#4E3E4E", "#6A5458", "#8A6E66", "#AC8C78", "#CCAC8E", "#E8CCA6"]
+  red:      ["#330C26", "#5E1230", "#951C34", "#CE2C38", "#F2503E", "#FF8458", "#FFB27C"]
+  orange:   ["#4A1E1C", "#80341C", "#BE561C", "#F07A1E", "#FFA03A", "#FFC466"]
+  yellow:   ["#5A3A1A", "#9A6A1C", "#D8A424", "#FFD93B", "#FFEC88"]
+  line_yellow: ["#C8982C", "#E8C040"]   # painted road lines only (no dark yellows on asphalt)
+  blue:     ["#0E1548", "#16257A", "#2244B8", "#2F6BFF", "#5E98FF", "#9CC4FF"]
+  cyan:     ["#08222E", "#0C3E4C", "#0E6670", "#0F9CA6", "#10D2DA", "#10F0F0", "#A6FFF6"]
+  pink:     ["#30102E", "#621A56", "#9E2C84", "#E04AAA", "#FF7EC2", "#FFB4DA"]
+  lavender: ["#2A2A5A", "#3C3C74", "#505090", "#7070B0", "#9090D0", "#B4B4E4", "#D0D0F0"]
+  # neutral kart parts: tyres, chassis, dark metal, driver suit
+  kart_dark: ["#08080E", "#121220", "#1E1C2E", "#2C2940", "#3E3954", "#56506C"]
+
+# surface class (Blender collection circuit_<class>) -> palette group
+classes:
+  road: road
+  markings: road
+  pitlane: road
+  oval: road
+  kerb: kerb
+  gravel: gravel
+  grass: grass
+  vegetation: vegetation
+  backdrop: vegetation
+  barrier: structures
+  stands: structures
+  crowd: structures
+  buildings: structures
+  pitboxes: structures
+  vehicles: structures
+  lights: structures
+  misc: structures
+  signs: signs
+
+groups:
+  sky:        [sky, light]
+  road:       [asphalt, concrete, line_yellow, ink, light]
+  kerb:       [red, concrete, asphalt, ink, light]
+  gravel:     [gravel, asphalt, concrete, ink]
+  grass:      [grass, foliage, ink, light]
+  vegetation: [foliage, grass, ink]
+  structures: [concrete, asphalt, lavender, red, blue, yellow, cyan, pink, foliage, ink, light]
+  signs:      [concrete, red, orange, yellow, blue, cyan, pink, lavender, grass, ink, light, white]
+  fallback:   [concrete, asphalt, foliage, grass, sky, ink, light]
+  # karts: [kart ramp generated from config/palette.yaml] + kart_parts
+  kart_parts: [kart_dark, lavender, light]
+  decal:      [kart_dark, white, light, ink]
+
+# generated kart-colour ramps (pkc_look.color.hue_shifted_ramp)
+kart_ramp:
+  steps: [-0.30, -0.19, -0.09, 0.0, 0.10, 0.19]
+  shadow_hue: 300.0
+  light_hue: 85.0

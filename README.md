@@ -4,16 +4,17 @@ Reusable pipeline for a cinematic 3D pixel-art kart championship on Instagram:
 trailer production (Blender), race simulator, participant registration (official Meta API),
 championship scoring, referrals and episode continuity.
 
-Status: **M1 complete** (circuit build, track data, personalised kart template, username decals, floating tags).
-Next: M2 look-dev (pixel-art pipeline).
+Status: **M2 complete** (circuit, track data, personalised karts with username decals, floating tags,
+pixel-art look pipeline tested on stills and motion). Next: M3 trailer animatic.
 
 - [docs/01_AUDIT_AND_PLAN.md](docs/01_AUDIT_AND_PLAN.md): asset audit, architecture, plan
 - [docs/02_DECISIONS.md](docs/02_DECISIONS.md): owner decisions
 - [docs/03_M1_REPORT.md](docs/03_M1_REPORT.md): M1 results and username readability
+- [docs/04_M2_REPORT.md](docs/04_M2_REPORT.md): pixel-art look, engine choice, render cost
 
 ## Setup
 ```
-python3 -m venv .venv && .venv/bin/pip install bpy==5.3.1 numpy scipy scikit-image pillow pyyaml pygltflib pytest
+python3 -m venv .venv && .venv/bin/pip install bpy==5.3.1 numpy scipy scikit-image pillow pyyaml pygltflib pytest OpenEXR librosa soundfile kokoro-onnx
 # Eevee/headless GL only: apt-get install libegl1 libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers libvulkan1
 ```
 Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `monza/textures/`, `kart/modular_go-kart.glb`.
@@ -28,15 +29,19 @@ Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `mon
 | Kart template | `.venv/bin/python -I pkc_render/kart_template.py` | `data/blend/kart_template.blend` + `.json` |
 | Circuit previews | `PKC_SAMPLES=24 .venv/bin/python -I pkc_render/preview_circuit.py` | `renders/previews/circuit/` |
 | Kart tests | `PKC_SAMPLES=32 .venv/bin/python -I pkc_render/test_kart.py` | `renders/tests/kart/` + `readability.json` |
-| Tests | `.venv/bin/python -m pytest -q tests` | 21 tests |
+| Look-dev | `.venv/bin/python -I pkc_render/lookdev.py` (`PKC_POST_ONLY=1` to re-run only the look) | `renders/lookdev/` + sheets |
+| Motion test | `.venv/bin/python -I pkc_render/motion_test.py` | `renders/motion_test/*.mp4` |
+| Tests | `.venv/bin/python -m pytest -q tests` | 34 tests |
 
 ## Code map
 | Package | Role |
 |---|---|
 | `pkc_assets/` | GLB reader, circuit material classes (no Blender) |
 | `pkc_sim/` | track extraction; later the race simulator (no Blender) |
-| `pkc_render/` | Blender: circuit, lighting, kart template/factory, decals, tags, test renders |
-| `config/` | colour palette, track waypoints |
+| `pkc_render/` | Blender: circuit, lighting, kart template/factory, decals, tags, render passes, look-dev and test renders |
+| `pkc_look/` | pixel-art post-process: OKLab colour, palettes/ramps, grading, sky, dithering (no Blender) |
+| `pkc_audio/` | voice-over (Kokoro TTS) and audio processing |
+| `config/` | kart colour palette, look (`look.yaml`), track waypoints |
 | `tools/` | audit and contact-sheet scripts |
 
 ## Audit tools
@@ -56,5 +61,6 @@ Requires `pip install pygltflib trimesh numpy pillow`. Run with `python3 -I`.
 Kart: "Modular Go-kart" by Jungle Jim (https://sketchfab.com/jungle_jim), CC BY 4.0, modified
 (re-rigged, flat procedural materials, username decals, added driver).
 Fonts: Press Start 2P and Silkscreen (SIL Open Font License, `assets/fonts/`).
-Circuit: Monza 1988 layout model supplied by the owner (open source; source URL to be added). All
+Circuit: Monza 1988 layout model supplied by the owner (open source;
+https://sketchfab.com/3d-models/monza-circuit-1998-layout-01ee75b53e6d4e2895b6f69ea9cb4f5c). All
 real-brand textures replaced with original artwork.
