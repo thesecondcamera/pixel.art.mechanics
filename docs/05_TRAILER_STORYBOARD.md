@@ -16,22 +16,23 @@ Instagram does not allow hyphens in usernames, so none of them can be a real per
 
 ## Music
 The owner's track `Final_Lap_Triumphs.mp3`, **170.03 BPM** (beat grid fitted on the track: bar 1.4115 s), cut from
-1:53.11 so that the drop (2:01.51) lands at **8.40 s** on the circuit reveal. The intro is three bars shorter than
-the first animatic (owner: hook and prize were too long); the three bars went to the "how it works" scene. Every
-cut is on a bar line or a beat. During "this track is empty" the music is muffled (low-pass) for two bars under a
+1:51.70 so that the drop (2:01.51) lands at **9.81 s** on the circuit reveal. The intro is two bars shorter than
+the first animatic (owner: hook and prize were too long). With the Gemini voice (Orus), whose natural read is longer,
+one bar moved from the race to the opening: half to the hook, half to the prize scene. Every cut is on a bar line
+or a beat. During "this track is empty" the music is muffled (low-pass) for two bars under a
 wind bed. The music ducks under the voice (sidechain); the final mix is −14 LUFS with true peak −1 dB.
 
 ## Shot list
 | # | Time (s) | Shot | Picture | Voice | Graphics |
 |---|---|---|---|---|---|
-| S01 | 0.00–2.75 | HOOK | Black, the engine starts and revs; a kart in darkness, cyan rim light. M4: animated (revs, wheelspin, launches past the camera) | "Are you a racist?" "Because this is YOUR race." | — |
-| S02 | 2.75–8.40 | SECRET PRIZE | Impact cut to a dark void; a golden backlit trophy silhouette, turning light rays. Never revealed | "And there's something else…" "The winner of the first race gets a secret prize." "You don't know what it is." "But trust us…" | SECRET PRIZE slams in on the words (5.60); "???" on "You don't know" (6.47) |
-| S03 | 8.40–12.64 | CIRCUIT REVEAL | **Drop**: flash, impact kick, aerial sweep over the empty Monza at golden hour | "…you'll want it." "Welcome to the ultimate follower championship!" | Title PIXEL KART / CHAMPIONSHIP, EPISODE 0 – MONZA |
-| S04 | 12.64–15.46 | EMPTY TRACK | Low wide shot of the empty pit straight. Music muffled, wind | "But this track…" (pause) "is empty." (on the bar) | DRIVERS 000, blinking red |
-| S05 | 15.46–21.10 | HOW IT WORKS | Pixel phone over the dimmed track. Cursor: taps the comment field (16.16), types **red** (16.52/16.69/16.87), POST (17.58), FOLLOW (18.63), heart (19.69, on the bar). The phone drops away (20.22); a light beam opens in the sky | "Here's how it works." Then each button is spoken on its tap: "Comment!" (POST), "Follow!", "Like!" (heart); the stressed syllable lands on the tap (±0.04 s) | Steps across the top: 1 COMMENT · 2 FOLLOW · 3 LIKE, the active one glows, done ones get a gold tick. Posted comment "your-name red" highlighted |
-| S06 | 21.10–25.34 | KART DROP | The red kart falls in the beam (21.10), lands a beat later (21.46): impact; cut close to the rear wing: **YOUR-NAME** | "Every follower gets their own kart." "Your username." "Your color." "Your machine." | DRIVERS 001; KART #001 ASSIGNED |
-| S07 | 25.34–28.16 | THE GRID FILLS | Karts rain onto the grid | (music, landings on the beat) | Flood of example comments (accelerating); DRIVERS counter to 029 |
-| S08 | 28.16–36.63 | RACE | One bar per shot: low tracking · side tracking · rear-wheel close-up · onboard · overtake · sweeping corner (Parabolica) | "Hundreds of drivers." "One track." (on the cut) "One champion." (on the cut) | Live timing tower; at 34.5 YOUR-NAME passes YOUR-RIVAL for the lead. Floating name tags only in the two wide shots, never overlapping |
+| S01 | 0.00–3.46 | HOOK | Black, the engine starts and revs; a kart in darkness, cyan rim light. M4: animated (revs, wheelspin, launches past the camera) | "Are you a racist?" "Because this is YOUR race." | — |
+| S02 | 3.46–9.81 | SECRET PRIZE | Impact cut to a dark void; a golden backlit trophy silhouette, turning light rays. Never revealed | "And there's something else…" "The winner of the first race gets a secret prize." "You don't know what it is." "But trust us…" | SECRET PRIZE slams in on the words (6.86); "???" on "You don't know" (7.57) |
+| S03 | 9.81–14.05 | CIRCUIT REVEAL | **Drop**: flash, impact kick, aerial sweep over the empty Monza at golden hour | "…you'll want it." "Welcome to the ultimate follower championship!" | Title PIXEL KART / CHAMPIONSHIP, EPISODE 0 – MONZA |
+| S04 | 14.05–16.87 | EMPTY TRACK | Low wide shot of the empty pit straight. Music muffled, wind | "But this track…" (pause) "is empty." (on the bar) | DRIVERS 000, blinking red |
+| S05 | 16.87–22.52 | HOW IT WORKS | Pixel phone over the dimmed track. Cursor: taps the comment field (17.58), types **red** (17.93/18.11/18.28), POST (18.99), FOLLOW (20.05), heart (21.10, on the bar). The phone drops away (21.63); a light beam opens in the sky | "Here's how it works." Then each button is spoken on its tap: "Comment!" (POST), "Follow!", "Like!" (heart); the stressed syllable starts on the tap | Steps across the top: 1 COMMENT · 2 FOLLOW · 3 LIKE, the active one glows, done ones get a gold tick. Posted comment "your-name red" highlighted |
+| S06 | 22.52–26.75 | KART DROP | The red kart falls in the beam (22.52), lands a beat later (22.87): impact; cut close to the rear wing: **YOUR-NAME** | "Every follower gets their own kart." "Your username." "Your color." "Your machine." | DRIVERS 001; KART #001 ASSIGNED |
+| S07 | 26.75–29.57 | THE GRID FILLS | Karts rain onto the grid | (music, landings on the beat) | Flood of example comments (accelerating); DRIVERS counter to 029 |
+| S08 | 29.57–36.63 | RACE | Cuts on bars, wheel and onboard on half bars: low tracking · side tracking · rear-wheel close-up · onboard · overtake · sweeping corner (Parabolica) | "Hundreds of drivers." "One track." (on the cut) "One champion." (on the cut to the overtake) | Live timing tower; at 34.5 YOUR-NAME passes YOUR-RIVAL for the lead. Floating name tags only in the two wide shots, never overlapping |
 | S09 | 36.63–45.10 | CALL TO ACTION | Starting grid from behind, one **empty glowing slot** | "Like." "Follow." "Pick your color." "Comment below and claim your kart!" … "Your kart is waiting." | Rules card (each step ticks on its spoken word), 12 colours, ANY LANGUAGE WORKS · 1 ACCOUNT = 1 KART · YOUR FIRST COLOR IS FINAL · RACE 1 WINNER: SECRET PRIZE. Five red lights on the beats (39.45–40.87); card leaves, lights hold red over YOUR SLOT. End card at 42.28 |
 
 The video says "like, follow, comment" as the owner asked. Technically a kart is assigned for a valid colour comment
@@ -61,7 +62,14 @@ with every overlay, shake and flash, and muxes `renders/trailer/audio/trailer_mi
     .venv/bin/python -I pkc_trailer/animatic.py    # renders/trailer/animatic.mp4 (30 fps, about 40 s)
 
 It contains no animation yet: its job is to approve timing, shot order, graphics and sync before the animation
-passes. Checked: the audio in the MP4 is offset 0 ms against the mix.
+passes. Checked: the audio in the MP4 is offset 0 ms against the mix; at the drop the music (9.80 s), the impact
+(9.81 s) and the cut (first frame after 9.812) line up.
+
+## Voice
+Gemini 3.8 Flash TTS, voice **Orus** (`pkc_audio/vo_gemini.py`): a directed read (audio profile, scene, a note per
+line), one request for the whole script plus one retake of the opening at a brisker pace. Pieces are cut at the
+pauses and cached; the timeline places each piece on its time. Kokoro stays available offline
+(`voice.engine: kokoro`).
 
 ## Next: animation (M4)
 - Hook: the kart comes alive (engine start, revs, rear wheel spinning, smoke) instead of a still frame.

@@ -4,7 +4,12 @@ assets_raw/
 *.zip
 # Render and cache output
 renders/
-cache/
+cache/*
+# the chosen voice takes are kept: Gemini never reads a line the same way twice, and the timeline fits these takes
+!cache/vo_gemini/
+cache/vo_gemini/*
+!cache/vo_gemini/Orus/
+cache/vo_gemini/Orus/audition_*/
 *.exr
 __pycache__/
 .venv/

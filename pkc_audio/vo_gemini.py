@@ -7,7 +7,10 @@ back into pieces at the longest silences, checked against the expected piece len
 cache/vo_gemini/<voice>/ (keyed by the script text), so the timeline can be re-timed without new requests.
 
     .venv/bin/python -I pkc_audio/vo_gemini.py audition Fenrir Algenib Puck Orus   # short casting takes
-    .venv/bin/python -I pkc_audio/vo_gemini.py script Algenib                       # all pieces for a voice
+    .venv/bin/python -I pkc_audio/vo_gemini.py script Orus                          # all pieces + retakes
+
+Retakes (RETAKES below) re-record a group of pieces with their own direction, e.g. a brisker opening; they
+are cached on their own and override the same pieces of the full take.
 
 The API key is never read here: requests go through the session proxy, which adds the key saved as a
 network secret for generativelanguage.googleapis.com (header x-goog-api-key).
@@ -69,6 +72,21 @@ NOTES = {
 }
 
 AUDITION = ["L01", "L02", "L04", "L07a", "L07b", "L12d", "L13"]
+
+INTRO = ["L01", "L02", "L03", "L04", "L05a", "L05b", "L05c"]
+# (tag, piece ids, extra direction for the whole group, per-piece notes): later groups win
+RETAKES = [
+    ("intro_brisk", INTRO,
+     "PACE: a fast trailer read. The whole opening has only eight seconds before the music drops: tight and "
+     "energetic, never lingering, no pauses inside a line; the drama comes from the voice, not from slowness.",
+     {"L01": "A quick, teasing dare, half-smiling, close to the mic.",
+      "L02": "Quick and punchy, grinning, the stress on YOUR; no pause before it.",
+      "L03": "A sudden hush, conspiratorial, but quick.",
+      "L04": "Hushed and fast, savouring 'secret prize' without slowing down.",
+      "L05a": "A playful smirk, quick.",
+      "L05b": "Low and quick, a beat of suspense.",
+      "L05c": "Explosive and short, a big grin: the music drops right after."}),
+]
 
 
 def pieces(cfg):
@@ -149,11 +167,14 @@ def split(a, sr, n):
     return out, [c[0] * 0.01 for c in cuts]
 
 
-def take(cfg, voice, ids=None, tag="script"):
-    """Synthesise (or load from cache) the pieces `ids` for `voice`; returns {piece id: audio}."""
+def take(cfg, voice, ids=None, tag="script", notes=None, extra=""):
+    """Synthesise (or load from cache) the pieces `ids` for `voice`; returns {piece id: audio}.
+    `notes` override NOTES per piece; `extra` is added to every piece's direction."""
     allp = pieces(cfg)
     sel = [(pid, txt) for pid, txt in allp if ids is None or pid in ids]
-    key = hashlib.sha1(json.dumps([sel, PROFILE, [NOTES.get(p, "") for p, _ in sel], MODEL]).encode()).hexdigest()[:12]
+    note = lambda pid: ((notes or {}).get(pid) or NOTES.get(pid, "Natural, conversational, confident.")) + (
+        f"\n{extra}" if extra else "")
+    key = hashlib.sha1(json.dumps([sel, PROFILE, [note(p) for p, _ in sel], MODEL]).encode()).hexdigest()[:12]
     d = os.path.join(CACHE, voice, f"{tag}_{key}")
     man = os.path.join(d, "manifest.json")
     if os.path.exists(man):
@@ -161,7 +182,7 @@ def take(cfg, voice, ids=None, tag="script"):
             m = json.load(f)
         return {pid: sf.read(os.path.join(d, f"{pid}.wav"), dtype="float32")[0] for pid in m["pieces"]}
     os.makedirs(d, exist_ok=True)
-    a, sr = synth([(txt, NOTES.get(pid, "Natural, conversational, confident.")) for pid, txt in sel], voice)
+    a, sr = synth([(txt, note(pid)) for pid, txt in sel], voice)
     sf.write(os.path.join(d, "take.wav"), a, sr)
     parts, gaps = split(a, sr, len(sel))
     for (pid, _), p in zip(sel, parts):
@@ -173,6 +194,14 @@ def take(cfg, voice, ids=None, tag="script"):
     return {pid: p for (pid, _), p in zip(sel, parts)}
 
 
+def script(cfg, voice):
+    """Every piece for `voice`: the full take, then the retakes on top."""
+    out = take(cfg, voice)
+    for tag, ids, extra, notes in RETAKES:
+        out.update(take(cfg, voice, ids, tag=tag, notes=notes, extra=extra))
+    return out
+
+
 def main(argv):
     with open(os.path.join(ROOT, "config/trailer.yaml")) as f:
         cfg = yaml.safe_load(f)
@@ -180,7 +209,7 @@ def main(argv):
     out = os.path.join(ROOT, "renders/audio/vo_tests")
     os.makedirs(out, exist_ok=True)
     for v in voices:
-        res = take(cfg, v, AUDITION if mode == "audition" else None, tag=mode)
+        res = take(cfg, v, AUDITION, tag=mode) if mode == "audition" else script(cfg, v)
         gap = np.zeros(int(0.45 * SR), np.float32)
         seq = np.concatenate([np.concatenate([res[p], gap]) for p in res])
         path = os.path.join(out, f"gemini_{mode}_{v}.wav")

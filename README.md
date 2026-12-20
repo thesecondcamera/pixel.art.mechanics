@@ -37,6 +37,7 @@ Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `mon
 | Trailer audio | `.venv/bin/python -I pkc_audio/trailer_audio.py` (voice, music, sound effects, mix) | `renders/trailer/audio/trailer_mix.wav` + `timing.json` |
 | Animatic | `.venv/bin/python -I pkc_trailer/animatic.py` | `renders/trailer/animatic.mp4` |
 | Voice casting (Gemini) | `.venv/bin/python -I pkc_audio/vo_gemini.py audition Fenrir Algenib Puck Orus` | `renders/audio/vo_tests/gemini_audition_*.wav` |
+| Voice script (Gemini) | `.venv/bin/python -I pkc_audio/vo_gemini.py script Orus` (whole script + retakes, cached) | `cache/vo_gemini/Orus/`, `renders/audio/vo_tests/gemini_script_Orus.wav` |
 | Tests | `.venv/bin/python -m pytest -q tests` | 45 tests |
 
 ## Code map

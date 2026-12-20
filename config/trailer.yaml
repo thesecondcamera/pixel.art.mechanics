@@ -4,52 +4,53 @@ fps: 60
 duration: 45.1
 music:
   file: assets/audio/music/final_lap_triumphs.mp3
-  start: 113.11           # trailer t=0 -> track 1:53.11; the drop (track 2:01.51) lands on t=8.4
+  start: 111.6985         # trailer t=0 -> track 1:51.70; the drop (track 2:01.51) lands on t=9.812
   gain_db: -4.5
-  muffle: [12.635, 15.458]  # "this track is empty": music low-passed for two bars, wind on top
+  muffle: [14.046, 16.869]  # "this track is empty": music low-passed for two bars, wind on top
   fade_out: [43.688, 45.1]
   bpm: 170.03
   bars: [1.342, 2.754, 4.165, 5.577, 6.988, 8.400, 9.812, 11.223, 12.635, 14.046, 15.458, 16.869, 18.281, 19.692, 21.104, 22.515, 23.927, 25.338, 26.750, 28.161, 29.573, 30.984, 32.396, 33.807, 35.219, 36.630, 38.042, 39.453, 40.865, 42.276, 43.688, 45.100]
 
 voice:
-  engine: kokoro            # kokoro (offline) | gemini (directed, pkc_audio/vo_gemini.py; needs the API key)
+  engine: gemini            # kokoro (offline) | gemini (directed, pkc_audio/vo_gemini.py; needs the API key)
   voice: am_fenrir          # Kokoro voice
-  gemini_voice: Algenib     # Gemini prebuilt voice, chosen after the casting takes
+  gemini_voice: Orus        # Gemini prebuilt voice, chosen by the owner from the casting takes
   opening_word: racist      # owner's request; "racer" = the brief's line
-  # t: start time, text, speed. A line may be split into `parts`, each synthesised on its own and
-  # placed on its own time: this gives real dramatic pauses and lets words land on beats and cuts.
+  # t: start time, text. A line may be split into `parts`, each recorded as its own piece and placed on
+  # its own time: real dramatic pauses, words landing on beats and cuts. `speed` is for Kokoro only;
+  # `tempo` (default 1) trims a Gemini piece without changing its pitch. Times fit the Orus takes.
   lines:
-    - {id: L01, t: 0.30,  text: "Are you a {opening_word}?", speed: 1.0}
-    - {id: L02, t: 1.35,  text: "Because this is YOUR race.", speed: 1.05}
-    - {id: L03, t: 2.92,  text: "And there's something else...", speed: 1.0}   # after the prize impact (2.754)
-    - {id: L04, t: 4.08,  text: "The winner of the first race gets a secret prize.", speed: 1.15}
+    - {id: L01, t: 0.18,  text: "Are you a {opening_word}?", speed: 1.0}
+    - {id: L02, t: 1.40,  text: "Because this is YOUR race.", speed: 1.05}  # "race" ends just before the hit
+    - {id: L03, t: 3.72,  text: "And there's something else...", speed: 1.0}   # a breath after the hit (3.460)
+    - {id: L04, t: 4.86,  text: "The winner of the first race gets a secret prize.", speed: 1.15}
     - id: L05
       parts:
-        - {t: 6.50, text: "You don't know what it is.", speed: 1.15}
-        - {t: 7.63, text: "But trust us..."}           # ...the drop hits (8.40)...
-        - {t: 8.55, text: "you'll want it."}
-    - {id: L06, t: 9.55,  text: "Welcome to the ultimate follower championship!", speed: 1.0}
+        - {t: 7.60, text: "You don't know what it is.", speed: 1.15}
+        - {t: 8.72, text: "But trust us..."}           # ...the music breaks, the drop hits (9.812)...
+        - {t: 9.86, text: "you'll want it."}
+    - {id: L06, t: 10.96, text: "Welcome to the ultimate follower championship!", speed: 1.0}
     - id: L07
       parts:
-        - {t: 12.75,  text: "But this track...", speed: 0.9}
-        - {t: 14.046, text: "is empty.", speed: 0.9}   # on the bar line, after a held breath
+        - {t: 14.16,  text: "But this track...", speed: 0.9}
+        - {t: 15.458, text: "is empty.", speed: 0.9}   # on the bar line, after a held breath
     - id: L08                                        # over the phone demo: each button has its word,
-      parts:                                         # the stressed syllable lands on the tap
-        - {t: 15.52,  text: "Here's how it works."}
-        - {t: 17.335, text: "Comment!"}              # POST tap 17.575 (stress +0.24 s)
-        - {t: 18.39,  text: "Follow!"}               # FOLLOW tap 18.634
-        - {t: 19.55,  text: "Like!"}                 # heart tap 19.692 (vowel peak ~+0.14 s)
-    - {id: L09, t: 21.55, text: "Every follower gets their own kart.", speed: 1.0}
+      parts:                                         # the stressed (first) syllable lands on the tap
+        - {t: 16.93,  text: "Here's how it works."}
+        - {t: 18.927, text: "Comment!"}              # POST tap 18.987 ("COM" nucleus +0.06 s)
+        - {t: 19.996, text: "Follow!"}               # FOLLOW tap 20.046 ("FOL" +0.05 s)
+        - {t: 21.054, text: "Like!"}                 # heart tap 21.104 (+0.05 s)
+    - {id: L09, t: 22.962, text: "Every follower gets their own kart.", speed: 1.0}
     - id: L10
       parts:
-        - {t: 23.55, text: "Your username."}
-        - {t: 24.45, text: "Your color."}
-        - {t: 25.30, text: "Your machine."}           # stress lands on the cut to the grid filling
+        - {t: 24.962, text: "Your username."}
+        - {t: 25.862, text: "Your color."}
+        - {t: 26.712, text: "Your machine."}          # stress lands on the cut to the grid filling
     - id: L11
       parts:
-        - {t: 29.60,  text: "Hundreds of drivers."}
-        - {t: 30.984, text: "One track."}              # on the cut
-        - {t: 32.396, text: "One champion."}           # on the cut
+        - {t: 31.011, text: "Hundreds of drivers."}
+        - {t: 32.396, text: "One track."}              # on the cut
+        - {t: 33.807, text: "One champion."}           # on the cut to the overtake
     - id: L12
       parts:
         - {t: 36.70, text: "Like."}                    # rules card ticks follow these words
@@ -61,21 +62,21 @@ voice:
 # Picture/sound events shared by the animatic, the animation and the sound effects (seconds).
 events:
   engine_start: 0.15
-  prize_hit: 2.754          # cut to the void, impact, a breath of silence
-  prize_title: 5.60         # "SECRET PRIZE" slams in on the words
-  prize_question: 6.47      # "???" on "You don't know what it is"
-  drop: 8.400               # music drop: flash, circuit reveal, title slam
+  prize_hit: 3.460          # on the beat after "YOUR race": cut to the void, impact, a breath of silence
+  prize_title: 6.86         # "SECRET PRIZE" slams in on the words
+  prize_question: 7.57      # "???" on "You don't know what it is"
+  drop: 9.812               # music drop: flash, circuit reveal, title slam
   # "how it works": a pixel phone over the empty track; a cursor does each step on a beat
-  phone_in: 15.458
-  click_field: 16.164
-  type_keys: [16.517, 16.693, 16.870]   # r, e, d on eighth notes
-  click_post: 17.575
-  click_follow: 18.634
-  click_like: 19.692        # on the bar
-  phone_out: 20.222
-  kart_drop: 21.104         # beam, the kart falls from the sky
-  kart_land: 21.457         # one beat later: impact, KART #001 ASSIGNED
-  flood: [25.338, 28.161]   # comments flood in, karts rain, counter to 029
+  phone_in: 16.869
+  click_field: 17.576
+  type_keys: [17.929, 18.105, 18.282]   # r, e, d on eighth notes
+  click_post: 18.987
+  click_follow: 20.046
+  click_like: 21.104        # on the bar
+  phone_out: 21.634
+  kart_drop: 22.515         # beam, the kart falls from the sky
+  kart_land: 22.869         # one beat later: impact, KART #001 ASSIGNED
+  flood: [26.750, 29.573]   # comments flood in, karts rain, counter to 029
   overtake: 34.50           # leaderboard swap in the overtake shot
   rules_in: 36.630
   rules_ticks: [36.70, 37.25, 37.95]
@@ -126,30 +127,31 @@ rules_card:
 # Shots. `still` = storyboard frame rendered by pkc_render/storyboard.py (look-dev frames are reused
 # where the framing already exists). Overlays are drawn by pkc_trailer/overlays.py.
 shots:
-  - {id: S01, t0: 0.000,  t1: 2.754,  kind: hook, name: HOOK,
+  - {id: S01, t0: 0.000,  t1: 3.460,  kind: hook, name: HOOK,
      desc: "Black. Engine starts. A kart in darkness, cyan rim light (animated in M4: revs, launches past camera).",
      still: hook_closeup}
-  - {id: S02, t0: 2.754,  t1: 8.400,  kind: prize, name: SECRET PRIZE,
+  - {id: S02, t0: 3.460,  t1: 9.812,  kind: prize, name: SECRET PRIZE,
      desc: "Impact cut to a dark void, golden backlit silhouette of a trophy-shaped object, rays. Never revealed.",
      still: prize}
-  - {id: S03, t0: 8.400,  t1: 12.635, kind: reveal, name: CIRCUIT REVEAL,
+  - {id: S03, t0: 9.812,  t1: 14.046, kind: reveal, name: CIRCUIT REVEAL,
      desc: "DROP. Aerial sweep over the empty circuit at golden hour, title slam.",
      still: reveal_aerial}
-  - {id: S04, t0: 12.635, t1: 15.458, kind: empty, name: EMPTY TRACK,
+  - {id: S04, t0: 14.046, t1: 16.869, kind: empty, name: EMPTY TRACK,
      desc: "Low wide on the empty pit straight. Music muffled, wind. DRIVERS: 0.",
      still: empty_straight}
-  - {id: S05, t0: 15.458, t1: 21.104, kind: tutorial, name: HOW IT WORKS,
+  - {id: S05, t0: 16.869, t1: 22.515, kind: tutorial, name: HOW IT WORKS,
      desc: "A pixel phone over the empty track shows an EXAMPLE post. A cursor taps the comment field, types RED (typewriter), posts it, taps FOLLOW, taps the heart. The phone drops away; a beam opens in the sky.",
      still: empty_straight}
-  - {id: S06, t0: 21.104, t1: 25.338, kind: drop, name: KART DROP,
+  - {id: S06, t0: 22.515, t1: 26.750, kind: drop, name: KART DROP,
      desc: "The red kart falls from the sky onto the grid, lands on the beat; push in to the wing: YOUR-NAME.",
      still: [drop_air, drop_wing]}
-  - {id: S07, t0: 25.338, t1: 28.161, kind: flood, name: THE GRID FILLS,
+  - {id: S07, t0: 26.750, t1: 29.573, kind: flood, name: THE GRID FILLS,
      desc: "Example comments flood in; karts rain onto the grid; counter races up.",
      still: grid_rain}
-  - {id: S08, t0: 28.161, t1: 36.630, kind: race, name: RACE,
-     desc: "One bar per shot: low tracking, side tracking, rear-wheel close-up, onboard, overtake, sweeping corner. Live leaderboard.",
-     still: [race_low, race_side, race_wheel, race_onboard, race_overtake, race_corner]}
+  - {id: S08, t0: 29.573, t1: 36.630, kind: race, name: RACE,
+     desc: "Cut on bars (wheel + onboard on half bars): low tracking, side tracking, rear-wheel close-up, onboard, overtake, sweeping corner. Live leaderboard.",
+     still: [race_low, race_side, race_wheel, race_onboard, race_overtake, race_corner],
+     cuts: [29.573, 30.984, 32.396, 33.102, 33.807, 35.219, 36.630]}   # wheel + onboard: half bars
   - {id: S09, t0: 36.630, t1: 45.100, kind: cta, name: CALL TO ACTION,
      desc: "Starting grid from behind, one empty glowing slot. Five red lights on the beat. Rules card. End card.",
      still: cta_grid}

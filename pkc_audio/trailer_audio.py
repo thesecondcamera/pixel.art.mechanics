@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import tempfile
 import sys
 
 import numpy as np
@@ -45,6 +46,18 @@ def loudnorm_2pass(src, dst, I=-16.0, TP=-1.5, LRA=11.0, extra=""):
     return js
 
 
+def stretch(a, tempo):
+    """Pitch-preserving tempo change (rubberband) for small trims of a directed take; 1.0 = untouched."""
+    if abs(tempo - 1.0) < 1e-3:
+        return a
+    with tempfile.TemporaryDirectory() as d:
+        src, dst = os.path.join(d, "in.wav"), os.path.join(d, "out.wav")
+        sf.write(src, a, SR)
+        ff("-i", src, "-af", f"rubberband=tempo={tempo}:pitch=1:transients=crisp:formant=preserved:pitchq=quality",
+           "-ar", str(SR), dst)
+        return sf.read(dst, dtype="float32")[0]
+
+
 def build_vo(cfg):
     v = cfg["voice"]
     os.makedirs(os.path.join(OUT, "lines"), exist_ok=True)
@@ -54,7 +67,7 @@ def build_vo(cfg):
     gem = None
     if v.get("engine") == "gemini":               # directed takes, cached (see pkc_audio/vo_gemini.py)
         from pkc_audio import vo_gemini
-        gem = vo_gemini.take(cfg, v["gemini_voice"])
+        gem = vo_gemini.script(cfg, v["gemini_voice"])
     pieces = []                                   # every synthesised piece, in timeline order
     for ln in v["lines"]:
         parts = ln.get("parts") or [{"t": ln["t"], "text": ln["text"], "speed": ln.get("speed", 1.0)}]
@@ -63,7 +76,7 @@ def build_vo(cfg):
             text = p["text"].format(opening_word=v.get("opening_word", "racer"))
             pid = ln["id"] if len(parts) == 1 else f"{ln['id']}{'abcdefgh'[k]}"
             if gem is not None:
-                a = gem[pid].astype(np.float32)
+                a = stretch(gem[pid].astype(np.float32), p.get("tempo", 1.0))
             else:
                 a = say(text, v["voice"], p.get("speed", ln.get("speed", 1.0))).astype(np.float32)
             sf.write(os.path.join(OUT, "lines", f"{pid}.wav"), a, SR)

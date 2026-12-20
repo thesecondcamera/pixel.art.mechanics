@@ -1,0 +1,40 @@
+{
+ "voice": "Orus",
+ "model": "gemini-3.8-flash-tts",
+ "sr": 24000,
+ "pieces": [
+  "L01",
+  "L02",
+  "L03",
+  "L04",
+  "L05a",
+  "L05b",
+  "L05c"
+ ],
+ "texts": {
+  "L01": "Are you a racist?",
+  "L02": "Because this is YOUR race.",
+  "L03": "And there's something else...",
+  "L04": "The winner of the first race gets a secret prize.",
+  "L05a": "You don't know what it is.",
+  "L05b": "But trust us...",
+  "L05c": "you'll want it."
+ },
+ "durations": {
+  "L01": 1.05,
+  "L02": 2.08,
+  "L03": 1.1,
+  "L04": 2.7,
+  "L05a": 1.06,
+  "L05b": 0.87,
+  "L05c": 0.68
+ },
+ "gaps_s": [
+  0.73,
+  0.58,
+  0.54,
+  0.71,
+  0.6,
+  0.77
+ ]
+}

@@ -59,7 +59,8 @@ class Still:
 
 # ------------------------------------------------------------------------------------------- edit
 def edit(cfg):
-    """Shot list -> [(t0, t1, still, shot)] segments. Multi-still shots cut on bar lines."""
+    """Shot list -> [(t0, t1, still, shot)] segments. Multi-still shots cut on bar lines, or on the
+    shot's own `cuts` (bars and beats) when it has them."""
     ev, bars = cfg["events"], cfg["music"]["bars"]
     segs = []
     for sh in cfg["shots"]:
@@ -69,6 +70,10 @@ def edit(cfg):
         elif sh["kind"] == "drop":
             # the kart falls on the bar and lands a beat later: cut to the wing on the impact
             segs += [(sh["t0"], ev["kart_land"], st[0], sh), (ev["kart_land"], sh["t1"], st[1], sh)]
+        elif "cuts" in sh:
+            cuts = sh["cuts"]
+            assert len(cuts) == len(st) + 1 and abs(cuts[0] - sh["t0"]) < 1e-3 and abs(cuts[-1] - sh["t1"]) < 1e-3
+            segs += [(a, b, s, sh) for a, b, s in zip(cuts, cuts[1:], st)]
         else:
             cuts = [b for b in bars if sh["t0"] - 1e-3 <= b <= sh["t1"] + 1e-3]
             if len(cuts) != len(st) + 1:
