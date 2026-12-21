@@ -159,7 +159,9 @@ def yaw_from_heading(hx: float, hy: float) -> float:
 def pose_wheels(root, distance: float, steer: float = 0.0):
     """distance: metres rolled (forward > 0) -> each wheel turns by -distance / its radius about X
     (a forward-rolling wheel turns negatively about +X when the kart faces +Y).
-    steer: front-wheel angle in radians, > 0 = left. The steering wheel turns ~6x the road-wheel angle."""
+    steer: front-wheel angle in radians, > 0 = left. The steering wheel turns ~6x the road-wheel angle
+    about the steering column (template json steer_axis; it used to be set as an Euler angle on a
+    quaternion-mode object, so it never turned)."""
     pid = root.name
     for w in ("wheel_FL", "wheel_FR", "wheel_RL", "wheel_RR"):
         o = bpy.data.objects.get(f"{pid}.{w}")
@@ -167,5 +169,7 @@ def pose_wheels(root, distance: float, steer: float = 0.0):
             continue
         o.rotation_euler = (-distance / o["pkc_radius"], 0.0, steer if w.startswith("wheel_F") else 0.0)
     st = bpy.data.objects.get(f"{pid}.steer")
-    if st is not None:
-        st.rotation_euler = (0.0, 0.0, template_info()["steer_sign"] * steer * 6.0)
+    if st is not None:                                 # turns about its (tilted) steering column
+        info = template_info()
+        st.rotation_mode = "AXIS_ANGLE"
+        st.rotation_axis_angle = (info["steer_sign"] * steer * 6.0, *info["steer_axis"])
