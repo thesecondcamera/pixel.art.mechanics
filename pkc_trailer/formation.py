@@ -267,7 +267,7 @@ class Reel:
             good = pid in (1, 7, 9, 11)
             paste(im, text_img(rep[pid], CYAN if good else GOLD, fnt="silk", outline=None), x + w - 4, ry + 1, "rt")
         if u > 0.06 * len(rep) + 0.1:
-            ry = y + 18 + len(rep) * 13
+            ry = y + 21 + len(rep) * 13
             on = int(t * 3) % 2 == 0
             ov.panel(im, x, ry, w, 40, fill=CYAN if on else NAVY, border=CYAN, alpha=1.0, shadow=False)
             c = INK if on else CYAN
