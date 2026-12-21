@@ -269,10 +269,10 @@ class Reel:
         if u > 0.06 * len(rep) + 0.1:
             ry = y + 18 + len(rep) * 13
             on = int(t * 3) % 2 == 0
-            ov.panel(im, x, ry, w, 17, fill=CYAN if on else NAVY, border=CYAN, alpha=1.0, shadow=False)
+            ov.panel(im, x, ry, w, 40, fill=CYAN if on else NAVY, border=CYAN, alpha=1.0, shadow=False)
             c = INK if on else CYAN
-            paste(im, text_img("#015 YOU?", c, fnt="ps2p", outline=None), x + 7, ry + 3)
-            paste(im, text_img("COMMENT A COLOR", c, fnt="silkb", outline=None), x + w - 6, ry + 3, "rt")
+            paste(im, text_img("#015  YOU?", c, fnt="ps2p", outline=None), x + w // 2, ry + 5, "mt")
+            paste(im, text_img("COMMENT A COLOR", c, scale=2, fnt="ps2p", outline=None), x + w // 2, ry + 18, "mt")
 
     # --------------------------------------------------------------------------------------- frame
     def frame(self, t):
@@ -343,7 +343,7 @@ def main():
     out = a.out or os.path.join(OUT, "preview.mp4" if a.preview else "formation_lap.mp4")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
            "-i", a.audio, "-map", "0:v", "-map", "1:a", "-vf", f"scale={W * SCALE}:{H * SCALE}:flags=neighbor",
-           "-c:v", "libx264", "-preset", "medium", "-crf", "20" if a.preview else "14", "-pix_fmt", "yuv420p",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "24" if a.preview else "14", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "256k", "-t", f"{dur:.3f}", "-movflags", "+faststart", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(int(round(dur * fps))):
