@@ -12,7 +12,9 @@ def gltf_to_blender(p):
 
 
 def track_point_blender(track, station: int, lateral: float = 0.0, up: float = 0.0):
-    """World (Blender) position at a track station with a lateral offset (+ = left of travel direction)."""
+    """World (Blender) position at a track station with a lateral offset. In Blender space a positive
+    offset is to the RIGHT of the travel direction (the track data's "left" names its +lateral side, as
+    seen in the mirrored glTF top view; width_left is the room on that +lateral side)."""
     c = track["centre"][station]; n = track["normal"][station]
     xz = c + lateral * n
     y = float(track["height"][station]) + up

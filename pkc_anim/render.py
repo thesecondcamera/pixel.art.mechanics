@@ -42,8 +42,12 @@ PARK = Vector((0.0, 0.0, -1000.0))
 
 
 # -------------------------------------------------------------------------------------------- scene
-class CircuitStage:
+class Stage:
+    """The circuit scene with all 29 example karts (built once), plus the dark void stage of the hook
+    and the prize (built on first use, in the same file)."""
+
     def __init__(self, samples):
+        self.samples = samples
         bpy.ops.wm.open_mainfile(filepath=os.path.join(ROOT, "data/blend/circuit.blend"))
         self.sc = sc = bpy.context.scene
         cycles_preset(sc, w=360, h=640, samples=samples)
@@ -61,6 +65,34 @@ class CircuitStage:
         for r in self.roots.values():
             tag_kart(r)
             place(r, PARK, 0.0)
+        veh = bpy.data.collections.get("circuit_vehicles")      # parked scenery cars: the track is empty
+        if veh is not None:
+            for o in veh.all_objects:
+                o.hide_render = True
+        from pkc_render.storyboard import slot_glow
+        fx = bpy.data.collections.new("FX"); sc.collection.children.link(fx)
+        self.glow = slot_glow(fx); self.glow.hide_render = True
+        li = bpy.data.lights.new("FX_BEAM", "POINT"); li.color = (0.35, 1.0, 0.95); li.shadow_soft_size = 0.6
+        self.beam = bpy.data.objects.new("FX_BEAM", li); fx.objects.link(self.beam); self.beam.hide_render = True
+        self.void = None
+
+    # ------------------------------------------------------------------------------------- stages
+    def stage_for(self, plan):
+        if plan.scene == "void":
+            if self.void is None:
+                from pkc_render.storyboard import build_void
+                vs, vcam, kart, tro, lk, lp, floor = build_void()
+                vs.cycles.samples = self.samples
+                vs.cycles.pixel_filter_type = "BOX"; vs.cycles.filter_width = 1.0
+                vs.render.fps = S.FPS
+                li = bpy.data.lights.new("PRIZE_SWEEP", "AREA"); li.color = (1.0, 0.85, 0.55); li.size = 0.25
+                sw = bpy.data.objects.new("PRIZE_SWEEP", li); vs.collection.objects.link(sw)
+                sw.visible_glossy = True
+                self.void = dict(sc=vs, cam=vcam, roots={101: kart}, trophy=tro, floor=floor, sweep=sw,
+                                 key=lk[1], keys={"kart": lk[1], "prize": lp[0]})
+            v = self.void
+            return v["sc"], v["cam"], v["roots"]
+        return self.sc, self.cam, self.roots
 
     def set_preset(self, name):
         """A named lookdev preset, or an explicit (elevation, azimuth, sun strength, sky strength)."""
@@ -69,34 +101,47 @@ class CircuitStage:
             self.sun = golden_hour(self.sc, elevation_deg=el, azimuth_deg=az, sun_strength=ss, sky_strength=sk)
             self.preset = name
 
-    def ground(self, plan):
+    def ground(self, plan, roots):
         """Real ground height, pitch and roll under every visible kart (raycasts onto the circuit only:
-        karts are parked far below while casting). Lightly smoothed so kerbs read as bumps, not jitter."""
-        for r in self.roots.values():
+        karts are parked far below while casting). Lightly smoothed so kerbs read as bumps, not jitter.
+        Plans with raycast=False (void stage) give the final height in the z column."""
+        out = {}
+        if not plan.raycast:
+            for pid, rows in plan.karts.items():
+                out[pid] = np.stack([rows[:, 2], np.zeros(len(rows)), np.zeros(len(rows))], 1)
+            return out
+        for r in roots.values():
             place(r, PARK, 0.0)
         bpy.context.view_layer.update()
-        out = {}
         for pid, rows in plan.karts.items():
             vis = plan.visible[pid]
             g = np.zeros((len(rows), 3))
             g[:, 0] = rows[:, 2]
+            cache = {}
             for i in np.flatnonzero(vis):
-                try:
-                    g[i] = ground_pose(self.sc, float(rows[i, 0]), float(rows[i, 1]), float(rows[i, 3]))
-                except (ZeroDivisionError, TypeError):          # off the mesh: keep the track height
-                    g[i] = (rows[i, 2], 0.0, 0.0)
-            if vis.sum() > 4 and len(plan.frames) > 1:
+                key = (round(float(rows[i, 0]), 3), round(float(rows[i, 1]), 3), round(float(rows[i, 3]), 3))
+                if key not in cache:                      # parked grid karts: one raycast, not one per frame
+                    try:
+                        cache[key] = ground_pose(self.sc, *key)
+                    except (ZeroDivisionError, TypeError):    # off the mesh: keep the track height
+                        cache[key] = (rows[i, 2], 0.0, 0.0)
+                g[i] = cache[key]
+            if vis.sum() > 4 and len(plan.frames) > 1 and len(cache) > 4:
                 dt = float(plan.frames[1] - plan.frames[0]) / S.FPS
                 for k in range(3):
                     g[vis, k] = zero_phase(g[vis, k], dt, 0.02)
             out[pid] = g
         return out
 
-    def pose(self, plan, ground, i):
+    # -------------------------------------------------------------------------------------- frame
+    def pose(self, plan, ground, i, sc, cam, roots):
+        P = plan.props
         shown = []
-        for pid, r in self.roots.items():
+        for pid, r in roots.items():
             rows = plan.karts.get(pid)
             vis = rows is not None and bool(plan.visible[pid][i])
+            if plan.scene == "void":
+                vis = vis and P.get("show", {}).get("kart", True)
             for o in [r] + list(r.children_recursive):
                 o.hide_render = not vis
             if not vis:
@@ -105,18 +150,58 @@ class CircuitStage:
             x, y, _, yaw, dz, dp, dr, wheel, steer, lean = rows[i]
             z, pitch, roll = ground[pid][i]
             place(r, Vector((x, y, z + dz)), yaw, pitch + dp, roll + dr)
+            r.scale = tuple(P["kart_scale"][pid][i]) if pid in P.get("kart_scale", {}) else (1.0, 1.0, 1.0)
             pose_wheels(r, distance=float(wheel), steer=float(steer))
-            h = bpy.data.objects.get(f"KART.{pid}.helmet")
+            h = bpy.data.objects.get(f"{r.name}.helmet")
             if h is not None:
-                h.rotation_euler = (0.0, float(lean), 0.0)
+                hy = float(P["helmet_yaw"][pid][i]) if pid in P.get("helmet_yaw", {}) else 0.0
+                h.rotation_euler = (0.0, float(lean), hy)
             shown.append(r)
-        loc, tgt, lens = plan.cam[i, :3], plan.cam[i, 3:6], plan.cam[i, 6]
-        q = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y")
+        for name, e in P.get("lights", {}).items():
+            bpy.data.objects[name].data.energy = float(e[i])
+        if plan.scene == "void":
+            v = self.void; show = P.get("show", {})
+            v["trophy"].hide_render = not show.get("trophy", False)
+            v["floor"].hide_render = not show.get("floor", True)
+            for o in bpy.data.objects:
+                if o.name.startswith(("HOOK_", "PRIZE_")) and o.type == "LIGHT":
+                    o.hide_render = (o.name.startswith("HOOK_") and not show.get("kart", True)) or \
+                                    (o.name.startswith("PRIZE_") and not show.get("trophy", False))
+            v["trophy"].rotation_euler = (0.0, 0.0, float(P["trophy_yaw"][i]) if "trophy_yaw" in P else 0.0)
+            if "sweep" in P:
+                x, y, z, e = P["sweep"][i]
+                v["sweep"].location = (x, y, z); v["sweep"].data.energy = float(e)
+                aim_at = v["trophy"].location + Vector((0, 0, 0.6))
+                v["sweep"].rotation_euler = (aim_at - Vector((x, y, z))).to_track_quat("-Z", "Y").to_euler()
+            else:
+                v["sweep"].data.energy = 0.0
+        else:
+            g = P.get("slot_glow")
+            self.glow.hide_render = g is None
+            if g is not None:
+                x, y, z, yw, e = g[i]
+                self.glow.location = (x, y, z); self.glow.rotation_euler = (0.0, 0.0, yw)
+                em = self.glow.active_material.node_tree.nodes.get("Emission")
+                if em is not None:
+                    em.inputs["Strength"].default_value = float(e)
+            b = P.get("beam_light")
+            self.beam.hide_render = b is None or float(b[i][3]) <= 0.0
+            if b is not None:
+                self.beam.location = tuple(b[i][:3]); self.beam.data.energy = float(b[i][3])
+        loc, tgt, lens = Vector(plan.cam[i, :3]), Vector(plan.cam[i, 3:6]), plan.cam[i, 6]
+        roll = 0.0
+        if plan.mount is not None:                      # on-board: rigid on the rendered chassis (bumps, kerbs)
+            bpy.context.view_layer.update()             # the chassis matrix must be this frame's
+            pid, cl, ll = plan.mount
+            M = bpy.data.objects[f"KART.{pid}.chassis"].matrix_world
+            loc, tgt = M @ Vector(cl[i]), M @ Vector(ll[i])
+            roll = -(M.to_euler("ZXY").y)
+        q = (tgt - loc).to_track_quat("-Z", "Y")
         p, yw, rl = plan.cam_rot[i]
-        q = q @ Euler((p, yw, rl), "XYZ").to_quaternion()
-        self.cam.location = Vector(loc)
-        self.cam.rotation_mode = "QUATERNION"; self.cam.rotation_quaternion = q
-        self.cam.data.lens = float(lens)
+        q = q @ Euler((p, yw, rl + roll), "XYZ").to_quaternion()
+        cam.location = loc
+        cam.rotation_mode = "QUATERNION"; cam.rotation_quaternion = q
+        cam.data.lens = float(lens)
         bpy.context.view_layer.update()
         return shown
 
@@ -167,14 +252,15 @@ def stylise_frame(base, prev):
 
 # ---------------------------------------------------------------------------------------------- main
 def render_plan(stage, plan, out, force=False):
-    sc, cam = stage.sc, stage.cam
+    sc, cam, roots = stage.stage_for(plan)
     d = os.path.join(out, plan.name); os.makedirs(d, exist_ok=True)
-    stage.set_preset(plan.preset)
+    if plan.scene != "void":
+        stage.set_preset(plan.preset)
     todo = [i for i, f in enumerate(plan.frames) if force or not os.path.exists(os.path.join(d, f"f{f:05d}_px.png"))]
     if not todo:
         print(f"[anim] {plan.name}: all {len(plan.frames)} frames done", flush=True)
         return
-    ground = stage.ground(plan)
+    ground = stage.ground(plan, roots)
     prev = None
     t0 = time.time(); done = 0
     for i, f in enumerate(plan.frames):
@@ -184,8 +270,12 @@ def render_plan(stage, plan, out, force=False):
             prev = np.load(ix)["idx"].astype(np.int64) if os.path.exists(ix) else None
             continue
         sc.frame_current = int(f)
-        shown = stage.pose(plan, ground, i)
-        meta = frame_meta(sc, cam, stage.sun, shown, look_overrides=plan.look_overrides)
+        shown = stage.pose(plan, ground, i, sc, cam, roots)
+        key = stage.sun if plan.scene != "void" else stage.void["keys"]["kart" if plan.props.get("show", {}).get("kart") else "prize"]
+        meta = frame_meta(sc, cam, key, shown, look_overrides=plan.look_overrides)
+        if plan.scene == "void":
+            from pkc_render.passes import CLASS_INDEX
+            meta["class_index"].update({str(CLASS_INDEX[k]): k for k in ("prize", "fx", "void")})
         meta["t"] = round(float(plan.t[i]), 4)
         meta["view_proj"] = view_projection(sc, cam)
         meta["camera"]["matrix_world"] = [list(r) for r in cam.matrix_world]
@@ -194,6 +284,8 @@ def render_plan(stage, plan, out, force=False):
         meta["kart_pose"] = {r["pkc_participant_id"]: [list(r.matrix_world.translation), r.rotation_euler.z,
                                                        float(plan.karts[int(r["pkc_participant_id"])][i, 7])]
                              for r in shown}
+        for name, pts in plan.props.get("points", {}).items():
+            meta["anchors"][name] = screen(sc, cam, pts[i])
         if plan.sim_t is not None:
             meta["sim_t"] = round(float(plan.sim_t[i]), 4)
         render_with_passes(sc, base, meta)
@@ -214,9 +306,9 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--frames", default=None, help="global frame range a:b (inclusive a, exclusive b)")
     a = ap.parse_args()
-    names = list(S.PLANS) if a.shots == ["all"] else a.shots
+    names = S.all_plans() if a.shots == ["all"] else a.shots
     out = a.out or os.path.join(ROOT, "renders/anim" if a.step == 1 else "renders/anim_preview")
-    stage = CircuitStage(a.samples)
+    stage = Stage(a.samples)
     for name in names:
         p = S.plan(name)
         keep = p.frames[p.frames % a.step == 0]

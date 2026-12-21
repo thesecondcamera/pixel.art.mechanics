@@ -97,9 +97,11 @@ def _toward(h, target, frac):
 
 def hue_shifted_ramp(hexstr: str, steps=(-0.30, -0.19, -0.09, 0.0, 0.10, 0.19),
                      shadow_hue=300.0, light_hue=85.0, shadow_shift=22.0, light_shift=14.0,
-                     L_min=0.13, L_max=0.97):
+                     L_min=0.13, L_max=0.97, light_taper=0.35):
     """Pixel-art ramp around a key colour: darker shades drift toward violet, lighter ones toward
-    warm yellow (golden-hour light), chroma tapers at both ends. Returns sRGB hex list, dark -> light."""
+    warm yellow (golden-hour light), chroma tapers at both ends. Returns sRGB hex list, dark -> light.
+    A colour whose identity the warm drift would blur (red lights drifting to coral, read as orange) sets
+    a smaller light_shift / light_taper in config/palette.yaml (`ramp:`)."""
     L0, C0, h0 = to_lch(srgb_to_oklab(hex_to_srgb(hexstr)))
     Ls = L0 + np.array(steps)
     if Ls.min() < L_min:          # very dark key (black kart): slide the ramp up
@@ -117,7 +119,7 @@ def hue_shifted_ramp(hexstr: str, steps=(-0.30, -0.19, -0.09, 0.0, 0.10, 0.19),
         elif s > 0:
             frac = min(1.0, s / 0.19)
             h = _toward(h0, light_hue, frac * light_shift / 60.0) if C0 > 0.02 else light_hue
-            C = C0 * (1.0 - 0.35 * frac) if C0 > 0.02 else 0.015
+            C = C0 * (1.0 - light_taper * frac) if C0 > 0.02 else 0.015
         else:
             h, C = h0, C0
         lch = gamut_clip([L, C, h])

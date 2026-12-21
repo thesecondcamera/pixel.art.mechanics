@@ -131,6 +131,15 @@ def fall(d=0.36, db=-14):
     return norm(sweep(1900, 520, d, curve=1.0) * (0.3 + 0.7 * tt(d) / d), db)
 
 
+def screech(d, db=-18):
+    """Rear tyres spinning on the spot: a squealing narrow band that wobbles, rising with the revs."""
+    t = tt(d); u = t / d
+    f = 1900 + 500 * u + 120 * np.sin(2 * np.pi * 7 * t)
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    x = 0.6 * band(noise(d), 1500, 4200) * (0.5 + 0.5 * tone) + 0.25 * tone
+    return norm(x * np.minimum(t / 0.08, 1), db)
+
+
 def beep(f=880, d=0.16, db=-12):
     t = tt(d)
     x = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * 3 * f * t)
@@ -170,12 +179,19 @@ def build(cfg):
             k = min(len(x), n_(fade_out)); x[-k:] *= np.linspace(1, 0, k)
         track[i:i + len(x)] += x[:len(track) - i]
 
-    # hook: starter, the engine catches, revs twice, hard cut on the prize impact
+    # hook (pkc_anim.story.hook_plan): starter, the engine catches, a blip, the revs build while the rear
+    # tyres smoke (2.05-2.95), launch at HOOK_LAUNCH with a tyre screech, the kart rips past the lens at
+    # HOOK_PASS (whoosh), hard cut on the prize impact
+    from pkc_anim.story import HOOK_LAUNCH, HOOK_PASS
     e0 = ev["engine_start"]
     put(e0, starter())
-    hook = engine([(0, 45), (0.25, 48), (0.45, 120), (0.75, 70), (1.05, 52), (1.4, 150), (1.75, 210),
-                   (2.05, 95), (2.4, 230)], ev["prize_hit"] - e0 - 0.35, db=-13)
+    L = HOOK_LAUNCH - e0 - 0.35
+    hook = engine([(0, 45), (0.25, 48), (0.45, 120), (0.75, 70), (1.05, 52), (1.3, 140), (1.55, 96),
+                   (1.85, 185), (L - 0.15, 235), (L, 205), (L + 0.12, 260), (L + 0.6, 310)],
+                  ev["prize_hit"] - e0 - 0.35, db=-13)
     put(e0 + 0.35, hook, fade_out=0.015)
+    put(2.05, screech(HOOK_LAUNCH + 0.25 - 2.05, db=-19), fade_out=0.2)
+    put(HOOK_PASS - 0.28, whoosh(0.5, up=False, db=-10))
     put(ev["prize_hit"], impact(db=-2))
     put(ev["prize_title"] - 0.05, shimmer())
     put(ev["drop"] - 0.9, riser(0.9))
@@ -195,11 +211,10 @@ def build(cfg):
     put(ev["kart_drop"], fall())
     put(ev["kart_land"], thump(db=-3))
     put(ev["kart_land"], impact(1.0, 80, 40, db=-8))
-    # the grid fills: small landings on the beat
-    f0, f1 = ev["flood"]
-    beat = 60.0 / cfg["music"]["bpm"]
-    for t in np.arange(f0 + beat, f1 - 0.05, beat):
-        put(t, thump(0.3, db=-15))
+    # the grid fills: a small landing for every kart, as it touches down in the animation
+    from pkc_anim.story import FLOOD_FALL, flood_arrivals
+    for k, t in enumerate(flood_arrivals() + FLOOD_FALL):
+        put(t, thump(0.3, db=-16 - 2 * (k % 2)))
     # race: an engine bed (three karts, slightly detuned) + a pass on the side and overtake shots
     race = next(s for s in cfg["shots"] if s["kind"] == "race")
     d = race["t1"] - race["t0"]

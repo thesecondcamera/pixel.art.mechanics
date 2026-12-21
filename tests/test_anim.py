@@ -37,14 +37,14 @@ def test_track_frame_matches_reference():
         assert abs(float(np.dot(L[0], H[0]))) < 1e-9
 
 
-@pytest.mark.parametrize("name", list(shots.PLANS))
+@pytest.mark.parametrize("name", shots.all_plans())
 def test_plans_fit_their_shot_and_keep_cameras_clear(name):
     p = shots.plan(name)
     assert np.all(np.diff(p.frames) == 1)
     assert p.cam.shape == (len(p.frames), 7) and np.isfinite(p.cam).all()
     for pid, rows in p.karts.items():
         vis = p.visible[pid]
-        if not vis.any():
+        if not vis.any() or (p.mount is not None and p.mount[0] == pid):     # on-board: rides that kart
             continue
         d = np.linalg.norm(rows[vis, :3] - p.cam[vis, :3], axis=1)
         assert d.min() > 1.3, f"{name}: camera {d.min():.2f} m from kart {pid}"

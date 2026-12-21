@@ -47,7 +47,7 @@ class Palette:
         kr = look["kart_ramp"]
         for key, c in look["kart_colors"].items():
             ramps[f"kart_{key}"] = hue_shifted_ramp(c["hex"], steps=kr["steps"], shadow_hue=kr["shadow_hue"],
-                                                    light_hue=kr["light_hue"])
+                                                    light_hue=kr["light_hue"], **c.get("ramp", {}))
         self.ramps = ramps
         hexes, self.index = [], {}
         for name, ramp in ramps.items():

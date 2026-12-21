@@ -7,7 +7,11 @@ A Plan holds, for every frame of a shot (global frame index = trailer time x 60)
     visible[pid] (m,)    bool
     cam          (m, 7)  location xyz, look-at target xyz, lens mm (after the camera springs)
     cam_rot      (m, 3)  extra local rotation (pitch, yaw, roll) rad: impact shake, dutch angle
-    props        dict    per-shot extras (glowing slot, light beam, ...)
+    props        dict    per-shot extras, all optional, per-frame arrays:
+                         kart_scale {pid: (m,3)}  squash and stretch      helmet_yaw {pid: (m,)}
+                         lights {object name: (m,) energy}               points {name: (m,3)} anchors to export
+                         slot_glow (m,5) x, y, z, yaw, strength           beam_light (m,4) x, y, z, energy
+                         trophy_yaw (m,)   sweep (m,4) x, y, z, energy     show {kart, trophy, floor} (void stage)
 
 Race shots take the karts from the simulated demo race (data/trailer/race_demo.npz): nothing in them is
 keyframed by hand. Each race shot maps trailer time to race time (`sim_time`), and its camera rig follows
@@ -49,6 +53,8 @@ def frames_of(t0, t1):
 
 def track_frame(s, lat=0.0, up=0.0):
     """Arrays of track poses: position (m, 3) Blender, heading (m, 3), left (m, 3). s wraps per lap.
+    NB: a positive `lat` is to the RIGHT of travel in Blender space (left = -lat); width_left is the room
+    on the +lat side.
     Vectorised version of pkc_render.coords.track_pose_blender (same interpolation, same axes)."""
     s = np.atleast_1d(np.asarray(s, float))
     lat = np.broadcast_to(np.asarray(lat, float), s.shape); up = np.broadcast_to(np.asarray(up, float), s.shape)
@@ -89,15 +95,24 @@ class Plan:
     anchors: tuple = ()
     look_overrides: dict | None = None
     sim_t: np.ndarray | None = None          # race time per frame (race shots), for the leaderboard
+    mount: tuple | None = None               # (pid, cam (m,3), target (m,3)) in the kart's chassis frame:
+                                             # an on-board camera, moved rigidly by the rendered kart
+    raycast: bool = True                     # False: z column is the final height (void stage, flying karts)
 
     def window(self, frames):
         """Sub-plan for a subset of this plan's frames (preview step, or a frame range)."""
         k = np.searchsorted(self.frames, frames)
-        return Plan(self.name, self.frames[k], self.t[k], {p: a[k] for p, a in self.karts.items()},
-                    {p: a[k] for p, a in self.visible.items()}, self.cam[k], self.cam_rot[k], self.scene,
-                    self.preset, {n: (v[k] if isinstance(v, np.ndarray) and len(v) == len(self.frames) else v)
-                                  for n, v in self.props.items()},
-                    self.anchors, self.look_overrides, None if self.sim_t is None else self.sim_t[k])
+        m = len(self.frames)
+
+        def sl(v):                       # per-frame arrays (also inside nested prop dicts) are sliced
+            if isinstance(v, dict):
+                return {n: sl(x) for n, x in v.items()}
+            return v[k] if isinstance(v, np.ndarray) and v.ndim >= 1 and len(v) == m else v
+        return Plan(self.name, self.frames[k], self.t[k], sl(self.karts), sl(self.visible), self.cam[k],
+                    self.cam_rot[k], self.scene, self.preset, sl(self.props), self.anchors, self.look_overrides,
+                    None if self.sim_t is None else self.sim_t[k],
+                    None if self.mount is None else (self.mount[0], self.mount[1][k], self.mount[2][k]),
+                    self.raycast)
 
 
 def sun_rel(heading, side_deg, elevation=17.0, strength=7.0, sky=0.30):
@@ -149,10 +164,41 @@ def kart_rows(ts, st, pid_index, pid):
     j = pid_index
     s = st["s"][:, j]; lat = st["lat"][:, j]; v = st["v"][:, j]; yr = st["yaw"][:, j]
     P, H, _ = track_frame(s, lat)
-    yaw = yaw_from_heading(H[:, 0], H[:, 1]) + yr
+    yaw = yaw_from_heading(H[:, 0], H[:, 1]) - yr      # sim yaw > 0 steers toward +lat = right = clockwise
     bm = body_motion(ts, yaw, v, pid)
-    return np.stack([P[:, 0], P[:, 1], P[:, 2], np.unwrap(yaw), bm["dz"], bm["pitch"], bm["roll"], s,
+    return np.stack([P[:, 0], P[:, 1], P[:, 2], np.unwrap(yaw), bm["dz"], bm["pitch"], bm["roll"], wheel_display(s),
                      bm["steer"], bm["lean"]], 1)
+
+
+WHEEL_RADIUS = 0.215
+SPIN_CAP = 0.5                  # rad per 60 fps frame
+
+
+def wheel_display(s):
+    """Rolled distance for the wheel pose, with the spin capped at SPIN_CAP rad per frame. A real wheel at
+    130 km/h turns ~2.2 rad per frame: its five spokes would strobe backwards (wagon-wheel effect) and the
+    pixel-art frame has no motion blur to hide it. Under the cap they still read as spinning forwards."""
+    d = np.diff(np.asarray(s, float), prepend=float(s[0]))
+    return float(s[0]) + np.cumsum(np.clip(d, -SPIN_CAP * WHEEL_RADIUS, SPIN_CAP * WHEEL_RADIUS))
+
+
+def local_to_world(rows, local):
+    """Kart-local points (m, 3) (x right, y forward, z up) -> world, using plan rows (flat: no pitch/roll)."""
+    yaw = rows[:, 3]; c, sn = np.cos(yaw), np.sin(yaw)
+    x = rows[:, 0] + c * local[:, 0] - sn * local[:, 1]
+    y = rows[:, 1] + sn * local[:, 0] + c * local[:, 1]
+    return np.stack([x, y, rows[:, 2] + local[:, 2]], 1)
+
+
+def lead_pass():
+    import json
+    with open(os.path.splitext(RACE_PATH)[0] + ".json") as fh:
+        return json.load(fh)["trailer"]["lead_pass"]
+
+
+def race_cut(k):
+    c = SHOTS["S08"]["cuts"]
+    return c[k], c[k + 1]
 
 
 def race_shot(name, t0, t1, sim_time, rig, smooth=(0.30, 0.18), anchors=(), radius=140.0, impacts=(),
@@ -169,8 +215,18 @@ def race_shot(name, t0, t1, sim_time, rig, smooth=(0.30, 0.18), anchors=(), radi
     st = R.at(ts)
     karts = {pid: kart_rows(ts, st, j, pid) for j, pid in enumerate(R.pids)}
     tau = np.clip((te - t0) / (t1 - t0), 0.0, 1.0)
-    loc, tgt, lens, ref = rig(te, ts, karts, tau)
-    loc = ref + smooth_damp(loc - ref, DT, smooth[0]); tgt = ref + smooth_damp(tgt - ref, DT, smooth[1])
+    mount = None
+    if isinstance(rig, tuple):                          # ("mount", pid, cam_local, target_local, lens)
+        _, mpid, cl, ll, lens = rig
+        rows = karts[mpid]
+        cl = np.broadcast_to(np.asarray(cl, float), (len(te), 3)); ll = np.broadcast_to(np.asarray(ll, float), (len(te), 3))
+        loc = local_to_world(rows, cl); tgt = local_to_world(rows, ll)
+        lens = np.full(len(te), float(lens))
+        mount = (mpid, cl[pre:].copy(), ll[pre:].copy())
+    else:
+        loc, tgt, lens, ref = rig(te, ts, karts, tau)
+        rl, rt = ref if isinstance(ref, tuple) else (ref, ref)
+        loc = rl + smooth_damp(loc - rl, DT, smooth[0]); tgt = rt + smooth_damp(tgt - rt, DT, smooth[1])
     cam = np.concatenate([loc, tgt, np.asarray(lens, float)[:, None]], 1)[pre:]
     karts = {p: a[pre:] for p, a in karts.items()}
     vis = {p: np.linalg.norm(a[:, :2] - cam[:, :2], axis=1) < radius for p, a in karts.items()}
@@ -180,7 +236,7 @@ def race_shot(name, t0, t1, sim_time, rig, smooth=(0.30, 0.18), anchors=(), radi
         mid = len(t) // 2
         hd = karts[pid][mid, 3]
         preset = sun_rel((-math.sin(hd), math.cos(hd)), side, el)
-    return Plan(name, f, t, karts, vis, cam, rot, preset=preset, anchors=tuple(anchors), sim_t=ts[pre:])
+    return Plan(name, f, t, karts, vis, cam, rot, preset=preset, anchors=tuple(anchors), sim_t=ts[pre:], mount=mount)
 
 
 # ---------------------------------------------------------------------------------------- race shots
@@ -189,12 +245,8 @@ def overtake_plan():
     The camera starts behind the pair (both wings readable), dollies past them on your-name's side and
     ends ahead, low, looking back as the red nose edges in front. The pass lands on events.overtake."""
     R = race()
-    sh = SHOTS["S08"]; cuts = sh["cuts"]
-    t0, t1 = cuts[4], cuts[5]
-    import json
-    with open(os.path.splitext(RACE_PATH)[0] + ".json") as fh:
-        lp = json.load(fh)["trailer"]["lead_pass"]
-    t_pass = float(lp["t"]); T_pass = float(EV["overtake"])
+    t0, t1 = race_cut(4)
+    t_pass = float(lead_pass()["t"]); T_pass = float(EV["overtake"])
     iy, ir = R.idx(1), R.idx(3)
 
     def sim_time(te):
@@ -219,8 +271,102 @@ def overtake_plan():
                      sun=(1, 105, 18))
 
 
-PLANS = {"race_overtake": overtake_plan}
+def low_plan():
+    """race_low: just after lights out. A low camera off your-name's left rear wheel (your-best-friend is
+    on the right), 30 cm above the asphalt, the pack bunched ahead and alongside; the kart pulls away
+    from the camera as it accelerates."""
+    R = race(); iy = R.idx(1)
+    t0, t1 = race_cut(0)
+
+    def rig(te, ts, karts, tau):
+        st = R.at(ts)
+        s_y = st["s"][:, iy]; lat_y = st["lat"][:, iy]
+        along = -3.6 - 1.8 * ease(tau, "in")
+        loc, _, _ = track_frame(s_y + along, lat_y - 0.65, 0.28)        # -lat = left
+        tgt, _, _ = track_frame(s_y + 9.0, lat_y + 1.1, 0.70)
+        ref, _, _ = track_frame(s_y, lat_y, 0.0)
+        return loc, tgt, np.full(len(te), 24.0), ref
+
+    return race_shot("race_low", t0, t1, lambda te: 2.3 + (te - t0), rig, anchors=(1, 2, 3), smooth=(0.15, 0.10),
+                     sun=(1, 105, 16))
+
+
+def side_plan():
+    """race_side: high-speed side tracking with a long lens, your-name wheel to wheel with your-best-friend
+    on the run to the Roggia; the camera holds alongside at kart height, the trees stream behind."""
+    R = race(); iy, i2 = R.idx(1), R.idx(2)
+    t0, t1 = race_cut(1)
+
+    def rig(te, ts, karts, tau):
+        st = R.at(ts)
+        s_m = (st["s"][:, iy] + st["s"][:, i2]) / 2; lat_y = st["lat"][:, iy]; lat_2 = st["lat"][:, i2]
+        side = np.sign(np.mean(lat_y - lat_2))                         # your-name's side: red kart nearest
+        room = track_value("width_left" if side > 0 else "width_right", s_m)
+        lat_c = np.where(side > 0, np.minimum(lat_y + 4.6, room - 0.4), np.maximum(lat_y - 4.6, -(room - 0.4)))
+        loc, _, _ = track_frame(s_m - 1.2 + 1.8 * ease(tau), lat_c, 0.70)
+        tgt, _, _ = track_frame(s_m - 0.2, (lat_y + lat_2) / 2, 0.40)
+        ref, _, _ = track_frame(s_m, (lat_y + lat_2) / 2, 0.0)
+        return loc, tgt, 30.0 - 3.0 * ease(tau), ref              # portrait frame: ~3 m wide at 4.6 m
+
+    return race_shot("race_side", t0, t1, lambda te: 57.7 + (te - t0), rig, anchors=(1, 2), smooth=(0.2, 0.12),
+                     sun=(1, 70, 18))
+
+
+def wheel_plan():
+    """race_wheel: camera bolted to your-name's left flank, ahead of the rear wheel and looking back at it,
+    as the kart rides the left kerb through Lesmo; the asphalt and the chasing pack stream away behind."""
+    t0, t1 = race_cut(2)
+    return race_shot("race_wheel", t0, t1, lambda te: 74.0 + (te - t0),
+                     ("mount", 1, (-1.00, 0.22, 0.21), (-0.52, -0.80, 0.16), 17.0), sun=(1, 110, 18))
+
+
+def onboard_plan():
+    """race_onboard: over your-name's helmet, wheel to wheel with your-rival's gold kart alongside on the
+    left, two seconds before the pass."""
+    t0, t1 = race_cut(3)
+    return race_shot("race_onboard", t0, t1, lambda te: 77.0 + (te - t0),
+                     ("mount", 1, (0.10, -1.10, 1.52), (-1.40, 6.0, 0.50), 19.0), anchors=(3,), sun=(1, 60, 18))
+
+
+def corner_plan():
+    """race_corner: the leaders sweep through the Parabolica late in lap 1, your-name in front. A crane
+    on the outside of the corner tracks along and pans with them."""
+    R = race(); iy = R.idx(1)
+    t0, t1 = race_cut(5)
+    s_apex = 4800.0
+    t_apex = float(np.interp(s_apex, R.s[:, iy], R.t))
+    T_apex = t0 + 0.62 * (t1 - t0)
+    P0, H0, _ = track_frame(s_apex - 20.0); P1, H1, _ = track_frame(s_apex + 20.0)
+    turn_left = (H0[0, 0] * H1[0, 1] - H0[0, 1] * H1[0, 0]) > 0
+    out = 1.0 if turn_left else -1.0                    # outside of the corner as a lateral sign (+lat = right)
+    room = float(track_value("width_left" if out > 0 else "width_right", s_apex))
+    lat_cam = out * (min(room, 9.0) + 1.5)              # fixed: the width data jumps at escape roads
+
+    def rig(te, ts, karts, tau):
+        st = R.at(ts)
+        s_y = st["s"][:, iy] % LAP; lat_y = st["lat"][:, iy]
+        s_c = s_apex - 26.0 + 34.0 * ease(tau)
+        loc, _, _ = track_frame(s_c, lat_cam, 5.2 - 1.2 * ease(tau))
+        tgt, _, _ = track_frame(s_y - 3.0, lat_y, 0.4)
+        ref, _, _ = track_frame(s_y, lat_y, 0.0)
+        return loc, tgt, np.full(len(te), 32.0), (np.zeros_like(loc), ref)   # crane in the world, pan on the kart
+
+    return race_shot("race_corner", t0, t1, lambda te: t_apex + (te - T_apex), rig, anchors=(1, 2, 3),
+                     smooth=(0.35, 0.22), sun=(1, 200, 16))
+
+
+PLANS = {}            # filled below: race shots here, the other shots in pkc_anim.story
+
+PLANS |= {"race_low": low_plan, "race_side": side_plan, "race_wheel": wheel_plan, "race_onboard": onboard_plan,
+         "race_overtake": overtake_plan, "race_corner": corner_plan}
 
 
 def plan(name):
+    if name not in PLANS:
+        import pkc_anim.story  # noqa: F401  (registers the non-race shots)
     return PLANS[name]()
+
+
+def all_plans():
+    import pkc_anim.story  # noqa: F401
+    return list(PLANS)

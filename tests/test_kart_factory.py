@@ -66,9 +66,10 @@ def test_wheels_roll_forward(scene):
 def test_steering_keeps_column_tilt(scene):
     sc, (a, *_) = scene
     st = bpy.data.objects["KART.101.steer"]
-    tilt = st.delta_rotation_euler.copy()
     kf.pose_wheels(a, 0.0, steer=math.radians(10))
-    assert st.delta_rotation_euler == tilt and abs(st.rotation_euler.z) > 0
+    angle, *axis = st.rotation_axis_angle
+    assert st.rotation_mode == "AXIS_ANGLE" and abs(angle) == pytest.approx(math.radians(60))
+    assert axis == pytest.approx(kf.template_info()["steer_axis"])            # turns about the tilted column
     assert bpy.data.objects["KART.101.wheel_FL"].rotation_euler.z == pytest.approx(math.radians(10))
     assert bpy.data.objects["KART.101.wheel_RL"].rotation_euler.z == 0
 

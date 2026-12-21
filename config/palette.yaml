@@ -1,7 +1,7 @@
 # Championship colour system. Kart colours are what participants pick in comments.
 # aliases/emoji are used by the comment parser (Phase 8); ramp is used by the pixel post-processor (Phase 5).
 kart_colors:
-  red:    {hex: "#E8333A", metallic: 0.0, aliases: [red, rosso, rossa], emoji: ["🔴", "❤️", "♥️"]}
+  red:    {hex: "#E8333A", metallic: 0.0, ramp: {light_shift: 3.0, light_taper: 0.12}, aliases: [red, rosso, rossa], emoji: ["🔴", "❤️", "♥️"]}
   blue:   {hex: "#2F6BFF", metallic: 0.0, aliases: [blue, blu], emoji: ["🔵", "💙"]}
   purple: {hex: "#8B3CFF", metallic: 0.0, aliases: [purple, violet, viola], emoji: ["🟣", "💜"]}
   orange: {hex: "#FF8A1F", metallic: 0.0, aliases: [orange, arancione, arancio], emoji: ["🟠", "🧡"]}
