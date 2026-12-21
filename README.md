@@ -4,10 +4,10 @@ Reusable pipeline for a cinematic 3D pixel-art kart championship on Instagram:
 trailer production (Blender), race simulator, participant registration (official Meta API),
 championship scoring, referrals and episode continuity.
 
-Status: **M4 animation preview** (circuit, track data, personalised karts with username decals,
-floating tags, pixel-art look, voice-over, music edit and mix, broadcast graphics, animatic, simulated
-demo race, every trailer shot animated, particle FX, live compositor). Next: owner review, then the
-overnight full-quality render; then the registration app.
+Status: **Trailer "Episode 0" rendered** (`renders/trailer/trailer.mp4`: 1080×1920, 60 fps, 45.1 s, H.264 +
+AAC, -14 LUFS). Built from: circuit, track data, personalised karts with username decals, pixel-art look,
+voice-over, music edit and mix, broadcast graphics, simulated demo race, animated shots, particle FX, live
+compositor. Next: the registration app (M5).
 
 - [docs/01_AUDIT_AND_PLAN.md](docs/01_AUDIT_AND_PLAN.md): asset audit, architecture, plan
 - [docs/02_DECISIONS.md](docs/02_DECISIONS.md): owner decisions

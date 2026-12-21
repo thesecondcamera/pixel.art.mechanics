@@ -102,5 +102,13 @@ on kerbs, burnout smoke, landing dust/sparks/gravel, exhaust, gold motes. The co
 | Prize | 381 | 0.9 | 6 min |
 | **Total** | **2706** | | **about 3.6 h**, plus 2 min to compose |
 
+Measured on the real run (2026-12-21): 3 h 23 min for all frames, 2 min to compose, 2 min for the
+phone copy (`trailer_phone.mp4`, crf 17). Final file: 1080×1920, 60 fps, 2706 frames, 45.1 s, H.264 High
+33 Mbit/s + AAC 256 kbit/s 48 kHz, integrated loudness -14 LUFS, true peak -3.2 dBFS; the prize hit,
+the drop and the kart landing flash within one frame of their sound.
+
+The cloud machine stops a few minutes after the session goes idle (processes die, files survive), so a
+long render must run while the session is active; `render.py` resumes from the frames already on disk.
+
 The 12 fps preview (every 5th frame, 8 samples) takes about 25 minutes; 8 and 32 samples look almost the same
 after the denoiser and the palette, so 32 is kept only for frame-to-frame stability.
