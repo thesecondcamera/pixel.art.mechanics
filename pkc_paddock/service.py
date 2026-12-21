@@ -60,23 +60,113 @@ def _identify_instagram(token, version, base):
     return me, {}
 
 
+def _scope_targets(info) -> list[str]:
+    """Instagram account ids named in the token's granular scopes (debug_token)."""
+    ids = []
+    for gs in (info or {}).get("granular_scopes") or []:
+        if str(gs.get("scope", "")).startswith("instagram"):
+            for t in gs.get("target_ids") or []:
+                if str(t) not in ids:
+                    ids.append(str(t))
+    return ids
+
+
+def _unified_accounts(c: g.Graph, info) -> tuple[list[dict], str]:
+    """Accounts a Unified-login token can act for, and how they were found.
+
+    Meta's documented way is /me/assigned_instagram_accounts; some configurations return an empty list there
+    while the token's permissions still name the account, so those ids are tried next.
+    """
+    try:
+        accounts = c.assigned_accounts()
+    except g.TokenError:
+        raise
+    except g.GraphError as e:
+        log.info("assigned_instagram_accounts: %s", e)
+        accounts = []
+    if accounts:
+        return accounts, "assigned_instagram_accounts"
+    found = []
+    for i in _scope_targets(info):
+        try:
+            r = c.get(i, fields="id,username")
+        except g.GraphError as e:
+            log.info("account %s from the token's permissions: %s", i, e)
+            continue
+        if r.get("username"):
+            found.append({"id": str(r.get("id") or i), "username": r["username"]})
+    return found, "granular_scopes"
+
+
 def _identify_unified(token, version, base):
     c = g.Graph(token, version=version, base=base)
-    accounts = c.assigned_accounts()
-    if not accounts:
-        raise LoginError("la chiave funziona, ma non vede nessun account Instagram. In «API setup with Unified login» "
-                         "controlla che @pixel.art.mechanics sia stato aggiunto e che l'invito da tester sia stato "
-                         "accettato su Instagram, poi genera una nuova chiave")
-    acct = accounts[0]
-    if len(accounts) > 1:
-        log.warning("token sees %d Instagram accounts; using @%s", len(accounts), acct.get("username"))
     info = {}
     try:
         info = c.debug_token(token)
+    except g.TokenError:
+        raise
     except g.GraphError as e:
         log.info("token details unavailable (%s)", e)
+    accounts, how = _unified_accounts(c, info)
+    if not accounts:
+        raise LoginError("Meta accetta la chiave, ma non le ha collegato nessun account Instagram. Guarda la diagnosi "
+                         "qui sotto: di solito manca l'invito da tester accettato su instagram.com, oppure l'account "
+                         "non era selezionato quando hai premuto «Generate token»")
+    acct = accounts[0]
+    if len(accounts) > 1:
+        log.warning("token sees %d Instagram accounts; using @%s", len(accounts), acct.get("username"))
+    log.info("Instagram account found via %s", how)
     me = {"id": str(acct["id"]), "user_id": str(acct["id"]), "username": acct.get("username")}
     return me, info
+
+
+def diagnose(token: str, cfg=None, base=g.BASE, fb_base=g.FB_BASE) -> list[tuple[str, str]]:
+    """What Meta says about a token, in plain words, without ever showing the token. For the Account page."""
+    cfg = cfg or settings.load()
+    version = cfg["polling"]["api_version"]
+    token = (token or "").strip()
+    out = [("Lunghezza e inizio", f"{len(token)} caratteri, inizia con «{token[:3]}…»" if token else "vuota")]
+    kind = "Unified login" if token.startswith("EAA") else "Instagram login" if token.startswith("IG") else "?"
+    out.append(("Tipo di chiave (dall'inizio)", kind))
+    if not token:
+        return out
+    fb = g.Graph(token, version=version, base=fb_base, retries=1)
+    info = {}
+    try:
+        info = fb.debug_token(token)
+        out.append(("Valida per Meta", "sì" if info.get("is_valid") else "no"))
+        out.append(("Tipo per Meta", str(info.get("type", "?"))))
+        out.append(("App", str(info.get("application", "?"))))
+        exp = int(info.get("expires_at") or 0)
+        out.append(("Scadenza", "nessuna" if exp == 0 else settings.iso(datetime.fromtimestamp(exp).astimezone())))
+        out.append(("Permessi", ", ".join(info.get("scopes") or []) or "nessuno"))
+        targets = _scope_targets(info)
+        out.append(("Account Instagram nei permessi", f"{len(targets)}" + (f" (id {', '.join(targets)})" if targets else "")))
+    except g.GraphError as e:
+        out.append(("Dettagli della chiave (debug_token)", f"non disponibili: {e}"))
+    try:
+        me = fb.get("me", fields="id,name")
+        out.append(("Chi è la chiave (/me)", f"{me.get('name', '?')} (id {me.get('id', '?')})"))
+    except g.GraphError as e:
+        out.append(("Chi è la chiave (/me)", f"errore: {e}"))
+    try:
+        acc = fb.assigned_accounts()
+        out.append(("Account assegnati", ", ".join("@" + a.get("username", "?") for a in acc) or "nessuno"))
+    except g.GraphError as e:
+        out.append(("Account assegnati", f"errore: {e}"))
+    for i in _scope_targets(info):
+        try:
+            r = fb.get(i, fields="id,username")
+            out.append((f"Account {i}", "@" + str(r.get("username", "?"))))
+        except g.GraphError as e:
+            out.append((f"Account {i}", f"errore: {e}"))
+    if kind != "Unified login":
+        try:
+            me = g.Graph(token, version=version, base=base, retries=1).me()
+            out.append(("graph.instagram.com /me", f"@{me.get('username')} ({me.get('account_type')})"))
+        except g.GraphError as e:
+            out.append(("graph.instagram.com /me", f"errore: {e}"))
+    return [(k, g.redact(v).replace(token, "***")) for k, v in out]
 
 
 def login_with_token(token: str, store: tokens.TokenStore, db, cfg=None, base=g.BASE, fb_base=g.FB_BASE,

@@ -80,6 +80,8 @@ def test_dashboard_end_to_end(env):
     assert err and "chiave" in msg
     msg, err = b.act("login", "account", token="WRONG" + TOKEN)
     assert err and "rifiutato" in msg
+    page = b.get("account")
+    assert "DIAGNOSI" in page and "WRONG" + TOKEN not in page and "inizia con «WRO…»" in page
     msg, err = b.act("login", "account", token=TOKEN)
     assert not err and "pixel.art.mechanics" in msg
     assert TOKEN not in b.get("account")

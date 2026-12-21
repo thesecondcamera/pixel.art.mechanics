@@ -26,6 +26,7 @@ class Fake:
         self.accounts = [{"id": "17841", "username": "pixel.art.mechanics"}]
         self.scopes = ["instagram_basic", "instagram_manage_comments", "instagram_manage_insights"]
         self.expires_at = 0
+        self.targets = ["17841"]
 
     def add(self, cid, minute, uid, name, text, replies=()):
         self.comments.insert(0, {"id": cid, "text": text, "timestamp": f"2026-12-20T10:{minute:02d}:00+0000",
@@ -66,7 +67,12 @@ def make_handler(fake):
                 return self._send(200, {"data": fake.accounts}, usage)
             if p == ["debug_token"]:
                 return self._send(200, {"data": {"type": "SYSTEM_USER", "is_valid": True, "scopes": fake.scopes,
-                                                 "expires_at": fake.expires_at}})
+                                                 "application": "Pixel Kart Paddock", "expires_at": fake.expires_at,
+                                                 "granular_scopes": [{"scope": s_, "target_ids": fake.targets}
+                                                                     for s_ in fake.scopes if s_ != "instagram_basic"]
+                                                 + [{"scope": "instagram_basic"}]}})
+            if p == ["17841"] and "username" in params.get("fields", [""])[0]:
+                return self._send(200, {"id": "17841", "username": "pixel.art.mechanics"})
             if p == ["17841", "media"]:
                 p = ["me", "media"]
             if p == ["me"]:
@@ -300,9 +306,17 @@ def test_unified_login_problems(api, d, tmp_path):
     with pytest.raises(sv.LoginError, match="instagram_manage_comments"):
         sv.login_with_token(UTOKEN, st, d, fb_base=api.base)
     api.scopes = ["instagram_basic", "instagram_manage_comments"]
-    api.accounts = []
+    api.accounts, api.targets = [], []
     with pytest.raises(sv.LoginError, match="tester"):
         sv.login_with_token(UTOKEN, st, d, fb_base=api.base)
+    diag = dict(sv.diagnose(UTOKEN, fb_base=api.base))
+    assert diag["Account assegnati"] == "nessuno" and diag["Account Instagram nei permessi"] == "0"
+    assert UTOKEN not in repr(diag) and diag["Tipo di chiave (dall'inizio)"] == "Unified login"
+    # assigned list empty but the permissions name the account: still found
+    api.targets = ["17841"]
+    assert sv.login_with_token(UTOKEN, st, d, fb_base=api.base)["username"] == "pixel.art.mechanics"
+    st.clear()
+    api.targets = []
     with pytest.raises(sv.LoginError, match="rifiutato"):
         sv.login_with_token("EAAwrongTOKENxxxxxxxxxxxx", st, d, fb_base=api.base)
     assert st.load() is None

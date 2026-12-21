@@ -180,6 +180,12 @@ def cmd_prova(a):
         print("codici invito: " + ", ".join(f"{c} ({'valido' if v else 'con un errore'})" for c, v in p.codes))
 
 
+def cmd_diagnosi(a):
+    tok = getpass.getpass("Incolla la chiave da controllare (non si vede mentre scrivi): ")
+    for k, v in sv.diagnose(tok):
+        print(f"{k:32s} {v}")
+
+
 def cmd_backup(a):
     print(sv.backup() or "Nessun database da copiare.")
 
@@ -246,6 +252,7 @@ def build_parser():
     s.add_argument("testo")
     s.set_defaults(fn=cmd_prova)
     sub.add_parser("backup", help="copia del database").set_defaults(fn=cmd_backup)
+    sub.add_parser("diagnosi", help="cosa dice Meta di una chiave (senza mostrarla)").set_defaults(fn=cmd_diagnosi)
     return ap
 
 

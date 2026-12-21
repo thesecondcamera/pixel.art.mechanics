@@ -100,6 +100,7 @@ class App:
         self.port = None
         self.lex = colors.load()
         self._media_cache = (0.0, [])
+        self.last_diag = None
 
     # ------------------------------------------------------------------ helpers
     def form(self, act, inner, button, cls="", back="home", confirm=None):
@@ -369,11 +370,18 @@ class App:
                                              confirm="Scollegare l'account?") + "</div>")
         else:
             st = f'<div class="box bad">{h(ts.get("error", "Nessun account collegato."))}</div>'
+        diag = ""
+        if self.last_diag:
+            at, rows = self.last_diag
+            diag = (f'<h2>DIAGNOSI DELL\'ULTIMA CHIAVE ({when(at)})</h2><div class="box"><table>' +
+                    "".join(f"<tr><th>{h(k)}</th><td>{h(v)}</td></tr>" for k, v in rows) +
+                    '</table><p class="note">Qui la chiave non compare mai: puoi fotografare questa tabella e '
+                    'mandarla a chi ti aiuta.</p></div>')
         form = self.form("login", '<input type="password" name="token" placeholder="incolla qui la chiave" size="50" '
                          'autocomplete="off" required> ', "Collega", back="account")
         return (f'<h2>ACCOUNT INSTAGRAM</h2>{st}<div class="box">{form}<p class="note">La chiave d\'accesso si crea '
                 f'nella tua app Meta (guida, passo 3). Resta solo su questo computer, cifrata con il tuo utente '
-                f'Windows, e non compare mai nei log.</p></div>')
+                f'Windows, e non compare mai nei log.</p></div>{diag}')
 
     # ------------------------------------------------------------------ actions
     def act(self, db, f):
@@ -383,7 +391,13 @@ class App:
             svc.check_now()
             return "Controllo avviato: tra qualche secondo vedi i risultati."
         if a == "login":
-            me = sv.login_with_token(f.get("token", ""), svc.store, db, svc.cfg, base=svc.base, fb_base=svc.fb_base)
+            try:
+                me = sv.login_with_token(f.get("token", ""), svc.store, db, svc.cfg, base=svc.base,
+                                         fb_base=svc.fb_base)
+            except (sv.LoginError, g.GraphError):
+                self.last_diag = (settings.now(), sv.diagnose(f.get("token", ""), svc.cfg, svc.base, svc.fb_base))
+                raise
+            self.last_diag = None
             svc.status.update(message="")
             svc.start()
             return f"Collegato come @{me.get('username')}. La lettura dei commenti è partita."

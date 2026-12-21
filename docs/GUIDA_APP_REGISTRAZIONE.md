@@ -166,7 +166,7 @@ utente quasi uguali, inviti reciproci, chi invita sospeso. I punti degli inviti 
 |---|---|
 | «Python non trovato» | Reinstalla Python spuntando «Add python.exe to PATH». |
 | «Meta ha rifiutato la chiave» / «rifai il login» | Genera una nuova chiave (passo 3b) e incollala in **Account**. |
-| «la chiave funziona, ma non vede nessun account» | Accetta l'invito tester su instagram.com (passo 3b.2), poi genera una nuova chiave. |
+| «Meta accetta la chiave, ma non le ha collegato nessun account» | Accetta l'invito tester su instagram.com (passo 3b.2), poi genera una nuova chiave. Sotto, in **Account**, c'è la **diagnosi** (la chiave non compare): fotografala e mandamela. |
 | «alla chiave mancano i permessi…» / «Permesso mancante» | Nella configurazione (passo 3a) aggiungi i permessi indicati, poi genera una nuova chiave. |
 | «Instagram asks to slow down» nella finestra nera | Nulla: il Paddock aspetta il tempo che chiede Instagram e riprende da solo. |
 | «non trovo questo post tra gli ultimi 50» | Usa «Leggi questo» dall'elenco dei tuoi post, o l'ID del post. |
@@ -187,3 +187,4 @@ Tutto si fa dal pannello. Per controlli veloci apri `windows\Comandi Paddock.bat
 | `py -m pkc_paddock esporta` | crea roster.json e i CSV |
 | `py -m pkc_paddock login` | collega l'account dalla riga di comando |
 | `py -m pkc_paddock backup` | copia del database adesso |
+| `py -m pkc_paddock diagnosi` | cosa dice Meta di una chiave, senza mostrarla |
