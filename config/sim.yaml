@@ -1,0 +1,37 @@
+# Race simulation (pkc_sim). Every coefficient that turns a driver's attributes into kart behaviour is here.
+# Attributes are in [-1, +1] (0 = average); the championship engine (engagement, referrals) moves them later,
+# within the caps below, so racing still decides races: the whole attribute range is worth about 3 % of lap time.
+
+physics:
+  dt: 0.016666667          # s, integration step (60 Hz)
+  accel_max: 7.0           # m/s2 at standstill (125cc kart), falls as (1 - (v/v_max)^2)
+  v_max: 40.0              # m/s, aerodynamic limit for an average kart
+  brake: 9.0               # m/s2, planned braking before corners
+  kart_length: 1.8         # m
+  kart_width: 1.25         # m (wheels included)
+  min_gap: 2.4             # m centre to centre along the track when two karts overlap laterally
+  lateral_clear: 1.35      # m centre to centre side by side
+  edge_margin: 0.75        # m from the track edge to a kart's centre
+
+# attribute -> coefficient at +1 (linear, symmetric for -1)
+attributes:
+  top_speed: 0.025         # x speed envelope on straights (+-2.5 %)
+  acceleration: 0.10       # x accel_max (+-10 %)
+  handling: 0.020          # x corner speed, weighted by curvature (+-2 %); also lateral agility
+  braking: 0.08            # x brake (+-8 %); follows handling
+  stability: 0.5           # reduces form noise and mistakes (0 = average)
+  overtaking: 0.5          # attack distance and commitment
+  boost: 0.015             # temporary top-speed bonus at boost = 1 (community events), never more
+
+racing:
+  form_sigma: 0.004        # relative speed noise (Ornstein-Uhlenbeck), halved for the most stable drivers
+  form_tau: 8.0            # s
+  mistake_rate: 0.0025     # per second for an average driver (about 2 per race), less with stability
+  mistake_loss: 0.06       # relative speed lost during a mistake
+  mistake_time: 1.2        # s
+  tow_gain: 0.03           # slipstream: + top speed directly behind another kart
+  tow_range: 10.0          # m
+  attack_range: 9.0        # m, plus up to 5 m for the best overtakers
+  line_bias: 0.4           # m, each driver's own preferred offset from the racing line (+-)
+  lateral_rate: 1.6        # m/s, plus up to 0.8 with handling
+  reaction: [0.18, 0.42]   # s, start reaction range (stable drivers react more consistently)
