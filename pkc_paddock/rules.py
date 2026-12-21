@@ -64,7 +64,7 @@ class Ctx:
         reg = self.cfg["registration"]
         self.soft_mode = reg.get("soft_emoji", self.lex.options.get("soft_emoji", "review"))
         self.closes_at = settings.parse_time(reg.get("closes_at") or None)
-        self.own_id = db.meta("ig_user_id")
+        self.own_ids = {i for i in (db.meta("ig_user_id"), db.meta("ig_id")) if i}
         self.own_username = (db.meta("ig_username") or "").lower()
 
 
@@ -89,7 +89,7 @@ def _decide(ctx: Ctx, row):
     uid, username = row["ig_user_id"], row["username"] or ""
     if not uid:
         return "no_author", "the API did not say who wrote it", None, None
-    if uid == ctx.own_id or (ctx.own_username and username.lower() == ctx.own_username):
+    if uid in ctx.own_ids or (ctx.own_username and username.lower() == ctx.own_username):
         return "own", None, None, None
     if row["hidden"]:
         return "hidden", "hidden on Instagram", None, None
