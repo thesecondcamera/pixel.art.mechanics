@@ -38,28 +38,41 @@ vecchio: i dati restano.
 ## 3. Crea l'app Meta e la chiave d'accesso (una volta)
 
 Serve un'app gratuita su Meta for Developers. È tua, legge solo il tuo account e non va pubblicata.
-I nomi qui sotto sono quelli della documentazione Meta a dicembre 2026; se una schermata è un po' diversa,
-cerca le stesse parole.
+I nomi qui sotto sono quelli di Meta a dicembre 2026; se una schermata è un po' diversa, cerca le stesse parole.
 
-1. Vai su <https://developers.facebook.com/apps> e accedi con il tuo account Facebook.
-2. Premi **Create App** (Crea app).
-3. **Connect a business**: puoi scegliere di non collegare un'azienda per ora, poi **Next**.
-4. **Select your use case**: scegli **Other** (Altro), poi **Next**.
-5. **Select your app type**: scegli **Business**, poi **Next**.
-6. **Add app details**: un nome (es. `Pixel Kart Paddock`) e la tua email, poi **Next** / **Create app**.
-7. Nella pagina dell'app trova il prodotto **Instagram** e premi **Set up**.
-   Si aggiunge da solo **API setup with Instagram login**: usa questo, non quello «with Facebook login».
-8. Nel menu a sinistra apri **Instagram → API setup with Instagram login** (a volte si chiama
-   «API setup with Instagram business login»).
-9. Nella sezione **Generate access tokens** aggiungi l'account **@pixel.art.mechanics** (deve essere pubblico e
-   professionale) e accedi a Instagram quando te lo chiede. Accetta i permessi.
-10. Accanto all'account premi **Generate token**, accedi se richiesto e **copia la chiave**.
-    Questa chiave vale **60 giorni**; il Paddock la rinnova da solo ogni due settimane circa, finché lo apri.
+**Crea l'app** (se non l'hai già fatto): su <https://developers.facebook.com/apps> premi **Crea app**, collegala
+al tuo **portfolio business** e scegli il caso d'uso per Instagram (**Gestisci messaggi e contenuti su
+Instagram**, o simile).
 
-Permessi che usa il Paddock: `instagram_business_basic` (account e post), `instagram_business_manage_comments`
-(leggere i commenti e rispondere), `instagram_business_manage_insights` (visualizzazioni e altri totali).
-Per un'app che usa solo il tuo account basta l'**accesso standard**: non serve la revisione di Meta (App Review).
-Se Meta ti chiede altro prima di darti la chiave, scrivimi cosa vedi.
+Nel menu a sinistra, sotto **Prodotti → Instagram**, le app nuove mostrano **API setup with Unified login** e
+**Configurazione dell'API con Facebook login**. Usa **API setup with Unified login**. Il Paddock accetta anche
+le chiavi della vecchia «API setup with Instagram login», se la tua app ce l'ha.
+
+**3a. La configurazione**
+1. Apri **API setup with Unified login**.
+2. Nel passo **Configure your app** premi **Create new configuration**.
+3. Premi **Edit permissions** e lascia: `instagram_basic` (account e post), `instagram_manage_comments` (leggere i
+   commenti e rispondere), `instagram_manage_insights` (visualizzazioni e altri totali; aggiungilo se manca).
+   Gli altri (messaggi, pubblicazione, inserzioni) non servono: toglili se la pagina lo permette.
+4. Premi **Use this configuration**. In **Redirect URL** scrivi l'indirizzo del tuo sito, che inizi con
+   `https://`. Il Paddock non lo usa, ma Meta lo chiede. Premi **Save**.
+5. Nell'anteprima della configurazione Meta mostra il tipo di chiave e la sua scadenza: guardala, ti serve al
+   passo 5.
+
+**3b. La chiave**
+1. Nel passo **Generate access tokens** premi **Add account** e aggiungi **@pixel.art.mechanics** (deve essere
+   pubblico e professionale). Meta lo invita come tester.
+2. Accetta l'invito: su **instagram.com dal computer** vai in **Impostazioni → Autorizzazioni dei siti web →
+   App e siti web → Inviti tester** e premi **Accetta**.
+3. Torna su Meta e premi **Generate token** accanto all'account, accedi se richiesto e **copia la chiave**.
+   Meta la mostra **una volta sola**: se la perdi, ne generi un'altra.
+
+Per un'app che usa solo il tuo account basta l'**accesso standard**: non serve la revisione di Meta (App Review)
+né la modalità Live. Se Meta ti chiede altro prima di darti la chiave, scrivimi cosa vedi.
+
+La chiave di «Unified login» è legata al tuo portfolio business: in genere non scade (dipende dalla
+configurazione), e il Paddock ti dice se Meta ha indicato una scadenza. Smette di funzionare se togli l'app dal
+portfolio: in quel caso ne generi una nuova.
 
 **La chiave è come una password.** Non incollarla in chat, email o messaggi: va solo nel Paddock (passo 5).
 
@@ -73,8 +86,9 @@ Per fermare tutto chiudi la finestra nera.
 
 ## 5. Collega l'account
 
-Nel pannello apri **Account**, incolla la chiave e premi **Collega**. Il Paddock la controlla con Instagram e
-la salva cifrata con il tuo utente Windows: copiata su un altro PC non funziona.
+Nel pannello apri **Account**, incolla la chiave e premi **Collega**. Il Paddock la controlla con Meta, trova
+l'account e la salva cifrata con il tuo utente Windows: copiata su un altro PC non funziona. Se alla chiave manca
+un permesso, o se non vede l'account (invito tester non accettato), te lo dice subito.
 
 ## 6. Scegli il Reel da leggere
 
@@ -151,8 +165,9 @@ utente quasi uguali, inviti reciproci, chi invita sospeso. I punti degli inviti 
 | Messaggio | Soluzione |
 |---|---|
 | «Python non trovato» | Reinstalla Python spuntando «Add python.exe to PATH». |
-| «Instagram ha rifiutato la chiave» / «rifai il login» | Genera una nuova chiave (passo 3.10) e incollala in **Account**. |
-| «Permesso mancante nell'app Meta» | In **API setup with Instagram login** controlla i permessi dell'account, poi genera una nuova chiave. |
+| «Meta ha rifiutato la chiave» / «rifai il login» | Genera una nuova chiave (passo 3b) e incollala in **Account**. |
+| «la chiave funziona, ma non vede nessun account» | Accetta l'invito tester su instagram.com (passo 3b.2), poi genera una nuova chiave. |
+| «alla chiave mancano i permessi…» / «Permesso mancante» | Nella configurazione (passo 3a) aggiungi i permessi indicati, poi genera una nuova chiave. |
 | «Instagram asks to slow down» nella finestra nera | Nulla: il Paddock aspetta il tempo che chiede Instagram e riprende da solo. |
 | «non trovo questo post tra gli ultimi 50» | Usa «Leggi questo» dall'elenco dei tuoi post, o l'ID del post. |
 | Il pannello non si apre | Apri a mano `http://127.0.0.1:8765` nel browser (o `8766`, se la 8765 era occupata). |

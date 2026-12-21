@@ -18,7 +18,8 @@ import urllib.request
 
 log = logging.getLogger("pkc_paddock.graph")
 
-BASE = "https://graph.instagram.com"
+BASE = "https://graph.instagram.com"          # tokens from "API setup with Instagram login" (IGAA...)
+FB_BASE = "https://graph.facebook.com"        # tokens from "API setup with Unified login" (EAA..., system user)
 RATE_LIMIT_CODES = {4, 17, 32, 613, 80002}
 TRANSIENT_CODES = {1, 2}
 COMMENT_FIELDS = "id,text,timestamp,username,from,hidden,like_count,parent_id"
@@ -54,8 +55,9 @@ class NetworkError(GraphError):
 
 
 class Graph:
-    def __init__(self, token, version="v27.0", base=BASE, timeout=30, retries=3, sleep=time.sleep):
+    def __init__(self, token, version="v27.0", base=BASE, timeout=30, retries=3, sleep=time.sleep, ig_user_id=None):
         self._token = token if callable(token) else (lambda: token)
+        self.ig_user_id = ig_user_id          # needed with Unified login tokens, where /me is not the account
         self.version, self.base, self.timeout, self.retries, self.sleep = version, base.rstrip("/"), timeout, retries, sleep
         self.usage = 0                    # highest % of the app's rate-limit budget used, from the last response
         self.calls = 0
@@ -172,10 +174,19 @@ class Graph:
     def me(self):
         return self.get("me", fields="id,user_id,username,account_type,name")
 
+    def assigned_accounts(self):
+        """Unified login: the Instagram accounts this system-user token may act for."""
+        return self.get("me/assigned_instagram_accounts", fields="id,username").get("data", [])
+
+    def debug_token(self, token):
+        """Expiry and permissions of a graph.facebook.com token (expires_at 0 = never)."""
+        return self.get("debug_token", input_token=token).get("data", {})
+
     def media(self, limit=25):
         out = []
         try:
-            it = self.pages("me/media", fields="id,media_type,permalink,timestamp,like_count,comments_count",
+            it = self.pages(f"{self.ig_user_id or 'me'}/media",
+                            fields="id,media_type,permalink,timestamp,like_count,comments_count",
                             limit=min(limit, 50))
             for m in it:
                 out.append(m)
@@ -184,7 +195,8 @@ class Graph:
         except GraphError as e:
             if e.code != 100:
                 raise
-            out = list(self.pages("me/media", max_pages=1, fields="id,permalink,timestamp"))[:limit]
+            out = list(self.pages(f"{self.ig_user_id or 'me'}/media", max_pages=1,
+                                  fields="id,permalink,timestamp"))[:limit]
         return out
 
     def comments(self, media_id):

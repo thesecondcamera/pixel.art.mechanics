@@ -59,8 +59,13 @@ def cmd_logout(a):
 def cmd_stato(a):
     d = _db()
     ts = tokens.status(tokens.TokenStore().load())
-    print(f"Account: @{ts['username']}, chiave valida ancora {ts['days_left']} giorni" if ts.get("logged_in")
-          else "Account: login non fatto")
+    if not ts.get("logged_in"):
+        print("Account: login non fatto")
+    elif ts["days_left"] is None:
+        print(f"Account: @{ts['username']}, chiave " + ("senza scadenza" if ts["expiry_known"] else
+                                                        "valida (scadenza non indicata da Meta)"))
+    else:
+        print(f"Account: @{ts['username']}, chiave valida ancora {int(ts['days_left'])} giorni")
     s = d.stats()
     print(f"Piloti con kart: {s['participants']} (sospesi {s['suspended']}) · commenti letti: {s['comments']}")
     print(f"Da rivedere: {s['open_reviews']} · inviti validi: {s['referrals']} (sospetti {s['referrals_flagged']})")
@@ -73,9 +78,7 @@ def cmd_stato(a):
 
 
 def _client():
-    store, cfg = tokens.TokenStore(), settings.load()
-    store.token()
-    return g.Graph(store.token, version=cfg["polling"]["api_version"])
+    return sv.make_client(tokens.TokenStore(), settings.load())
 
 
 def cmd_post(a):

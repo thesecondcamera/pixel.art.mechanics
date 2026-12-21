@@ -48,7 +48,7 @@ Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `mon
 | Voice casting (Gemini) | `.venv/bin/python -I pkc_audio/vo_gemini.py audition Fenrir Algenib Puck Orus` | `renders/audio/vo_tests/gemini_audition_*.wav` |
 | Voice script (Gemini) | `.venv/bin/python -I pkc_audio/vo_gemini.py script Orus` (whole script + retakes, cached) | `cache/vo_gemini/Orus/`, `renders/audio/vo_tests/gemini_script_Orus.wav` |
 | Voice check | `.venv/bin/python -I pkc_audio/vo_check.py Orus` (transcribes every piece, flags words that differ) | report in the terminal |
-| Tests | `.venv/bin/python -m pytest -q tests` | 177 tests (100 for the Paddock: `tests/test_paddock_*.py`) |
+| Tests | `.venv/bin/python -m pytest -q tests` | 179 tests (102 for the Paddock: `tests/test_paddock_*.py`) |
 
 ## Code map
 | Package | Role |

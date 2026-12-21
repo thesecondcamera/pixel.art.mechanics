@@ -80,6 +80,15 @@ def when(iso):
     return t.astimezone().strftime("%d/%m %H:%M") if t else "—"
 
 
+def key_life(ts) -> str:
+    """'chiave valida ancora 52 giorni' / 'chiave senza scadenza' / 'scadenza non indicata'."""
+    d = ts.get("days_left")
+    if d is None:
+        return ('chiave <b class="ok">senza scadenza</b>' if ts.get("expiry_known")
+                else 'chiave valida (scadenza non indicata da Meta)')
+    return f'chiave valida ancora <b class="{"ok" if d > 10 else "warn"}">{max(0, int(d))} giorni</b>'
+
+
 def swatch(color, lex):
     return f'<span class="sw" style="background:{h(lex.hex.get(color, "#000"))}"></span>{h(IT_COLORS.get(color, color))}'
 
@@ -107,8 +116,7 @@ class App:
     def page(self, current, body, msg=None, err=False, refresh=False):
         ts = self.svc.token_status()
         st = self.svc.status
-        acct = (f'<span class="pill">@{h(ts.get("username"))} · chiave valida ancora '
-                f'<b class="{"ok" if ts.get("days_left", 0) > 10 else "warn"}">{int(ts.get("days_left", 0))} giorni</b></span>'
+        acct = (f'<span class="pill">@{h(ts.get("username"))} · {key_life(ts)}</span>'
                 if ts.get("logged_in") else '<span class="pill bad">Login non fatto</span>')
         state = {"running": '<span class="ok">● lettura commenti attiva</span>',
                  "waiting_login": '<span class="warn">● in attesa del login</span>',
@@ -352,16 +360,19 @@ class App:
     def p_account(self, db, q):
         ts = self.svc.token_status()
         if ts.get("logged_in"):
-            st = (f'<div class="box">Collegato come <b>@{h(ts["username"])}</b>. La chiave vale ancora '
-                  f'<b>{int(ts["days_left"])} giorni</b>{"" if ts.get("expiry_known") else " (stima)"}; si rinnova da '
-                  f'sola mentre l\'app è aperta. ' + self.form("logout", "", "Scollega", "danger", back="account",
-                                                                 confirm="Scollegare l'account?") + "</div>")
+            renew = (" Si rinnova da sola mentre l'app è aperta." if ts.get("login") == "instagram" and
+                     ts.get("days_left") is not None else
+                     " Se Meta la invalida (es. togli l'app dal portfolio), ne generi una nuova e la incolli qui.")
+            st = (f'<div class="box">Collegato come <b>@{h(ts["username"])}</b> '
+                  f'({"Unified login" if ts.get("login") == "unified" else "Instagram login"}): {key_life(ts)}.'
+                  f'{h(renew)} ' + self.form("logout", "", "Scollega", "danger", back="account",
+                                             confirm="Scollegare l'account?") + "</div>")
         else:
             st = f'<div class="box bad">{h(ts.get("error", "Nessun account collegato."))}</div>'
         form = self.form("login", '<input type="password" name="token" placeholder="incolla qui la chiave" size="50" '
                          'autocomplete="off" required> ', "Collega", back="account")
         return (f'<h2>ACCOUNT INSTAGRAM</h2>{st}<div class="box">{form}<p class="note">La chiave d\'accesso si crea '
-                f'nella tua app Meta (guida, passo 4). Resta solo su questo computer, cifrata con il tuo utente '
+                f'nella tua app Meta (guida, passo 3). Resta solo su questo computer, cifrata con il tuo utente '
                 f'Windows, e non compare mai nei log.</p></div>')
 
     # ------------------------------------------------------------------ actions
@@ -372,7 +383,7 @@ class App:
             svc.check_now()
             return "Controllo avviato: tra qualche secondo vedi i risultati."
         if a == "login":
-            me = sv.login_with_token(f.get("token", ""), svc.store, db, svc.cfg, base=svc.base)
+            me = sv.login_with_token(f.get("token", ""), svc.store, db, svc.cfg, base=svc.base, fb_base=svc.fb_base)
             svc.status.update(message="")
             svc.start()
             return f"Collegato come @{me.get('username')}. La lettura dei commenti è partita."

@@ -10,6 +10,7 @@ import pytest
 from pkc_paddock import db as dbm, graph as g, poller as pl, rules, settings, tokens
 
 TOKEN = "IGAAtestTOKENvalue123"
+UTOKEN = "EAAunifiedSYSTEMuserTOKEN456"           # "API setup with Unified login" token
 
 
 class Fake:
@@ -22,6 +23,9 @@ class Fake:
         self.fail = None            # (status, error dict, headers) for the next call
         self.expand_ok = True
         self.page = 2
+        self.accounts = [{"id": "17841", "username": "pixel.art.mechanics"}]
+        self.scopes = ["instagram_basic", "instagram_manage_comments", "instagram_manage_insights"]
+        self.expires_at = 0
 
     def add(self, cid, minute, uid, name, text, replies=()):
         self.comments.insert(0, {"id": cid, "text": text, "timestamp": f"2026-12-20T10:{minute:02d}:00+0000",
@@ -48,7 +52,7 @@ def make_handler(fake):
         def _route(self, method, params):
             u = urlparse(self.path)
             fake.calls.append((method, u.path, {k: v[0] for k, v in params.items() if k != "access_token"}))
-            if params.get("access_token", [""])[0] != TOKEN:
+            if params.get("access_token", [""])[0] not in (TOKEN, UTOKEN):
                 return self._send(400, {"error": {"message": "Invalid OAuth access token", "type": "OAuthException",
                                                   "code": 190}})
             if fake.fail:
@@ -58,6 +62,13 @@ def make_handler(fake):
             usage = {"X-Business-Use-Case-Usage": json.dumps({"17841": [{"type": "instagram", "call_count": 12,
                                                                          "total_cputime": 3, "total_time": 5}]})}
             p = u.path.split("/")[2:]
+            if p == ["me", "assigned_instagram_accounts"]:
+                return self._send(200, {"data": fake.accounts}, usage)
+            if p == ["debug_token"]:
+                return self._send(200, {"data": {"type": "SYSTEM_USER", "is_valid": True, "scopes": fake.scopes,
+                                                 "expires_at": fake.expires_at}})
+            if p == ["17841", "media"]:
+                p = ["me", "media"]
             if p == ["me"]:
                 return self._send(200, {"id": "app-1", "user_id": "17841", "username": "pixel.art.mechanics",
                                         "account_type": "BUSINESS"}, usage)
@@ -262,3 +273,40 @@ def test_token_store_falls_back_when_encryption_fails(tmp_path, monkeypatch):
     assert st.token() == "SECOND" + TOKEN and TOKEN.encode() not in (tmp_path / "token.dpapi").read_bytes()
     st.clear()
     assert st.load() is None
+
+
+def test_unified_login_token(api, d, tmp_path):
+    from pkc_paddock import service as sv
+    st = tokens.TokenStore(str(tmp_path), use_dpapi=False)
+    me = sv.login_with_token(UTOKEN, st, d, base="http://127.0.0.1:9", fb_base=api.base)   # IG host never used
+    assert me["username"] == "pixel.art.mechanics" and d.meta("ig_user_id") == "17841"
+    rec = st.load()
+    assert rec["login"] == "unified" and rec["expires_at"] is None and rec["expiry_known"] is True
+    stt = tokens.status(rec)
+    assert stt["days_left"] is None and stt["should_refresh"] is False
+    c = sv.make_client(st, base="http://127.0.0.1:9", fb_base=api.base)
+    assert c.ig_user_id == "17841" and c.base == api.base
+    assert c.media()[0]["id"] == "17900001"
+    assert ("GET", "/v27.0/17841/media") in [(m, path) for m, path, _ in api.calls]
+    api.add("c1", 0, "1", "marco", "rosso")
+    p = pl.Poller(d, c, settings.load())
+    assert p.run_once()["outcomes"] == {"registered": 1}
+
+
+def test_unified_login_problems(api, d, tmp_path):
+    from pkc_paddock import service as sv
+    st = tokens.TokenStore(str(tmp_path), use_dpapi=False)
+    api.scopes = ["instagram_basic"]
+    with pytest.raises(sv.LoginError, match="instagram_manage_comments"):
+        sv.login_with_token(UTOKEN, st, d, fb_base=api.base)
+    api.scopes = ["instagram_basic", "instagram_manage_comments"]
+    api.accounts = []
+    with pytest.raises(sv.LoginError, match="tester"):
+        sv.login_with_token(UTOKEN, st, d, fb_base=api.base)
+    with pytest.raises(sv.LoginError, match="rifiutato"):
+        sv.login_with_token("EAAwrongTOKENxxxxxxxxxxxx", st, d, fb_base=api.base)
+    assert st.load() is None
+    api.accounts = [{"id": "17841", "username": "pixel.art.mechanics"}]
+    api.expires_at = 2_000_000_000
+    sv.login_with_token(UTOKEN, st, d, fb_base=api.base)
+    assert st.load()["expires_at"].startswith("2033") and tokens.status(st.load())["should_refresh"] is False

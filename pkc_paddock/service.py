@@ -53,26 +53,87 @@ class LoginError(Exception):
     pass
 
 
-def login_with_token(token: str, store: tokens.TokenStore, db, cfg=None, base=g.BASE, expires_in=None) -> dict:
-    """Check a token with Instagram, then keep it (encrypted) and remember which account it is."""
+def _identify_instagram(token, version, base):
+    me = g.Graph(token, version=version, base=base).me()
+    if me.get("account_type") not in (None, "BUSINESS", "MEDIA_CREATOR"):
+        raise LoginError(f"l'account @{me.get('username')} non è professionale ({me.get('account_type')})")
+    return me, {}
+
+
+def _identify_unified(token, version, base):
+    c = g.Graph(token, version=version, base=base)
+    accounts = c.assigned_accounts()
+    if not accounts:
+        raise LoginError("la chiave funziona, ma non vede nessun account Instagram. In «API setup with Unified login» "
+                         "controlla che @pixel.art.mechanics sia stato aggiunto e che l'invito da tester sia stato "
+                         "accettato su Instagram, poi genera una nuova chiave")
+    acct = accounts[0]
+    if len(accounts) > 1:
+        log.warning("token sees %d Instagram accounts; using @%s", len(accounts), acct.get("username"))
+    info = {}
+    try:
+        info = c.debug_token(token)
+    except g.GraphError as e:
+        log.info("token details unavailable (%s)", e)
+    me = {"id": str(acct["id"]), "user_id": str(acct["id"]), "username": acct.get("username")}
+    return me, info
+
+
+def login_with_token(token: str, store: tokens.TokenStore, db, cfg=None, base=g.BASE, fb_base=g.FB_BASE,
+                     expires_in=None) -> dict:
+    """Check a token with Instagram, then keep it (encrypted) and remember which account it is.
+
+    Accepts both kinds of token Meta hands out: "API setup with Instagram login" (IGAA..., graph.instagram.com)
+    and "API setup with Unified login" (EAA..., system user, graph.facebook.com).
+    """
     cfg = cfg or settings.load()
+    version = cfg["polling"]["api_version"]
     token = (token or "").strip()
     if len(token) < 20 or any(c.isspace() for c in token):
         raise LoginError("questa non sembra una chiave d'accesso Instagram (deve essere una riga lunga, senza spazi)")
-    try:
-        me = g.Graph(token, version=cfg["polling"]["api_version"], base=base).me()
-    except g.TokenError:
-        raise LoginError("Instagram ha rifiutato la chiave: è scaduta, incompleta o di un'altra app") from None
-    except g.GraphError as e:
-        raise LoginError(f"Instagram non ha risposto come previsto: {e}") from None
-    if me.get("account_type") not in (None, "BUSINESS", "MEDIA_CREATOR"):
-        raise LoginError(f"l'account @{me.get('username')} non è professionale ({me.get('account_type')})")
-    store.save(tokens.new_record(token, expires_in, me))
+    if token.startswith("IG"):
+        order = ["instagram"]
+    elif token.startswith("EAA"):
+        order = ["unified"]
+    else:
+        order = ["instagram", "unified"]
+    last = None
+    for kind in order:
+        try:
+            if kind == "instagram":
+                me, info = _identify_instagram(token, version, base)
+            else:
+                me, info = _identify_unified(token, version, fb_base)
+            break
+        except g.TokenError as e:
+            last = e
+        except g.PermissionDenied as e:
+            raise LoginError(f"alla chiave manca un permesso: {e}") from None
+        except g.GraphError as e:
+            raise LoginError(f"Instagram non ha risposto come previsto: {e}") from None
+    else:
+        raise LoginError("Meta ha rifiutato la chiave: è scaduta, incompleta o di un'altra app") from last
+
+    never, known = False, None
+    if kind == "unified":
+        exp_at = int(info.get("expires_at") or 0) if info else None
+        if exp_at:
+            expires_in = max(1, exp_at - int(datetime.now().timestamp()))
+        else:                                   # 0 = never expires; no details = Meta did not say
+            never, known = True, bool(info)
+        scopes = set(info.get("scopes") or [])
+        missing = {"instagram_basic", "instagram_manage_comments"} - scopes if scopes else set()
+        if missing:
+            raise LoginError("alla chiave mancano i permessi " + ", ".join(sorted(missing)) +
+                             ": aggiungili nella configurazione e genera una nuova chiave")
+        if scopes and "instagram_manage_insights" not in scopes:
+            log.warning("token without instagram_manage_insights: Reel views will not be recorded")
+    store.save(tokens.new_record(token, expires_in, me, login=kind, never_expires=never, expiry_known=known))
     db.set_meta("ig_user_id", str(me.get("user_id") or me.get("id") or ""))
     db.set_meta("ig_id", str(me.get("id") or ""))
     db.set_meta("ig_username", me.get("username") or "")
-    db.audit("organiser", "login", "account", me.get("username"))
-    log.info("logged in as @%s", me.get("username"))
+    db.audit("organiser", "login", "account", me.get("username"), after={"login": kind})
+    log.info("logged in as @%s (%s login)", me.get("username"), kind)
     return me
 
 
@@ -105,6 +166,18 @@ def add_post(db, client: g.Graph, ref, label=None, episode=None, registration_op
     return row
 
 
+def make_client(store: tokens.TokenStore, cfg=None, base=g.BASE, fb_base=g.FB_BASE) -> g.Graph:
+    """A client for the stored token, on the right host for its kind."""
+    cfg = cfg or settings.load()
+    rec = store.load()
+    if not rec or not rec.get("access_token"):
+        raise LookupError("login non fatto: collega l'account Instagram")
+    if rec.get("login") == "unified":
+        return g.Graph(store.token, version=cfg["polling"]["api_version"], base=fb_base,
+                       ig_user_id=rec.get("user_id") or rec.get("id"))
+    return g.Graph(store.token, version=cfg["polling"]["api_version"], base=base)
+
+
 # ---------------------------------------------------------------------------------------------- backups
 def backup(db_path=None, keep=14) -> str | None:
     """A copy of the database, at most one per day, the last `keep` days kept."""
@@ -127,10 +200,10 @@ def backup(db_path=None, keep=14) -> str | None:
 class Service:
     """Polling in a background thread, with a status the dashboard can show."""
 
-    def __init__(self, cfg=None, store=None, base=g.BASE, db_path=None):
+    def __init__(self, cfg=None, store=None, base=g.BASE, db_path=None, fb_base=g.FB_BASE):
         self.cfg = cfg or settings.load()
         self.store = store or tokens.TokenStore()
-        self.base = base
+        self.base, self.fb_base = base, fb_base
         self.db_path = db_path
         self.stop = threading.Event()
         self.wake = threading.Event()
@@ -142,7 +215,7 @@ class Service:
         return dbm.DB(self.db_path)
 
     def client(self) -> g.Graph:
-        return g.Graph(self.store.token, version=self.cfg["polling"]["api_version"], base=self.base)
+        return make_client(self.store, self.cfg, self.base, self.fb_base)
 
     def token_status(self):
         try:
@@ -178,7 +251,7 @@ class Service:
 
     def _refresh_token(self):
         try:
-            tokens.refresh_if_due(self.store, lambda t: g.refresh_long_lived(t, base=self.base))
+            tokens.refresh_if_due(self.store, lambda t: g.refresh_long_lived(t, base=self.base))  # Instagram login only
         except g.GraphError as e:
             log.warning("token refresh failed (will retry later): %s", e)
 

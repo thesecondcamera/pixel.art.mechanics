@@ -103,11 +103,18 @@ class TokenStore:
         return rec["access_token"]
 
 
-def new_record(access_token: str, expires_in: int | None = None, user: dict | None = None) -> dict:
+def new_record(access_token: str, expires_in: int | None = None, user: dict | None = None, login="instagram",
+               never_expires=False, expiry_known=None) -> dict:
+    """login: 'instagram' (graph.instagram.com, 60 days, refreshable) or 'unified' (graph.facebook.com system
+    user token: expires or not depending on the Meta configuration, not refreshable by the app)."""
     now = datetime.now(timezone.utc)
-    exp = now + (timedelta(seconds=int(expires_in)) if expires_in else LIFETIME)
-    rec = {"access_token": access_token.strip(), "obtained_at": settings.iso(now), "expires_at": settings.iso(exp),
-           "expiry_known": bool(expires_in)}
+    if never_expires:
+        exp = None
+    else:
+        exp = settings.iso(now + (timedelta(seconds=int(expires_in)) if expires_in else LIFETIME))
+    rec = {"access_token": access_token.strip(), "obtained_at": settings.iso(now), "expires_at": exp,
+           "expiry_known": (bool(expires_in) or never_expires) if expiry_known is None else expiry_known,
+           "login": login}
     if user:
         rec.update({"user_id": str(user.get("user_id") or ""), "id": str(user.get("id") or ""),
                     "username": user.get("username"), "account_type": user.get("account_type")})
@@ -115,16 +122,20 @@ def new_record(access_token: str, expires_in: int | None = None, user: dict | No
 
 
 def status(rec: dict | None, now: datetime | None = None) -> dict:
-    """Days left and whether it is time to refresh."""
+    """Days left (None = no expiry) and whether it is time to refresh."""
     if not rec:
         return {"logged_in": False}
     now = now or datetime.now(timezone.utc)
+    base = {"logged_in": True, "username": rec.get("username"), "login": rec.get("login", "instagram"),
+            "expiry_known": rec.get("expiry_known", False)}
+    if not rec.get("expires_at"):
+        return {**base, "days_left": None, "expired": False, "should_refresh": False}
     exp = settings.parse_time(rec["expires_at"])
     got = settings.parse_time(rec["obtained_at"])
     left = exp - now
-    return {"logged_in": True, "username": rec.get("username"), "days_left": round(left.total_seconds() / 86400, 1),
-            "expired": left.total_seconds() <= 0, "expiry_known": rec.get("expiry_known", False),
-            "should_refresh": (now - got) >= MIN_AGE and left <= REFRESH_WHEN_LEFT}
+    refreshable = base["login"] == "instagram"
+    return {**base, "days_left": round(left.total_seconds() / 86400, 1), "expired": left.total_seconds() <= 0,
+            "should_refresh": refreshable and (now - got) >= MIN_AGE and left <= REFRESH_WHEN_LEFT}
 
 
 def refresh_if_due(store: TokenStore, refresh_fn, now: datetime | None = None) -> bool:
@@ -134,7 +145,7 @@ def refresh_if_due(store: TokenStore, refresh_fn, now: datetime | None = None) -
     if not st.get("logged_in") or st["expired"] or not st["should_refresh"]:
         return False
     out = refresh_fn(rec["access_token"])
-    new = new_record(out["access_token"], out.get("expires_in"))
+    new = new_record(out["access_token"], out.get("expires_in"), login=rec.get("login", "instagram"))
     for k in ("user_id", "id", "username", "account_type"):
         if k in rec:
             new[k] = rec[k]

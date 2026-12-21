@@ -66,11 +66,20 @@ fix with the right code. Points are computed by the championship engine (M6) fro
 | Replies fallback | `GET /{comment}/replies` | only if this API version refuses the `replies` expansion |
 | Reply | `POST /{top-level comment}/replies` | queued replies, max 60/hour |
 | Totals | `GET /{media}?fields=like_count,comments_count,…` and `GET /{media}/insights?metric=…` (one metric per call: views, reach, likes, comments, shares, saved, total_interactions) | every 60 min, stored in `engagement_snapshots` |
-| Token | `GET /refresh_access_token?grant_type=ig_refresh_token` | when ≥ 24 h old and ≤ 45 days left |
+| Token | `GET /refresh_access_token?grant_type=ig_refresh_token` (Instagram-login tokens only) | when ≥ 24 h old and ≤ 45 days left |
 
-Permissions: `instagram_business_basic`, `instagram_business_manage_comments`,
-`instagram_business_manage_insights`. Standard Access (own account added in the App Dashboard). The App
-Dashboard token is long-lived (60 days); an OAuth code flow (`paddock login --oauth`) exists as a fallback.
+Two kinds of token are accepted, detected by prefix (and by trying both when the prefix is unknown):
+
+| Dashboard setup | Token | Host | Account id | Expiry |
+|---|---|---|---|---|
+| **API setup with Unified login** (what new apps get, December 2026) | Business Integration System User token, `EAA…` | `graph.facebook.com` | `GET /me/assigned_instagram_accounts?fields=id,username` (`/me` is the system user) | per configuration; read from `GET /debug_token` (`expires_at` 0 = never); not refreshable by the app |
+| API setup with Instagram login (older apps) | `IGAA…` | `graph.instagram.com` | `GET /me` | 60 days, refreshed |
+
+Same endpoints after that (`/{ig-user-id}/media`, `/{media}/comments`, `/{comment}/replies`, `/{media}/insights`).
+Permissions: Unified login `instagram_basic`, `instagram_manage_comments`, `instagram_manage_insights` (login fails
+with a clear message if the first two are missing); Instagram login the `instagram_business_*` equivalents.
+Standard Access is enough for the owner's own account (added as a tester in the App Dashboard). An OAuth code flow
+for Instagram-login apps (`paddock login --oauth`) exists as a fallback.
 
 Errors: 190 → `TokenError` (stop, ask to log in again); 4, 17, 32, 613, 80002 → `RateLimited` (wait
 `estimated_time_to_regain_access` from `X-Business-Use-Case-Usage`, default 15 min); 10, 200–299 →
