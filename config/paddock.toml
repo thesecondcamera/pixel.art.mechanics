@@ -1,0 +1,37 @@
+# Paddock app settings (registration from Instagram comments). Public: no secrets here.
+# The access token is stored encrypted in the data folder (see pkc_paddock/tokens.py), never in this file.
+
+[registration]
+# Comments after this moment no longer create karts (ISO time with offset, e.g. "2027-01-10T20:00:00+01:00").
+# Empty = always open.
+closes_at = ""
+# What a comment made only of hearts or similar emoji does (❤️, 💙...): "off", "review" or "register".
+# Overrides [options] soft_emoji in color_lexicon.toml.
+soft_emoji = "review"
+first_kart_number = 1
+
+[referral]
+# A code counts in the registration comment, or in another comment within this many hours of registering.
+late_code_hours = 24
+# More than this many referrals for the same driver within burst_minutes -> flagged for review.
+burst_max = 5
+burst_minutes = 15
+# Optional hard cap of referrals per driver (0 = no cap). Above it: flagged.
+max_per_driver = 0
+# Three or more referees whose usernames share this many leading characters -> flagged.
+similar_prefix = 6
+
+[replies]
+# "off": never reply. "manual": prepare replies, you send them from the dashboard. "auto": send them.
+mode = "manual"
+max_per_hour = 60
+registered = "🏁 @{username} kart #{kart:03d} is yours: {color}! Bring your rivals: they comment a color + your code {code}. See you on the grid!"
+ambiguous = "@{username} we saw more than one color in your comment. Reply with just ONE color to claim your kart!"
+
+[polling]
+# Seconds between checks of the newest comments, and minutes between full re-reads of every comment.
+interval_seconds = 120
+full_sweep_minutes = 60
+# Minutes between reads of the Reel's totals (likes, comments, views...) for community bonuses.
+metrics_minutes = 60
+api_version = "v27.0"

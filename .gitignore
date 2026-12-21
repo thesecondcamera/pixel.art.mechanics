@@ -24,3 +24,6 @@ renders/
 config/*.local.yaml
 # derived, large, reproducible with pkc_trailer/demo_race.py (deterministic)
 data/trailer/*.npz
+
+# Paddock app data: database, encrypted token, logs, exports (personal data, never commit)
+paddock_data/
