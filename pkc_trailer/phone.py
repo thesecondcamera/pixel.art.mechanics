@@ -87,6 +87,7 @@ class PhoneDemo:
         self.media = media.crop((180 - mw // 2, 230, 180 - mw // 2 + mw, 230 + mh)).convert("RGBA")
         self.user, self.ckey, self.chex = commenter, color_key, color_hex
         self.others = others
+        self.post_text = "Comment a color = get a kart!"
         self.logo = None
         self.typed = color_key.lower()
 
@@ -140,7 +141,7 @@ class PhoneDemo:
         b = np.asarray(L).copy(); _rect(b, mx + mw - ex.size[0] - 3, my + 3, ex.size[0] + 2, 11, LAV); L = Image.fromarray(b, "RGBA")
         _paste(L, ex, mx + mw - ex.size[0] - 2, my + 3)
         _paste(L, text_img("pixel.art.mechanics", CREAM, fnt="silkb", outline=None), SX + 4, CAP_Y)
-        _paste(L, text_img("Comment a color = get a kart!", LAV, fnt="silk", outline=None), SX + 4, CAP_Y + 10)
+        _paste(L, text_img(self.post_text, LAV, fnt="silk", outline=None), SX + 4, CAP_Y + 10)
         self._comments(L, t)
         self._input(L, t)
         return L

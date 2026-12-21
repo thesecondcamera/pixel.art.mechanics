@@ -312,7 +312,7 @@ def banana_plan():
     kart 10 finds it. Kart 11 drives past as if nothing had happened."""
     f, t, ta, u = shot_frames("fl_banana")
     ut, us = au("fl_banana", "throw"), au("fl_banana", "slip")
-    sb, v = 3905.0, 15.0
+    sb, v = 3905.0, 12.0
     m = len(u)
     s3 = sb - 1.5 + v * (u - ut)
     k3 = drive(u, 3, s3, -0.95 + 0.0 * u)
@@ -329,7 +329,7 @@ def banana_plan():
                    + np.stack([0 * u, 0 * u, 4.6 * tau - 4.9 * tau ** 2], 1), fly)
     fly[:, 2] = np.maximum(fly[:, 2], pb[2])
     yb = yaw_from_heading(*heading_at(sb)[:2])
-    ban = obj(m, fly, (np.where(hit, 9 * tau, 11.0 * (1 - x)), np.where(hit, 5 * tau, 0), yb + 0.4 + 6 * (1 - x)), 1.0, u >= ut)
+    ban = obj(m, fly, (np.where(hit, 9 * tau, 11.0 * (1 - x)), np.where(hit, 5 * tau, 0), yb + 0.4 + 6 * (1 - x)), 1.5, u >= ut)
     s10 = sb - 0.5 + np.where(hit, v * tau - 3.3 * tau ** 2, v * (u - us))
     spin = 2 * np.pi * 2.25 * ease(np.clip(tau / 1.55, 0, 1), "out")
     karts = {3: k3,
@@ -337,11 +337,11 @@ def banana_plan():
                        roll=0.10 * np.sin(spin) * hit, air=0.05 * hump(tau / 0.35)),
              11: drive(u, 11, sb - 1.0 + 13.0 * (u - us - 0.95), 2.7 + 0.0 * u),
              13: drive(u, 13, sb - 1.0 + 14.0 * (u - us - 1.35), -3.6 + 0.0 * u)}
-    c = np.broadcast_to(tp(sb + 6.0, 0.80, 0.40), (m, 3)).copy()
+    c = np.broadcast_to(tp(sb + 6.5, 0.80, 0.40), (m, 3)).copy()
     k10 = karts[10][:, :3] + [0, 0, 0.4]
     tgt0 = np.broadcast_to(tp(sb - 2.0, -0.05, 0.75), (m, 3))
     w = 0.95 * ease(u_of(u, us, us + 0.35)) * (1 - ease(u_of(u, us + 0.75, us + 1.1)))
-    cam = look(c, tgt0 * (1 - w)[:, None] + k10 * w[:, None], 27.0)
+    cam = look(c, tgt0 * (1 - w)[:, None] + k10 * w[:, None], 39.0 - 15.0 * ease(u_of(u, us + 0.05, us + 0.35)))   # snap wide on the slip
     vis = {3: s3 < sb + 9.0, 10: s10 < sb + 8.6, 11: s3 > 0, 13: s3 > 0}
     return make("fl_banana", f, ta, karts, cam, [(us, 0.010, 0.08)], vis=vis, preset=sun_rel(heading_at(sb), 40, 16),
                 objects={"banana1": ban})

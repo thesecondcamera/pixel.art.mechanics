@@ -289,7 +289,7 @@ def render_plan(stage, plan, out, force=False):
         shown = stage.pose(plan, ground, i, sc, cam, roots)
         key = stage.sun if plan.scene != "void" else stage.void["keys"]["kart" if plan.props.get("show", {}).get("kart") else "prize"]
         meta = frame_meta(sc, cam, key, shown, look_overrides=plan.look_overrides)
-        if plan.scene == "void":
+        if plan.scene == "void" or "objects" in plan.props:
             from pkc_render.passes import CLASS_INDEX
             meta["class_index"].update({str(CLASS_INDEX[k]): k for k in ("prize", "fx", "void")})
         meta["t"] = round(float(plan.t[i]), 4)

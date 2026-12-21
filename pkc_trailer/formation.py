@@ -43,9 +43,12 @@ def fit_text(text, color, room, styles=(("ps2p", 2), ("silkb", 2), ("ps2p", 1), 
     return im
 
 
+BANANA = 900                                                 # its pass index (pkc_render.props): always a co-star
+
+
 def class_mask(fr, pid):
     p = np.load(fr.base + "_p.npz")
-    return p["obj"] == 1000 + pid
+    return (p["obj"] == 1000 + pid) | (p["obj"] == BANANA)
 
 
 def cfg_line(cfg, lid):
@@ -77,7 +80,7 @@ class Reel:
         self.pal, self.drivers = cfg["palette_hex"], cfg["drivers"]
         self.fx = FX(self.ev, F.plan, F.particles)
         ev, nk = self.ev, cfg["new_kart"]
-        others = [(h, c, self.pal[c]) for h, c in cfg["demo_comments"]]
+        others = [(h, c, self.pal[c] if c != "black" else "#C9C6DC") for h, c in cfg["demo_comments"]]
         media = idx.at(self.ev["wheel_off"] - 0.1).img
         self.phone = CodePhone({k: ev[k] for k in ("phone_in", "click_field", "type_keys", "click_post", "phone_out")},
                                media, nk["username"], nk["color"], self.pal[nk["color"]], others,
@@ -86,6 +89,7 @@ class Reel:
                   click_post=ev["click2_post"], phone_out=ev["phone2_out"])
         media2 = idx.at(ev["phone_in"] + 1.0).img
         self.phone2 = CodePhone(e2, media2, "your-friend", cfg["code_example"], "#FFD93B", [], [(0.0, "FRIEND'S PHONE"), (cfg_line(cfg, "fl10c"), "UNDER A RACE VIDEO")])
+        self.phone2.post_text = "RACE 1 - live from the track"
         self.captions = self.caption_windows(timing)
 
     def name(self, pid):

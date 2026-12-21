@@ -37,7 +37,9 @@ def banana(name, col):
     pts = [Vector((R * math.cos(a), 0, R * math.sin(a) + R + 0.07)) for a in ang]
     rad = [0.022, 0.030, 0.052, 0.068, 0.078, 0.082, 0.083, 0.082, 0.078, 0.066, 0.048, 0.026, 0.020]
     _tube(bm, pts, rad)
-    o = mesh_object(name, bm, principled("PKC_Banana", "#FFD93B", 0.0, 0.45), CLASS_INDEX["signs"], col)
+    o = mesh_object(name, bm, principled("PKC_Banana", "#FFD93B", 0.0, 0.45), CLASS_INDEX["prize"], col)   # yellows only: "signs" has greens
+    glow = o.data.materials[0].node_tree.nodes["Principled BSDF"].inputs            # stays yellow against the sun
+    glow["Emission Color"].default_value = (1.0, 0.55, 0.03, 1); glow["Emission Strength"].default_value = 0.35
     dark = principled("PKC_BananaTip", "#5A3A1A", 0.0, 0.7)
     o.data.materials.append(dark)
     for p in o.data.polygons:
