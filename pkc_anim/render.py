@@ -43,10 +43,11 @@ PARK = Vector((0.0, 0.0, -1000.0))
 
 # -------------------------------------------------------------------------------------------- scene
 class Stage:
-    """The circuit scene with all 29 example karts (built once), plus the dark void stage of the hook
-    and the prize (built on first use, in the same file)."""
+    """The circuit scene with every kart (built once; `drivers` {pid: (username, colour)}, default the 29
+    example karts), optional props (pkc_render.props spec), plus the dark void stage of the hook and the
+    prize (built on first use, in the same file)."""
 
-    def __init__(self, samples):
+    def __init__(self, samples, drivers=None, props=None):
         self.samples = samples
         bpy.ops.wm.open_mainfile(filepath=os.path.join(ROOT, "data/blend/circuit.blend"))
         self.sc = sc = bpy.context.scene
@@ -59,7 +60,7 @@ class Stage:
         self.sun = golden_hour(sc)
         self.preset = None
         self.roots = {}
-        for pid, (u, c) in S.DRIVERS.items():
+        for pid, (u, c) in (drivers or S.DRIVERS).items():
             self.roots[pid] = make_kart(sc, pid, u, c, pid)
         setup_passes(sc)
         for r in self.roots.values():
@@ -75,6 +76,10 @@ class Stage:
         li = bpy.data.lights.new("FX_BEAM", "POINT"); li.color = (0.35, 1.0, 0.95); li.shadow_soft_size = 0.6
         self.beam = bpy.data.objects.new("FX_BEAM", li); fx.objects.link(self.beam); self.beam.hide_render = True
         self.void = None
+        self.objects = {}
+        if props:
+            from pkc_render.props import build
+            self.objects = build(props, fx)
 
     # ------------------------------------------------------------------------------------- stages
     def stage_for(self, plan):
@@ -112,6 +117,8 @@ class Stage:
             return out
         for r in roots.values():
             place(r, PARK, 0.0)
+        for o in self.objects.values():
+            o.location = PARK
         bpy.context.view_layer.update()
         for pid, rows in plan.karts.items():
             vis = plan.visible[pid]
@@ -156,7 +163,16 @@ class Stage:
             if h is not None:
                 hy = float(P["helmet_yaw"][pid][i]) if pid in P.get("helmet_yaw", {}) else 0.0
                 h.rotation_euler = (0.0, float(lean), hy)
+            for part, gone in P.get("hide_parts", {}).get(pid, {}).items():      # e.g. a wheel that came off
+                if bool(gone[i]):
+                    bpy.data.objects[f"{r.name}.{part}"].hide_render = True
             shown.append(r)
+        for name, o in self.objects.items():
+            v = P.get("objects", {}).get(name)
+            o.hide_render = bool(v is None or v[i][7] < 0.5)
+            if not o.hide_render:
+                x, y, z, rx, ry, rz, sc_ = v[i][:7]
+                o.location = (x, y, z); o.rotation_euler = (rx, ry, rz); o.scale = (sc_,) * 3
         for name, e in P.get("lights", {}).items():
             bpy.data.objects[name].data.energy = float(e[i])
         if plan.scene == "void":
@@ -305,12 +321,19 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--frames", default=None, help="global frame range a:b (inclusive a, exclusive b)")
+    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation"))
     a = ap.parse_args()
-    names = S.all_plans() if a.shots == ["all"] else a.shots
-    out = a.out or os.path.join(ROOT, "renders/anim" if a.step == 1 else "renders/anim_preview")
-    stage = Stage(a.samples)
+    if a.reel == "formation":
+        from pkc_anim import formation as F
+        every, get, sub = list(F.PLANS), F.plan, "formation/"
+        stage = Stage(a.samples, F.DRIVERS, F.PROPS)
+    else:
+        every, get, sub = S.all_plans(), S.plan, ""
+        stage = Stage(a.samples)
+    names = every if a.shots == ["all"] else a.shots
+    out = a.out or os.path.join(ROOT, "renders", sub + ("anim" if a.step == 1 else "anim_preview"))
     for name in names:
-        p = S.plan(name)
+        p = get(name)
         keep = p.frames[p.frames % a.step == 0]
         if a.frames:
             lo, hi = (int(x) for x in a.frames.split(":"))

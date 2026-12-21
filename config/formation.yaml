@@ -1,0 +1,128 @@
+# Reel "Formation lap" (pre-race): timeline, voice, shots, cards. Times in seconds from the first frame.
+# Real participants are referred to by kart number only: usernames and spoken nicknames live in
+# data/local/ (git-ignored), see pkc_anim.formation.load_cfg. {n6} = spoken name of kart 6.
+fps: 60
+duration: 41.0
+roster: data/local/roster.json
+nicknames: data/local/nicknames.yaml      # {6: "Carlos"}; missing -> "kart six"
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -4.5
+  # track seconds a..b, joined on matching beats (crossfade 40 ms). The track's own breakdown is the hook's
+  # held breath, its hit (49.87) is the crash, its second breakdown (73.7) is the calm kart.
+  segments: [[47.70, 68.26], [71.38, 85.36], [93.34, 99.80]]
+  crossfade: 0.04
+
+voice:
+  engine: gemini
+  gemini_voice: Orus
+  profile: |-
+    AUDIO PROFILE: The live commentator of a retro arcade kart race. A charismatic man with a warm, slightly
+    gravelly voice and a playful swagger, half sports commentator, half stand-up comedian.
+    THE SCENE: A pixel-art kart grid at Monza at golden hour. It is only the formation lap and everything is
+    already going wrong in front of him. He is delighted.
+    DIRECTOR'S NOTES:
+    - Live and spontaneous, reacting to what he sees; never read-aloud. Real breaths, real laughs, wide pitch range.
+    - Fast sports-commentary pace, punchy consonants; the jokes land because he plays them straight.
+    - Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: fl01, t: 0.04, max: 2.10, text: "One rule on the formation lap: don't crash.", caption: "ONE RULE:|DON'T CRASH", caption_scale: 3,
+       note: "Deadpan and quick, calm authority, like a safety briefing. Tiny pause before 'don't crash'."}
+    - {id: fl02, t: 3.02, max: 0.80, text: "...Okay.", caption: "...OKAY.", note: "A flat, defeated beat after a disaster."}
+    - {id: fl03a, t: 3.86, max: 2.35, text: "Fourteen strangers commented a color.", caption: "14 STRANGERS|COMMENTED|A COLOR",
+       note: "Storyteller, leaning in, brisk."}
+    - {id: fl03b, t: 6.22, max: 1.45, text: "Now they've all got a kart.", caption: "NOW THEY ALL|HAVE A KART", note: "Amused, building."}
+    - {id: fl03c, t: 7.66, max: 1.75, text: "And the race hasn't even STARTED!", caption: "THE RACE HASN'T|EVEN STARTED", note: "Incredulous, laughing on STARTED."}
+    - {id: fl04a, t: 9.50, max: 1.75, text: "Somebody loosened a wheel...", caption: "SOMEBODY|LOOSENED|A WHEEL", note: "Suspicious, gossiping, sing-song."}
+    - {id: fl04b, t: 11.30, max: 1.70, text: "and the wheel is WINNING!", caption: "THE WHEEL|IS WINNING", note: "Exploding with delight, full race commentator."}
+    - {id: fl05, t: 14.30, max: 2.35, text: "Bananas?! Who brought BANANAS?!", caption: "WHO BROUGHT|BANANAS?!", note: "Outraged, voice cracking with laughter."}
+    - {id: fl06, t: 17.05, max: 2.10, text: "{n6}! The track is over THERE!", caption: "THE TRACK IS|OVER THERE!", note: "Shouting helplessly at the screen."}
+    - {id: fl07, t: 20.45, max: 2.35, text: "And kart nine... can fly now.", caption: "KART 9|CAN FLY NOW", note: "Awe turning into calm acceptance: 'can fly now' is completely matter-of-fact."}
+    - {id: fl08, t: 23.70, max: 1.80, text: "You want in? The grid's still open!", caption: null, note: "Turning to the viewer, warm, inviting, energetic."}
+    - {id: fl09a, t: 25.55, max: 1.30, text: "Comment one color...", caption: null, note: "Clear and simple, like a tutorial."}
+    - {id: fl09b, t: 28.00, max: 1.60, text: "and that's your kart!", caption: "THAT'S|YOUR KART", note: "Proud reveal, a big smile."}
+    - {id: fl10a, t: 29.90, max: 1.95, text: "And every driver gets their own code.", caption: "EVERY DRIVER|GETS A CODE", note: "Conspiratorial, close to the mic."}
+    - {id: fl10b, t: 31.86, max: 1.00, text: "Give it to a friend.", caption: null, note: "Quick, a nudge and a wink."}
+    - {id: fl10c, t: 32.90, max: 1.65, text: "They drop it under a race video...", caption: null, note: "Quick, suspense rising."}
+    - {id: fl10d, t: 34.58, max: 1.40, text: "and YOU get THIS!", caption: "YOU GET THIS", note: "Explosive; THIS is a roar as the kart ignites."}
+    - {id: fl11a, t: 37.30, max: 1.30, text: "Race one is next.", caption: "RACE 1|IS NEXT", note: "Big sign-off energy."}
+    - {id: fl11b, t: 38.90, max: 1.10, text: "Same rule.", caption: "SAME RULE.", note: "Dry, deadpan, a raised eyebrow: the last word of the video."}
+
+events:                       # picture, graphics and sound effects read the same times (all on beats of the track)
+  hit: 2.17
+  hook_card: [2.59, 3.07]     # freeze frames carry a name card
+  land: 3.42
+  wheel_off: 9.86
+  wheel_card: [10.28, 10.72]
+  wheel_leads: 11.42
+  throw: 13.60
+  slip: 14.72
+  banana_card: [15.12, 15.62]
+  gravel_in: 17.55
+  tyres: 19.01
+  gravel_card: [19.25, 19.80]
+  takeoff: 20.60
+  fly_card: [21.37, 21.90]
+  fly_land: 22.53
+  calm: [22.88, 23.67]        # the music's breakdown: the only one driving normally
+  phone_in: 23.67
+  click_field: 25.23
+  type_keys: [25.61, 25.80, 26.00, 26.19]      # g o l d
+  click_post: 26.77
+  phone_out: 27.15
+  kart_drop: 27.54
+  kart_land: 28.31
+  banana_bonk: 29.08
+  code_in: 29.90
+  code_reveal: 30.63
+  phone2_in: 31.95
+  type2_keys: [32.50, 32.62, 32.74, 32.86, 32.98, 33.10, 33.22, 33.34, 33.46, 33.58]   # PKC-??????
+  click2_post: 33.95
+  phone2_out: 34.30
+  boost: 35.14
+  report_in: 37.04
+  wheel_falls: 39.33
+
+shots:                        # name = plan in pkc_anim/formation.py
+  - {name: fl_hook,   t0: 0.00,  t1: 3.77,  desc: "Head-on, two karts side by side. Touch on the hit: kart 2 barrel-rolls over the camera"}
+  - {name: fl_fpv,    t0: 3.77,  t1: 6.57,  desc: "FPV drone flies through the oncoming pack, names pass left and right"}
+  - {name: fl_chase,  t0: 6.57,  t1: 9.08,  desc: "Drone from behind the rest of the pack: names on the wings, karts shoving"}
+  - {name: fl_wheel,  t0: 9.08,  t1: 12.99, desc: "Kart 8 holds a wrench; kart 5 loses a wheel; the wheel overtakes the leader"}
+  - {name: fl_banana, t0: 12.99, t1: 16.67, desc: "Kart 3 throws a banana back; kart 10 spins on it; kart 11 drives past untouched"}
+  - {name: fl_gravel, t0: 16.67, t1: 20.20, desc: "Kart 6 misses the Parabolica, ploughs the gravel, explodes a tyre wall"}
+  - {name: fl_fly,    t0: 20.20, t1: 22.88, desc: "Kart 9 flies over camera and karts 4 and 13, frozen against the sun"}
+  - {name: fl_calm,   t0: 22.88, t1: 23.67, desc: "Silence. Kart 11, driving normally"}
+  - {name: fl_grid,   t0: 23.67, t1: 27.35, desc: "The grid with one glowing slot, behind the comment demo"}
+  - {name: fl_drop,   t0: 27.35, t1: 29.84, desc: "The new kart falls from the sky; a banana bonks its nose"}
+  - {name: fl_code,   t0: 29.84, t1: 34.54, desc: "Behind the leader's kart: the driver code ticket, a friend's phone"}
+  - {name: fl_boost,  t0: 34.54, t1: 37.04, desc: "Kart 7 ignites and blasts through the field"}
+  - {name: fl_final,  t0: 37.04, t1: 41.00, desc: "The wrecked grid under the damage report; the lost wheel rolls in and falls over"}
+
+cards:                        # freeze-frame name cards: kart number, joke, window (an event above)
+  hook_card:   {kart: 2,  line: "CURRENTLY AIRBORNE"}
+  wheel_card:  {kart: 5,  line: "WHEELS: 3 / 4"}
+  banana_card: {kart: 10, line: "BANANA 1 - 0 DRIVER"}
+  gravel_card: {kart: 6,  line: "SIGHTSEEING"}
+  fly_card:    {kart: 9,  line: "NO WINGS. NO PROBLEM."}
+  calm:        {kart: 11, line: "DRIVING NORMALLY"}
+
+new_kart: {pid: 15, username: your-name, color: gold}      # hyphen: can never be a real account
+code_example: "PKC-??????"                                  # never a real or readable code
+demo_comments: [[your-rival, red], [your-crush, pink], [your-boss, black]]
+
+damage_report:
+  1: "P1. SOMEHOW"
+  2: "AIRBORNE"
+  3: "OUT OF BANANAS"
+  4: "FLATTENED"
+  5: "3 WHEELS"
+  6: "IN THE GRAVEL"
+  7: "BOOSTED"
+  8: "HAS A WRENCH"
+  9: "CAN FLY"
+  10: "SLIPPED"
+  11: "TOTALLY FINE"
+  12: "STILL DIZZY"
+  13: "GOT LOST"
+  14: "NO COMMENT"

@@ -42,10 +42,12 @@ def ramps():
         "mote": [hexrgb(h) for h in (r["light"][0], r["light"][1], r["white"][0])],
         "gold": [hexrgb(h) for h in (r["yellow"][2], r["yellow"][3], r["yellow"][4], r["light"][1])],
         "exhaust": [hexrgb(h) for h in r["lavender"][3:]],
+        "flame": [hexrgb(h) for h in (r["red"][3], r["orange"][3], r["orange"][5], r["yellow"][4], r["white"][0])],
+        "boost": [hexrgb(h) for h in (r["cyan"][3], r["cyan"][4], r["cyan"][5], r["cyan"][6], r["white"][0])],
     }
 
 
-KINDS = {"dust": 0, "smoke": 1, "gravel": 2, "spark": 3, "mote": 4, "gold": 5, "exhaust": 6}
+KINDS = {"dust": 0, "smoke": 1, "gravel": 2, "spark": 3, "mote": 4, "gold": 5, "exhaust": 6, "flame": 7, "boost": 8}
 NAMES = {v: k for k, v in KINDS.items()}
 
 
@@ -274,16 +276,19 @@ def plan_s_lat(plan, pid):
 class FX:
     """Particles for every shot, drawn onto rendered frames."""
 
-    def __init__(self, ev):
+    def __init__(self, ev, plans=None, builder=None):
+        """plans: name -> Plan (default: the trailer's shots); builder: (plan, ev) -> Particles."""
         self.ev = ev
+        self.plans, self.builder = plans, builder or build
         self.cache = {}
         self.R = ramps()
 
     def particles(self, name):
         if name not in self.cache:
-            from pkc_anim.shots import plan
-            p = plan(name)
-            self.cache[name] = build(p, self.ev)
+            if self.plans is None:
+                from pkc_anim.shots import plan
+                self.plans = plan
+            self.cache[name] = self.builder(self.plans(name), self.ev)
         return self.cache[name]
 
     def draw(self, im, shot, t, meta, depth):

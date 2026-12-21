@@ -27,3 +27,10 @@ data/trailer/*.npz
 
 # Paddock app data: database, encrypted token, logs, exports (personal data, never commit)
 paddock_data/
+
+# real participants' usernames and the reel takes that speak them: never in the public repository
+data/local/
+cache/vo_gemini/Orus/fl_*/
+
+# the track of the formation-lap reel: kept with the project files, not published here
+assets/audio/music/apex_corner_sprint.mp3

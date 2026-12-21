@@ -125,3 +125,11 @@
 | Replies | (added) | A public reply in English with the kart number and the referral code. **Manual by default**: the owner sends them from the dashboard (max 60/hour); `mode = "auto"` once trusted |
 | Access | Official API only | Instagram API with Instagram Login, token generated in the owner's Meta app (60 days, refreshed by the app), Standard Access for the owner's own account. Encrypted with Windows DPAPI, never logged |
 | Meta setup | The owner's new app shows only **"API setup with Unified login"** and "with Facebook login" | The Paddock accepts Unified-login tokens (system user, `graph.facebook.com`, account from `/me/assigned_instagram_accounts`, expiry from `/debug_token`) as well as Instagram-login tokens. Guide section 3 rewritten for Unified login |
+
+## 2026-12-21: Next reel, the formation lap
+| Topic | Owner's direction | Consequence in the build |
+|---|---|---|
+| Content | A **pre-race formation lap** with the karts that already exist, names on screen, slapstick rivalry (sabotage, bananas, crashes), commentated by the Gemini voice | `docs/07_FORMATION_LAP.md`, `config/formation.yaml` |
+| Priority | **Reach** | Motion and text from frame 1, a crash on the music's first hit, a gag every 3-4 s, one ask only (comment a colour), a last line that loops into the first |
+| Entries | Still open, **same cursor system as the trailer** | `CodePhone` reuses the trailer's `PhoneDemo`, comment step only |
+| Friend code | Whoever has a kart gets a code for a friend; commented under a race video it gives an advantage | Read as: the **kart's owner** gets the advantage. Shown as `PKC-??????`, never a readable code. The code is posted in a public reply, so the script says "their own code", not "secret code" |

@@ -19,10 +19,10 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from pkc_audio.vo_kokoro import SR, say  # noqa: E402
 from pkc_audio import sfx  # noqa: E402
 
 OUT = os.path.join(ROOT, "renders/trailer/audio")
+SR = 24000                                                   # both voices (Gemini and the local one) speak at 24 kHz
 VO_CHAIN = ("highpass=f=90,equalizer=f=180:t=q:w=1.0:g=3,equalizer=f=3200:t=q:w=1.2:g=4,"
             "acompressor=threshold=-20dB:ratio=4:attack=5:release=80:makeup=4,"
             "asoftclip=type=tanh:threshold=0.9,aecho=0.8:0.5:38:0.12")
@@ -79,6 +79,7 @@ def build_vo(cfg):
             if gem is not None:
                 a = stretch(gem[pid].astype(np.float32), p.get("tempo", 1.0))
             else:
+                from pkc_audio.vo_kokoro import say            # optional local voice, not installed everywhere
                 a = say(text, v["voice"], p.get("speed", ln.get("speed", 1.0))).astype(np.float32)
             sf.write(os.path.join(OUT, "lines", f"{pid}.wav"), a, SR)
             i0 = int(round(p["t"] * SR))

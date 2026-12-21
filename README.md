@@ -14,6 +14,7 @@ Next: the championship engine (M6: points, engagement, episodes).
 - [docs/04_M2_REPORT.md](docs/04_M2_REPORT.md): pixel-art look, engine choice, render cost
 - [docs/05_TRAILER_STORYBOARD.md](docs/05_TRAILER_STORYBOARD.md): trailer shots, voice, graphics, animatic
 - [docs/06_PADDOCK_APP.md](docs/06_PADDOCK_APP.md): registration app (rules, referrals, Instagram API, data)
+- [docs/07_FORMATION_LAP.md](docs/07_FORMATION_LAP.md): pre-race reel (idea, files, commands, what still has to be built)
 - [docs/GUIDA_APP_REGISTRAZIONE.md](docs/GUIDA_APP_REGISTRAZIONE.md): owner guide to the registration app (Italian)
 
 ## Registration app (Paddock)
