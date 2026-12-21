@@ -280,6 +280,7 @@ class FX:
         """plans: name -> Plan (default: the trailer's shots); builder: (plan, ev) -> Particles."""
         self.ev = ev
         self.plans, self.builder = plans, builder or build
+        self.puffs = builder is not None                             # billowing outlines for big close smoke (the trailer keeps its discs)
         self.cache = {}
         self.R = ramps()
 
@@ -343,6 +344,11 @@ class FX:
             yy, xx = np.mgrid[y0c:y1c, x0c:x1c]
             dx = xx + 0.5 - x[j]; dy = yy + 0.5 - y[j]
             inside = dx * dx + dy * dy <= r * r + (0.25 if r < 1.2 else 0.0)
+            puff = self.puffs and r > 7 and kind in ("smoke", "dust")
+            if puff:
+                th = np.arctan2(dy, dx) + 6.28 * P.seed[i] + 0.5 * u
+                lobes = 0.76 + 0.24 * np.abs(np.sin(2.5 * th))              # five round lobes
+                inside = dx * dx + dy * dy <= (r * lobes) ** 2
             inside &= depth[y0c:y1c, x0c:x1c] > w[j] - 0.05
             if not inside.any():
                 continue
@@ -357,6 +363,8 @@ class FX:
             if not draw.any():
                 continue
             lit = (dx * lx + dy * ly) > -0.15 * r                # the half facing the sun is one step lighter
+            if puff:                                             # ...as a round highlight, not a half disc
+                lit = (dx - 0.30 * r * lx) ** 2 + (dy - 0.30 * r * ly) ** 2 < (0.62 * r * lobes) ** 2
             base = int(np.clip((1 - u) * (len(ramp) - 2), 0, len(ramp) - 2)) if kind != "gravel" else 0
             c_dark, c_lit = np.array(ramp[base]), np.array(ramp[min(base + 1, len(ramp) - 1)])
             blk = a[y0c:y1c, x0c:x1c]
