@@ -56,6 +56,10 @@ def ingest(db, media, c: dict, parent_id: str | None = None) -> bool:
 
 
 # ---------------------------------------------------------------------------------------------- processing
+OWN_REASON = ("è l'account del campionato: i suoi commenti non danno kart. Per il tuo kart usa «Kart a mano» "
+              "nella pagina Piloti")
+
+
 class Ctx:
     def __init__(self, db, cfg=None, lex=None):
         self.db = db
@@ -72,6 +76,7 @@ def process_pending(db, cfg=None, lex=None) -> dict:
     """Process every stored comment not processed yet, oldest first. Returns counts per outcome."""
     ctx = Ctx(db, cfg, lex)
     counts: dict[str, int] = {}
+    db.run("UPDATE comments SET reason = ? WHERE outcome = 'own' AND reason IS NULL", OWN_REASON)
     rows = db.q("SELECT c.*, m.role, m.registration_open FROM comments c LEFT JOIN media_posts m "
                 "ON m.id = c.media_post_id WHERE c.processed_at IS NULL ORDER BY c.timestamp, c.ig_comment_id")
     for row in rows:
@@ -88,11 +93,11 @@ def _decide(ctx: Ctx, row):
     db = ctx.db
     uid, username = row["ig_user_id"], row["username"] or ""
     if not uid:
-        return "no_author", "the API did not say who wrote it", None, None
+        return "no_author", "Instagram non ha detto chi l'ha scritto", None, None
     if uid in ctx.own_ids or (ctx.own_username and username.lower() == ctx.own_username):
-        return "own", None, None, None
+        return "own", OWN_REASON, None, None
     if row["hidden"]:
-        return "hidden", "hidden on Instagram", None, None
+        return "hidden", "nascosto su Instagram", None, None
 
     p = colors.parse(row["text"], ctx.lex)
     parsed = p.as_dict()
@@ -101,23 +106,24 @@ def _decide(ctx: Ctx, row):
     if part is not None:                                              # already has a kart
         _track_username(ctx, part, username)
         if part["status"] != "registered":
-            return "suspended", part["status"], part["id"], parsed
+            return "suspended", ("pilota sospeso" if part["status"] == "suspended" else "pilota ritirato"), \
+                part["id"], parsed
         kart = db.kart_of(part["id"])
         reason = None
         if p.status == "color" and p.color != kart["color"] and row["timestamp"] < part["registered_at"]:
             db.add_review("earlier_color", row["ig_comment_id"], part["id"],
                           {"username": username, "earlier_color": p.color, "kart_color": kart["color"],
                            "text": row["text"]})
-            reason = "earlier comment with another colour: review"
+            reason = "un commento precedente aveva un altro colore: da rivedere"
         if p.codes and not db.one("SELECT 1 FROM referrals WHERE referee_id = ?", part["id"]):
             if _within_code_window(ctx, part["registered_at"], row["timestamp"]):
                 reason = _try_referral(ctx, part, p.codes, row) or reason
         return "engagement", reason, part["id"], parsed
 
     if row["role"] == "episode" and not row["registration_open"]:
-        return "not_registering", "registration is not open on this post", None, parsed
+        return "not_registering", "su questo post le iscrizioni non sono aperte", None, parsed
     if ctx.closes_at and settings.parse_time(row["timestamp"]) > ctx.closes_at:
-        return "closed", "after the registration deadline", None, parsed
+        return "closed", "dopo la chiusura delle iscrizioni", None, parsed
 
     if p.status == "color":
         part = register(ctx, uid, username, p.color, row)
@@ -125,7 +131,7 @@ def _decide(ctx: Ctx, row):
     if p.status == "soft":
         if ctx.soft_mode == "register" and p.color:
             part = register(ctx, uid, username, p.color, row)
-            return "registered", "soft emoji", part["id"], parsed
+            return "registered", "solo emoji", part["id"], parsed
         if ctx.soft_mode == "review" or (ctx.soft_mode == "register" and not p.color):
             db.add_review("soft_emoji", row["ig_comment_id"], None,
                           {"username": username, "text": row["text"], "candidates": p.candidates})
@@ -208,6 +214,10 @@ def _track_username(ctx, part, username):
 
 
 # ---------------------------------------------------------------------------------------------- referrals
+FLAGS_IT = {"burst": "troppi inviti in pochi minuti", "similar_usernames": "nomi utente molto simili",
+            "circular": "si sono invitati a vicenda", "cap": "limite di inviti raggiunto",
+            "referrer_suspended": "chi invita è sospeso", "code_used_before_it_existed": "codice usato prima che esistesse"}
+
 def _try_referral(ctx: Ctx, referee, codes, row):
     """Attach the first usable code. Returns a short reason for the comment log, or None."""
     db = ctx.db
@@ -219,14 +229,14 @@ def _try_referral(ctx: Ctx, referee, codes, row):
         if not valid:
             db.add_review("referral_bad_code", row["ig_comment_id"], referee["id"],
                           {"username": referee["username"], "code": code, "text": row["text"]})
-            return "referral code with a typo: review"
+            return "codice invito scritto male: da rivedere"
         referrer = db.participant_by_code(code)
         if referrer is None:
             db.add_review("referral_unknown_code", row["ig_comment_id"], referee["id"],
                           {"username": referee["username"], "code": code, "text": row["text"]})
-            return "unknown referral code: review"
+            return "codice invito inesistente: da rivedere"
         if referrer["id"] == referee["id"]:
-            return "own referral code ignored"
+            return "ha scritto il proprio codice invito: ignorato"
         flags = _referral_flags(ctx, referrer, referee, row["timestamp"])
         status = "flagged" if flags else "validated"
         db.run("INSERT INTO referrals(referrer_id, referee_id, code, comment_id, status, flags, created_at) "
@@ -239,8 +249,8 @@ def _try_referral(ctx: Ctx, referee, codes, row):
         if flags:
             db.add_review("referral_flagged", row["ig_comment_id"], referee["id"],
                           {"username": referee["username"], "referrer": referrer["username"], "flags": flags})
-            return f"referral flagged ({', '.join(flags)}): review"
-        return f"referred by @{referrer['username']}"
+            return f"invito sospetto ({', '.join(FLAGS_IT.get(f, f) for f in flags)}): da rivedere"
+        return f"invitato da @{referrer['username']}"
     return None
 
 
@@ -324,7 +334,7 @@ def resolve_review(db, review_id, action, color=None, code=None, note=None, cfg=
                 raise ActionError(f"@{row['username']} already has a kart")
             part = register(ctx, row["ig_user_id"], row["username"], color, row, actor=actor)
             db.run("UPDATE comments SET outcome = 'registered', participant_id = ?, reason = ? WHERE id = ?",
-                   part["id"], f"colour chosen by the organiser: {color}", row["id"])
+                   part["id"], f"colore scelto dall'organizzatore: {color}", row["id"])
         elif action == "set_color":
             color = _check_color(ctx, color or json.loads(item["details"]).get("earlier_color"))
             kart = db.kart_of(item["participant_id"])

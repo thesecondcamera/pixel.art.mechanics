@@ -16,4 +16,4 @@ Modules
 - cli         `python -m pkc_paddock ...`
 """
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"

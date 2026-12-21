@@ -31,9 +31,7 @@ REVIEW_KINDS = {
     "referral_unknown_code": "Codice invito inesistente",
     "registration_hidden": "Commento d'iscrizione nascosto",
 }
-FLAGS = {"burst": "troppi inviti in pochi minuti", "similar_usernames": "nomi utente molto simili",
-         "circular": "si sono invitati a vicenda", "cap": "limite di inviti raggiunto",
-         "referrer_suspended": "chi invita è sospeso", "code_used_before_it_existed": "codice usato prima che esistesse"}
+FLAGS = rules.FLAGS_IT
 OUTCOMES = {"registered": "kart assegnato", "engagement": "commento di un pilota", "ambiguous": "più colori",
             "soft": "solo emoji", "no_color": "nessun colore", "own": "tuo commento", "hidden": "nascosto",
             "closed": "iscrizioni chiuse", "not_registering": "post senza iscrizioni", "suspended": "pilota sospeso",
