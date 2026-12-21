@@ -61,29 +61,40 @@ class TokenStore:
     def __init__(self, folder: str | None = None, use_dpapi: bool | None = None):
         self.folder = folder or settings.data_dir()
         self.dpapi = (sys.platform == "win32") if use_dpapi is None else use_dpapi
-        self.path = os.path.join(self.folder, "token.dpapi" if self.dpapi else "token.json")
+        self.dpapi_path = os.path.join(self.folder, "token.dpapi")
+        self.plain_path = os.path.join(self.folder, "token.json")
+        self.path = self.dpapi_path if self.dpapi else self.plain_path
 
     def load(self) -> dict | None:
-        if not os.path.exists(self.path):
-            return None
-        raw = open(self.path, "rb").read()
-        if self.dpapi:
-            raw = _dpapi(raw, protect=False)
-        return json.loads(raw.decode("utf-8"))
+        if self.dpapi and os.path.exists(self.dpapi_path):
+            return json.loads(_dpapi(open(self.dpapi_path, "rb").read(), protect=False).decode("utf-8"))
+        if os.path.exists(self.plain_path):
+            return json.loads(open(self.plain_path, "rb").read().decode("utf-8"))
+        return None
 
     def save(self, rec: dict):
         raw = json.dumps(rec).encode("utf-8")
+        path = self.plain_path
         if self.dpapi:
-            raw = _dpapi(raw, protect=True)
-        tmp = self.path + ".tmp"
-        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+            try:
+                raw, path = _dpapi(raw, protect=True), self.dpapi_path
+            except Exception as e:                                                       # noqa: BLE001
+                # never lose the login because of the encryption layer; say so in the log
+                log.warning("Windows encryption unavailable (%s): token kept in a private file instead", e)
+        tmp = path + ".tmp"
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_BINARY", 0), 0o600)
         with os.fdopen(fd, "wb") as f:
             f.write(raw)
-        os.replace(tmp, self.path)
+        os.replace(tmp, path)
+        other = self.plain_path if path == self.dpapi_path else self.dpapi_path
+        if os.path.exists(other):
+            os.remove(other)
+        self.path = path
 
     def clear(self):
-        if os.path.exists(self.path):
-            os.remove(self.path)
+        for p in (self.dpapi_path, self.plain_path):
+            if os.path.exists(p):
+                os.remove(p)
 
     def token(self) -> str:
         rec = self.load()

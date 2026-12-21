@@ -114,3 +114,13 @@
 | Opening word | The voice said **"racer"**, not "racist" | The text sent was "racist": the brisk retake of L01 had changed the word on its own. L01 re-recorded with the direction "say exactly that word" (retake `fix_words`); L02 starts 0.1 s later at 5 % faster (pitch kept) so the pause after the question stays and "race" still ends before the impact |
 | "But this track…" | The start sounded **cut off** | Not the editing: Orus swallowed "But" in the deadpan read (the dry piece transcribes as "this track"). Re-recorded in the same request with "a distinct, audible 'But'" |
 | Checking takes | Nobody on this side can listen | New `pkc_audio/vo_check.py`: Gemini (audio understanding, `gemini-3.8-flash`) transcribes every piece word for word and flags any piece that differs from the script. All 26 pieces now match |
+
+## 2026-12-21: Registration app (M5)
+| Topic | Owner's answer or rule | Consequence in the build |
+|---|---|---|
+| Where it runs | The owner's **Windows** PC | `pkc_paddock/`: Python standard library only (nothing to install besides Python), SQLite, local dashboard on 127.0.0.1 in Italian, `Avvia Paddock.bat`. Data in `Documents\PixelKart Paddock`, so a new download of the code keeps it. Replaces the plan's FastAPI/SQLAlchemy/Postgres stack: one user on one PC does not need a server |
+| Kart rule | **1 comment = 1 kart, 1 kart per account, nothing changes once generated** | The **first** valid colour is final (the plan's "most recent colour wins" is dropped). Later comments only count as engagement. The printed name is fixed at registration |
+| Colours | **Every language** | 73 languages, 1925 words, emoji, hex codes. Hearts alone (❤️) go to review by default instead of giving a kart: a heart is often just a compliment |
+| Likes and follows | Said in the video, not required for the kart | Never verified automatically (the API does not say who liked or follows). The organiser can record "manually checked", never "verified" |
+| Replies | (added) | A public reply in English with the kart number and the referral code. **Manual by default**: the owner sends them from the dashboard (max 60/hour); `mode = "auto"` once trusted |
+| Access | Official API only | Instagram API with Instagram Login, token generated in the owner's Meta app (60 days, refreshed by the app), Standard Access for the owner's own account. Encrypted with Windows DPAPI, never logged |

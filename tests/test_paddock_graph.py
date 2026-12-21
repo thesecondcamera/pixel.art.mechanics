@@ -82,10 +82,14 @@ def make_handler(fake):
             if len(p) == 2 and p[1] == "replies" and method == "POST":
                 fake.posted.append((p[0], params["message"][0]))
                 return self._send(200, {"id": f"r{len(fake.posted)}"})
-            if p == ["M1"]:
+            if p == ["me", "media"]:
+                return self._send(200, {"data": [{"id": "17900001", "media_type": "VIDEO", "timestamp":
+                                                  "2026-12-20T09:00:00+0000", "comments_count": len(fake.comments),
+                                                  "permalink": "https://www.instagram.com/reel/EXAMPLE1/"}]})
+            if len(p) == 1 and p[0] != "me":
                 return self._send(200, {"like_count": 321, "comments_count": len(fake.comments), "media_type": "VIDEO",
                                         "permalink": "https://www.instagram.com/reel/EXAMPLE/"})
-            if p == ["M1", "insights"]:
+            if len(p) == 2 and p[1] == "insights":
                 m = params["metric"][0]
                 if m == "shares":
                     return self._send(400, {"error": {"message": "metric not supported", "code": 100}})
@@ -241,3 +245,20 @@ def test_token_store_and_refresh(tmp_path):
     st.clear()
     with pytest.raises(LookupError):
         st.token()
+
+
+def test_token_store_falls_back_when_encryption_fails(tmp_path, monkeypatch):
+    def broken(data, protect):
+        raise OSError("DPAPI failed (5)")
+    monkeypatch.setattr(tokens, "_dpapi", broken)
+    st = tokens.TokenStore(str(tmp_path), use_dpapi=True)
+    st.save(tokens.new_record(TOKEN))
+    assert st.path.endswith("token.json") and st.token() == TOKEN
+
+    # encryption working again: the next save encrypts and removes the plain copy
+    monkeypatch.setattr(tokens, "_dpapi", lambda data, protect: bytes(reversed(data)))
+    st.save(tokens.new_record("SECOND" + TOKEN))
+    assert st.path.endswith("token.dpapi") and not (tmp_path / "token.json").exists()
+    assert st.token() == "SECOND" + TOKEN and TOKEN.encode() not in (tmp_path / "token.dpapi").read_bytes()
+    st.clear()
+    assert st.load() is None

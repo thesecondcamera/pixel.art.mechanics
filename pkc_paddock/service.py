@@ -1,0 +1,212 @@
+"""The running app: background polling, login, posts to watch, daily backups and logs.
+
+Shared by the dashboard and the command line. Each thread opens its own database connection.
+"""
+from __future__ import annotations
+
+import glob
+import logging
+import logging.handlers
+import os
+import re
+import sqlite3
+import threading
+from datetime import datetime
+
+from . import db as dbm, graph as g, poller as pl, settings, tokens
+
+log = logging.getLogger("pkc_paddock")
+
+
+# ---------------------------------------------------------------------------------------------- logging
+class _Redact(logging.Filter):
+    def filter(self, record):
+        record.msg = g.redact(str(record.msg))
+        if record.args:
+            record.args = tuple(g.redact(str(a)) if isinstance(a, str) else a for a in record.args)
+        return True
+
+
+def setup_logging(console=True, level=logging.INFO):
+    root = logging.getLogger("pkc_paddock")
+    if getattr(root, "_pkc_ready", False):
+        return
+    root.setLevel(level)
+    folder = os.path.join(settings.data_dir(), "logs")
+    os.makedirs(folder, exist_ok=True)
+    fmt = logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s", "%Y-%m-%d %H:%M:%S")
+    fh = logging.handlers.RotatingFileHandler(os.path.join(folder, "paddock.log"), maxBytes=1_000_000, backupCount=5,
+                                              encoding="utf-8")
+    fh.setFormatter(fmt)
+    fh.addFilter(_Redact())
+    root.addHandler(fh)
+    if console:
+        ch = logging.StreamHandler()
+        ch.setFormatter(logging.Formatter("%(asctime)s %(message)s", "%H:%M:%S"))
+        ch.addFilter(_Redact())
+        root.addHandler(ch)
+    root._pkc_ready = True
+
+
+# ---------------------------------------------------------------------------------------------- account
+class LoginError(Exception):
+    pass
+
+
+def login_with_token(token: str, store: tokens.TokenStore, db, cfg=None, base=g.BASE, expires_in=None) -> dict:
+    """Check a token with Instagram, then keep it (encrypted) and remember which account it is."""
+    cfg = cfg or settings.load()
+    token = (token or "").strip()
+    if len(token) < 20 or any(c.isspace() for c in token):
+        raise LoginError("questa non sembra una chiave d'accesso Instagram (deve essere una riga lunga, senza spazi)")
+    try:
+        me = g.Graph(token, version=cfg["polling"]["api_version"], base=base).me()
+    except g.TokenError:
+        raise LoginError("Instagram ha rifiutato la chiave: è scaduta, incompleta o di un'altra app") from None
+    except g.GraphError as e:
+        raise LoginError(f"Instagram non ha risposto come previsto: {e}") from None
+    if me.get("account_type") not in (None, "BUSINESS", "MEDIA_CREATOR"):
+        raise LoginError(f"l'account @{me.get('username')} non è professionale ({me.get('account_type')})")
+    store.save(tokens.new_record(token, expires_in, me))
+    db.set_meta("ig_user_id", str(me.get("user_id") or me.get("id") or ""))
+    db.set_meta("ig_id", str(me.get("id") or ""))
+    db.set_meta("ig_username", me.get("username") or "")
+    db.audit("organiser", "login", "account", me.get("username"))
+    log.info("logged in as @%s", me.get("username"))
+    return me
+
+
+_SHORTCODE = re.compile(r"instagram\.com/(?:[\w.]+/)?(?:reel|reels|p|tv)/([\w-]+)", re.I)
+
+
+def find_media(client: g.Graph, ref: str):
+    """A media id, or the link of one of the account's own posts -> (media id, media info or None)."""
+    ref = ref.strip()
+    if ref.isdigit():
+        return ref, None
+    m = _SHORTCODE.search(ref)
+    if not m:
+        raise LookupError("scrivi l'ID del post oppure il suo link (https://www.instagram.com/reel/...)")
+    for media in client.media(limit=50):
+        pm = _SHORTCODE.search(media.get("permalink") or "")
+        if pm and pm.group(1) == m.group(1):
+            return media["id"], media
+    raise LookupError("non trovo questo post tra gli ultimi 50 del tuo account")
+
+
+def add_post(db, client: g.Graph, ref, label=None, episode=None, registration_open=True):
+    media_id, info = find_media(client, ref)
+    info = info or client.get(media_id, fields="id,media_type,permalink,timestamp")
+    row = db.add_media(media_id, label=label, role="episode" if episode else "registration", episode=episode,
+                       permalink=info.get("permalink"), media_type=info.get("media_type"),
+                       posted_at=info.get("timestamp"), registration_open=registration_open)
+    db.audit("organiser", "watch_post", "media", media_id, after={"label": label, "episode": episode,
+                                                                  "registration_open": registration_open})
+    return row
+
+
+# ---------------------------------------------------------------------------------------------- backups
+def backup(db_path=None, keep=14) -> str | None:
+    """A copy of the database, at most one per day, the last `keep` days kept."""
+    src = db_path or os.path.join(settings.data_dir(), "paddock.sqlite3")
+    if not os.path.exists(src):
+        return None
+    folder = os.path.join(os.path.dirname(src), "backups")
+    os.makedirs(folder, exist_ok=True)
+    out = os.path.join(folder, f"paddock-{datetime.now().strftime('%Y-%m-%d')}.sqlite3")
+    if not os.path.exists(out):
+        with sqlite3.connect(src) as a, sqlite3.connect(out) as b:
+            a.backup(b)
+        log.info("backup saved: %s", out)
+    for old in sorted(glob.glob(os.path.join(folder, "paddock-*.sqlite3")))[:-keep]:
+        os.remove(old)
+    return out
+
+
+# ---------------------------------------------------------------------------------------------- service
+class Service:
+    """Polling in a background thread, with a status the dashboard can show."""
+
+    def __init__(self, cfg=None, store=None, base=g.BASE, db_path=None):
+        self.cfg = cfg or settings.load()
+        self.store = store or tokens.TokenStore()
+        self.base = base
+        self.db_path = db_path
+        self.stop = threading.Event()
+        self.wake = threading.Event()
+        self.thread: threading.Thread | None = None
+        self.status = {"state": "stopped", "message": "", "last_round": None, "last_round_at": None,
+                       "next_in": None, "rounds": 0, "api_usage": 0}
+
+    def db(self):
+        return dbm.DB(self.db_path)
+
+    def client(self) -> g.Graph:
+        return g.Graph(self.store.token, version=self.cfg["polling"]["api_version"], base=self.base)
+
+    def token_status(self):
+        try:
+            return tokens.status(self.store.load())
+        except Exception as e:                                                         # noqa: BLE001
+            return {"logged_in": False, "error": f"chiave salvata illeggibile: {e}"}
+
+    def running(self):
+        return self.thread is not None and self.thread.is_alive()
+
+    def start(self):
+        if self.running():
+            return
+        if not self.token_status().get("logged_in"):
+            self.status.update(state="waiting_login", message="Fai il login con la chiave d'accesso Instagram.")
+            return
+        self.stop.clear()
+        self.wake.clear()
+        self.thread = threading.Thread(target=self._run, name="paddock-poller", daemon=True)
+        self.thread.start()
+
+    def shutdown(self):
+        self.stop.set()
+        self.wake.set()
+        if self.thread:
+            self.thread.join(timeout=10)
+
+    def check_now(self):
+        if self.running():
+            self.wake.set()
+        else:
+            self.start()
+
+    def _refresh_token(self):
+        try:
+            tokens.refresh_if_due(self.store, lambda t: g.refresh_long_lived(t, base=self.base))
+        except g.GraphError as e:
+            log.warning("token refresh failed (will retry later): %s", e)
+
+    def _run(self):
+        db = self.db()
+        backup(db.path)
+        self.status.update(state="running", message="")
+        p = pl.Poller(db, self.client(), self.cfg)
+
+        def on_round(summary, wait):
+            self.status.update(state="running", message="", last_round=summary, rounds=self.status["rounds"] + 1,
+                               last_round_at=settings.now(), next_in=wait, api_usage=p.client.usage)
+            got = summary["outcomes"].get("registered", 0)
+            log.info("round: %d new comments, %d new karts", summary["new"], got)
+            backup(db.path)                                    # at most one copy per day
+
+        def on_error(e, wait):
+            self.status.update(message=f"{e} (nuovo tentativo tra {int(wait // 60)} min)", next_in=wait)
+
+        try:
+            p.watch(self.stop, on_round=on_round, on_error=on_error, token_refresh=self._refresh_token, wake=self.wake)
+            self.status.update(state="stopped")
+        except g.TokenError:
+            self.status.update(state="error", message="Instagram non accetta più la chiave d'accesso: rifai il login.")
+            log.error("token rejected: polling stopped")
+        except g.PermissionDenied as e:
+            self.status.update(state="error", message=f"Permesso mancante nell'app Meta: {e}")
+            log.error("permission denied: %s", e)
+        except Exception as e:                                                           # noqa: BLE001
+            self.status.update(state="error", message=f"Errore inatteso: {e}")
+            log.exception("polling stopped by an unexpected error")

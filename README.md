@@ -5,15 +5,20 @@ trailer production (Blender), race simulator, participant registration (official
 championship scoring, referrals and episode continuity.
 
 Status: **Trailer "Episode 0" rendered** (`renders/trailer/trailer.mp4`: 1080×1920, 60 fps, 45.1 s, H.264 +
-AAC, -14 LUFS). Built from: circuit, track data, personalised karts with username decals, pixel-art look,
-voice-over, music edit and mix, broadcast graphics, simulated demo race, animated shots, particle FX, live
-compositor. Next: the registration app (M5).
+AAC, -14 LUFS) and **registration app (Paddock) built** (`pkc_paddock/`, runs on the organiser's Windows PC).
+Next: the championship engine (M6: points, engagement, episodes).
 
 - [docs/01_AUDIT_AND_PLAN.md](docs/01_AUDIT_AND_PLAN.md): asset audit, architecture, plan
 - [docs/02_DECISIONS.md](docs/02_DECISIONS.md): owner decisions
 - [docs/03_M1_REPORT.md](docs/03_M1_REPORT.md): M1 results and username readability
 - [docs/04_M2_REPORT.md](docs/04_M2_REPORT.md): pixel-art look, engine choice, render cost
 - [docs/05_TRAILER_STORYBOARD.md](docs/05_TRAILER_STORYBOARD.md): trailer shots, voice, graphics, animatic
+- [docs/06_PADDOCK_APP.md](docs/06_PADDOCK_APP.md): registration app (rules, referrals, Instagram API, data)
+- [docs/GUIDA_APP_REGISTRAZIONE.md](docs/GUIDA_APP_REGISTRAZIONE.md): owner guide to the registration app (Italian)
+
+## Registration app (Paddock)
+Windows: install Python, double-click `Avvia Paddock.bat` (guide above). Anywhere:
+`python3 -m pkc_paddock avvia` (dashboard) or `python3 -m pkc_paddock` for the commands. No dependencies.
 
 ## Setup
 ```
@@ -43,7 +48,7 @@ Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `mon
 | Voice casting (Gemini) | `.venv/bin/python -I pkc_audio/vo_gemini.py audition Fenrir Algenib Puck Orus` | `renders/audio/vo_tests/gemini_audition_*.wav` |
 | Voice script (Gemini) | `.venv/bin/python -I pkc_audio/vo_gemini.py script Orus` (whole script + retakes, cached) | `cache/vo_gemini/Orus/`, `renders/audio/vo_tests/gemini_script_Orus.wav` |
 | Voice check | `.venv/bin/python -I pkc_audio/vo_check.py Orus` (transcribes every piece, flags words that differ) | report in the terminal |
-| Tests | `.venv/bin/python -m pytest -q tests` | 77 tests |
+| Tests | `.venv/bin/python -m pytest -q tests` | 177 tests (100 for the Paddock: `tests/test_paddock_*.py`) |
 
 ## Code map
 | Package | Role |
@@ -55,7 +60,8 @@ Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `mon
 | `pkc_audio/` | voice-over (Kokoro offline, or directed Gemini TTS), procedural sound effects, trailer music edit and mix |
 | `pkc_anim/` | Blender: per-frame shot plans (karts, cameras, lights; `shots.py` race shots, `story.py` the rest), camera springs and impact shake (`motion.py`), the resumable frame renderer (`render.py`), pixel particles (`fx.py`) |
 | `pkc_trailer/` | trailer graphics (pixel broadcast overlays, "how it works" phone demo), the animatic, the demo race and the compositor (`compose.py`) |
-| `config/` | kart colour palette, look (`look.yaml`), trailer timeline (`trailer.yaml`), track waypoints |
+| `pkc_paddock/` | registration app: colour parser (73 languages), referral codes, SQLite rules, Instagram API client, poller, dashboard, exports, CLI (standard library only, no Blender) |
+| `config/` | registration settings (`paddock.toml`), colour words (`color_lexicon.toml`), kart colour palette, look (`look.yaml`), trailer timeline (`trailer.yaml`), track waypoints |
 | `tools/` | audit and contact-sheet scripts |
 
 ## Audit tools
