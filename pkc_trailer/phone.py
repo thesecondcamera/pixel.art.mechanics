@@ -83,13 +83,17 @@ class PhoneDemo:
     def __init__(self, ev, media: Image.Image, commenter, color_key, color_hex, others):
         """media: a 360x640 pixel frame to crop the post image from; others: [(handle, colour_key, hex)]."""
         self.ev = ev
-        mx, my, mw, mh = MEDIA
-        self.media = media.crop((180 - mw // 2, 230, 180 - mw // 2 + mw, 230 + mh)).convert("RGBA")
+        self.set_media(media)
         self.user, self.ckey, self.chex = commenter, color_key, color_hex
         self.others = others
         self.post_text = "Comment a color = get a kart!"
         self.logo = None
         self.typed = color_key.lower()
+
+    def set_media(self, frame):
+        """The picture of the post; call it per frame to make the post a playing video."""
+        mx, my, mw, mh = MEDIA
+        self.media = frame.crop((180 - mw // 2, 230, 180 - mw // 2 + mw, 230 + mh)).convert("RGBA")
 
     # ------------------------------------------------------------------ phone layer
     def layer(self, t):

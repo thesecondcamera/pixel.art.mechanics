@@ -126,3 +126,18 @@ damage_report:
   12: "STILL DIZZY"
   13: "GOT LOST"
   14: "NO COMMENT"
+
+# Second cut, after the virality review (docs/07_FORMATION_LAP.md). Clips replay the reel's own footage: from
+# reel time t0 to t1 show what was rendered from `src` on.
+cut2:
+  cold_open:                  # the first thing seen is the opposite of what the voice says; cuts on the beat
+    - {t0: 0.0,   t1: 0.622, src: 19.02}      # kart 6 into the tyre wall
+    - {t0: 0.622, t1: 1.009, src: 21.95}      # kart 9 over two others
+  behind_phones:
+    - {t0: 23.67, t1: 26.18, src: 6.57}       # the pack from behind; back to the grid before POST
+    - {t0: 31.95, t1: 34.54, src: 3.80}       # the drone shot
+  in_phone:
+    - {t0: 23.67, t1: 27.35, src: 1.40}       # the opening crash
+  in_phone2:
+    - {t0: 31.95, t1: 34.54, src: 9.10}       # the loose wheel
+  card_stay: {hook_card: 0.45, wheel_card: 0.55, banana_card: 0.60, gravel_card: 0.38, fly_card: 0.50}

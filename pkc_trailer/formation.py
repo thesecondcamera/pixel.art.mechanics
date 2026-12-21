@@ -75,8 +75,11 @@ class CodePhone(PhoneDemo):
 
 
 class Reel:
-    def __init__(self, cfg, idx, timing=None):
-        self.cfg, self.ev, self.idx = cfg, cfg["events"], idx
+    def __init__(self, cfg, idx, timing=None, cut=2):
+        """cut 1: the version approved as a preview. cut 2: after the virality review (config `cut2`): cold open,
+        live footage behind and inside the phones, bigger jokes that stay after the freeze."""
+        self.cfg, self.ev, self.idx, self.cut = cfg, cfg["events"], idx, cut
+        self.replays = FrameIndex.__new__(FrameIndex); self.replays.__dict__.update(idx.__dict__, _cache={})
         self.pal, self.drivers = cfg["palette_hex"], cfg["drivers"]
         self.fx = FX(self.ev, F.plan, F.particles)
         ev, nk = self.ev, cfg["new_kart"]
@@ -137,7 +140,7 @@ class Reel:
         for a, name, hx in items:
             if not (0.6 < a[2] < max_depth) or not (-30 <= a[0] < W + 30):
                 continue
-            lab = text_img(name.upper(), CREAM, fnt="ps2p" if a[2] < 7 else "silkb", outline=None)
+            lab = text_img(name.upper(), CREAM, fnt="ps2p" if a[2] < (12 if self.cut == 2 else 7) else "silkb", outline=None)
             w, h = lab.width + 8, 15
             x = min(max(a[0], ov.SAFE["left"] + w / 2), ov.SAFE["right"] - w / 2)
             y = min(max(a[1] - 4, 128), 420)
@@ -152,11 +155,12 @@ class Reel:
     def card(self, im, t, fr):
         for key, c in self.cfg["cards"].items():
             a, b = self.ev[key]
-            if not a <= t < b:
+            stay = self.cfg["cut2"]["card_stay"].get(key, 0.0) if self.cut == 2 else 0.0
+            if not a <= t < b + stay:
                 continue
-            pid, u = c["kart"], t - a
+            pid, u, frozen = c["kart"], t - a, t < b
             col = hex_rgb(self.hexof(pid)) if self.drivers[pid][1] != "black" else LAV
-            if key.endswith("_card"):                                     # everything but the star goes flat navy
+            if frozen and key.endswith("_card"):                          # everything but the star goes flat navy
                 m = class_mask(fr, pid)
                 x = np.asarray(im).copy()
                 lum = x[..., :3].astype(int) @ np.array([3, 6, 1]) // 10
@@ -175,7 +179,8 @@ class Reel:
                 im.paste(Image.fromarray(x.astype(np.uint8), "RGBA"))
             k = ease_out(u / 0.09)
             nm = fit_text(self.name(pid).upper(), WHITE, 292)
-            ln = fit_text(c["line"], INK, 280, styles=(("ps2p", 1), ("silkb", 1)), outline=None)
+            big = self.cut == 2
+            ln = fit_text(c["line"], INK, 316 if big else 280, styles=((("ps2p", 2), ("silkb", 2)) if big else ()) + (("ps2p", 1), ("silkb", 1)), outline=None)
             dx = int((1 - k) * -120)
             num = text_img(f"KART #{pid:03d}", col, fnt="ps2p")
             paste(im, num, 14 + dx, 82)
@@ -184,7 +189,7 @@ class Reel:
             im.paste(Image.fromarray(x, "RGBA"))
             paste(im, nm, 14 + dx, y0 + 3)
             if u > 0.06:
-                ov.panel(im, 12, y0 + 34, ln.width + 10, 16, fill=GOLD, border=INK, alpha=1.0)
+                ov.panel(im, 12, y0 + 34, ln.width + 10, ln.height + 6 if big else 16, fill=GOLD, border=INK, alpha=1.0)
                 paste(im, ln, 17, y0 + 36)
             return True
         return False
@@ -263,9 +268,10 @@ class Reel:
             ry = y + 18 + i * 13
             ov.panel(im, x, ry, w, 13, fill=NAVY if i % 2 else (18, 24, 62), border=None, alpha=1.0, shadow=False)
             sw = Image.new("RGBA", (3, 11), (*(hex_rgb(self.hexof(pid)) if self.drivers[pid][1] != "black" else GREY), 255)); paste(im, sw, x + 3, ry + 1)
-            paste(im, text_img(self.name(pid).upper(), CREAM, fnt="silkb", outline=None), x + 9, ry + 1)
+            f1, f2 = ("ps2p", "ps2p") if self.cut == 2 else ("silkb", "silk")
+            paste(im, text_img(self.name(pid).upper(), CREAM, fnt=f1, outline=None), x + 9, ry + 1)
             good = pid in (1, 7, 9, 11)
-            paste(im, text_img(rep[pid], CYAN if good else GOLD, fnt="silk", outline=None), x + w - 4, ry + 1, "rt")
+            paste(im, text_img(rep[pid], CYAN if good else GOLD, fnt=f2, outline=None), x + w - 4, ry + 1, "rt")
         if u > 0.06 * len(rep) + 0.1:
             ry = y + 21 + len(rep) * 13
             on = int(t * 3) % 2 == 0
@@ -274,13 +280,49 @@ class Reel:
             paste(im, text_img("#015  YOU?", c, fnt="ps2p", outline=None), x + w // 2, ry + 5, "mt")
             paste(im, text_img("COMMENT A COLOR", c, scale=2, fnt="ps2p", outline=None), x + w // 2, ry + 18, "mt")
 
+    # -------------------------------------------------------------------------------------- replays
+    def clip(self, t, clips):
+        """Source time of a list of clips {t0, t1, src}: at reel time t play the footage from src on (freezes cut out)."""
+        for c in clips:
+            if c["t0"] <= t < c["t1"]:
+                s = c["src"] + (t - c["t0"])
+                for a, b in F.FREEZES:
+                    if c["src"] < a <= s:
+                        s += b - a
+                return s
+        return None
+
+    def replay(self, src):
+        """A frame of the reel's own footage with its particles, no graphics."""
+        fr = self.replays.at(src)
+        im = fr.img.copy()
+        self.fx.draw(im, self.replays.shot_of(fr), fr.meta["t"], fr.meta, fr.depth)
+        return im
+
     # --------------------------------------------------------------------------------------- frame
     def frame(self, t):
-        ev = self.ev
+        ev, c2 = self.ev, self.cfg["cut2"]
+        if self.cut == 2:
+            src = self.clip(t, c2["cold_open"])
+            if src is not None:                                       # the voice says "don't crash": everybody crashes
+                im = self.replay(src)
+                for c in c2["cold_open"][1:]:
+                    if 0 <= t - c["t0"] < 0.05:
+                        dither_mix(im, WHITE, 0.7)
+                self.bug(im, t); self.draw_captions(im, t)
+                return im
         fr = self.idx.at(t)
         shot = self.idx.shot_of(fr)
         im = fr.img.copy()
         self.fx.draw(im, shot, fr.meta["t"], fr.meta, fr.depth)
+        if self.cut == 2:
+            bg = self.clip(t, c2["behind_phones"])
+            if bg is not None:
+                im = self.replay(bg)
+            for ph, key in ((self.phone, "in_phone"), (self.phone2, "in_phone2")):
+                src = self.clip(t, c2[key])
+                if src is not None:
+                    ph.set_media(self.replay(src))
         held = self.card(im, t, fr)
         if not held:
             if shot == "fl_fpv":
@@ -311,7 +353,7 @@ class Reel:
             self.boost(im, t)
         elif shot == "fl_final":
             self.report(im, t)
-        for t0, dur, col in ((ev["hit"], 0.13, WHITE), (ev["tyres"], 0.08, WHITE), (ev["kart_land"], 0.12, (200, 255, 250)),
+        for t0, dur, col in ((c2["cold_open"][-1]["t1"] if self.cut == 2 else -1.0, 0.05, WHITE), (ev["hit"], 0.13, WHITE), (ev["tyres"], 0.08, WHITE), (ev["kart_land"], 0.12, (200, 255, 250)),
                              (ev["boost"], 0.14, CYAN)):
             if 0 <= t - t0 < dur:
                 dither_mix(im, col, 1 - (t - t0) / dur)
@@ -323,14 +365,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--stills", nargs=2, metavar=("TIMES", "PNG"))
-    ap.add_argument("--audio", default=os.path.join(OUT, "audio/mix.wav"))
+    ap.add_argument("--audio", default=None)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--cut", type=int, default=2, choices=(1, 2))
+    ap.add_argument("--frames", default=None, help="rendered frames directory")
     a = ap.parse_args()
     cfg = F.CFG
     tj = os.path.join(OUT, "audio/timing.json")
     timing = json.load(open(tj)) if os.path.exists(tj) else None
     final = os.path.join(OUT, "anim")
-    reel = Reel(cfg, FrameIndex(os.path.join(OUT, "anim_preview") if a.preview or a.stills else final), timing)
+    reel = Reel(cfg, FrameIndex(a.frames or (os.path.join(OUT, "anim_preview") if a.preview or a.stills else final)), timing, a.cut)
     if a.stills:
         ims = [reel.frame(float(x)).convert("RGB") for x in a.stills[0].split(",")]
         c = min(8, len(ims))
@@ -342,7 +386,7 @@ def main():
     fps, dur = (30 if a.preview else 60), cfg["duration"]
     out = a.out or os.path.join(OUT, "preview.mp4" if a.preview else "formation_lap.mp4")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
-           "-i", a.audio, "-map", "0:v", "-map", "1:a", "-vf", f"scale={W * SCALE}:{H * SCALE}:flags=neighbor",
+           "-i", a.audio or os.path.join(OUT, f"audio/mix_cut{a.cut}.wav"), "-map", "0:v", "-map", "1:a", "-vf", f"scale={W * SCALE}:{H * SCALE}:flags=neighbor",
            "-c:v", "libx264", "-preset", "medium", "-crf", "24" if a.preview else "14", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "256k", "-t", f"{dur:.3f}", "-movflags", "+faststart", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)

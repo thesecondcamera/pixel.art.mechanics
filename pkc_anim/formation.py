@@ -341,7 +341,13 @@ def banana_plan():
     k10 = karts[10][:, :3] + [0, 0, 0.4]
     tgt0 = np.broadcast_to(tp(sb - 2.0, -0.05, 0.75), (m, 3))
     w = 0.95 * ease(u_of(u, us, us + 0.35)) * (1 - ease(u_of(u, us + 0.75, us + 1.1)))
-    cam = look(c, tgt0 * (1 - w)[:, None] + k10 * w[:, None], 39.0 - 15.0 * ease(u_of(u, us + 0.05, us + 0.35)))   # snap wide on the slip
+    tgt = tgt0 * (1 - w)[:, None] + k10 * w[:, None]
+    lens = 39.0 - 15.0 * ease(u_of(u, us + 0.05, us + 0.35))                          # snap wide on the slip
+    # long lens on the thrower, then on the banana in the air: the first two seconds were the flattest of the reel
+    w3 = 1 - ease(u_of(u, ut + 0.02, ut + 0.30)); wb = ease(u_of(u, ut + 0.02, ut + 0.30)) * (1 - ease(u_of(u, us - 0.30, us - 0.02)))
+    tgt = tgt + (k3[:, :3] + [0, 0, 0.55] - tgt) * w3[:, None] + (fly + [0, 0, 0.10] - tgt) * (0.75 * wb)[:, None]
+    lens = lens + (92.0 - 39.0) * (1 - ease(u_of(u, 0.05, ut + 0.12))) + 14.0 * wb
+    cam = look(c, tgt, lens)
     vis = {3: s3 < sb + 9.0, 10: s10 < sb + 8.6, 11: s3 > 0, 13: s3 > 0}
     return make("fl_banana", f, ta, karts, cam, [(us, 0.010, 0.08)], vis=vis, preset=sun_rel(heading_at(sb), 40, 16),
                 objects={"banana1": ban})

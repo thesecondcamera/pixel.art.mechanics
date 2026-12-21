@@ -1,6 +1,6 @@
 """Audio of the "Formation lap" reel: music edit on matching beats, directed Gemini takes, sound effects, mix.
 
-    .venv/bin/python -I pkc_audio/formation_audio.py              # everything -> renders/formation/audio/mix.wav
+    .venv/bin/python -I pkc_audio/formation_audio.py              # everything -> renders/formation/audio/mix_cut2.wav
     .venv/bin/python -I pkc_audio/formation_audio.py --no-voice   # music + effects only (no Gemini key needed)
     .venv/bin/python -I pkc_audio/formation_audio.py --check      # transcribe the takes and compare with the script
 
@@ -142,7 +142,7 @@ def rocket(d, db=-7):
     return sfx.norm(x * np.minimum(t / 0.02, 1) * np.exp(-t / 1.6) + 0.5 * sfx.sweep(80, 210, d) * np.exp(-t / 1.0), db)
 
 
-def build_sfx(cfg):
+def build_sfx(cfg, cut=2):
     ev, dur = cfg["events"], cfg["duration"]
     S = F.SHOT; track = np.zeros(sfx.n_(dur + 2))
 
@@ -161,7 +161,13 @@ def build_sfx(cfg):
         put(ev[key][1] - 0.06, sfx.whoosh(0.22, True, -15))
 
     # hook
-    bed("fl_hook", (128, 137), -15, b=ev["hit"]); put(ev["hit"] - 0.5, slide(0.5, -19))
+    a0 = 0.0
+    if cut == 2:                                                      # cold open: under the voice, so short and low
+        c1, c2 = cfg["cut2"]["cold_open"]; a0 = c2["t1"]
+        put(c1["t0"], crash(0.8, -9), 0.3); put(c2["t0"], sfx.whoosh(0.30, False, -12)); put(c2["t0"], slide_whistle(0.36, False, -17)); put(a0, sfx.tap(-9))
+        for c in cfg["cut2"]["behind_phones"]:
+            put(c["t0"], sfx.engine([(0, 126), (1.2, 138), (2.4, 122)], c["t1"] - c["t0"], db=-27), 0.2)
+    bed("fl_hook", (128, 137), -15, a=a0, b=ev["hit"]); put(ev["hit"] - 0.5, slide(0.5, -19))
     put(ev["hit"], crash(1.0, -4)); put(ev["hit"], sfx.impact(1.2, db=-3)); put(ev["hit"] + 0.05, slide(1.0, -17), 0.2)
     freeze("hook_card"); put(ev["land"], sfx.thump(db=-3)); put(ev["land"], clang(-13, 480)); put(ev["land"] + 0.02, slide(0.33, -15))
     # drone through the pack: one pass per kart
@@ -227,7 +233,7 @@ def build_sfx(cfg):
     sf.write(os.path.join(OUT, "sfx.wav"), np.stack([x, x], 1).astype(np.float32), SR)
 
 
-def mix(cfg, voice):
+def mix(cfg, voice, name="mix.wav"):
     dur = cfg["duration"]
     st = "aformat=sample_rates=48000:channel_layouts=stereo"
     ins = ["-i", os.path.join(OUT, "music.wav"), "-i", os.path.join(OUT, "sfx.wav")]
@@ -241,7 +247,7 @@ def mix(cfg, voice):
     fc += f":duration=first:normalize=0,alimiter=limit=0.6:attack=2:release=60:level=false,atrim=0:{dur}[out]"
     pre = os.path.join(OUT, "mix_pre.wav")
     ff(*ins, "-filter_complex", fc, "-map", "[out]", pre)
-    loudnorm_2pass(pre, os.path.join(OUT, "mix.wav"), I=-14.0, TP=-1.0, LRA=11.0)
+    loudnorm_2pass(pre, os.path.join(OUT, name), I=-14.0, TP=-1.0, LRA=11.0)
 
 
 def check(cfg):
@@ -259,6 +265,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-voice", action="store_true")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--cut", type=int, default=2, choices=(1, 2), help="see pkc_trailer/formation.py")
     a = ap.parse_args()
     cfg = F.CFG; os.makedirs(OUT, exist_ok=True)
     if a.check:
@@ -275,8 +282,9 @@ def main():
             print(f"{ln['id']:6s} {ln['t0']:6.2f} -> {ln['t1']:6.2f} x{ln['tempo']}  {ln['text']}")
         for w in warn:
             print("WARNING:", w)
-    build_music(cfg); build_sfx(cfg); mix(cfg, not a.no_voice)
-    print("[audio] wrote", os.path.join(OUT, "mix.wav"))
+    name = f"mix_cut{a.cut}.wav"
+    build_music(cfg); build_sfx(cfg, a.cut); mix(cfg, not a.no_voice, name)
+    print("[audio] wrote", os.path.join(OUT, name))
     return 0
 
 
