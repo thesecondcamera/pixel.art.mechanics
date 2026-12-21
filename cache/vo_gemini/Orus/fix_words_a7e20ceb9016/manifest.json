@@ -1,0 +1,20 @@
+{
+ "voice": "Orus",
+ "model": "gemini-3.8-flash-tts",
+ "sr": 24000,
+ "pieces": [
+  "L01",
+  "L07a"
+ ],
+ "texts": {
+  "L01": "Are you a racist?",
+  "L07a": "But this track..."
+ },
+ "durations": {
+  "L01": 1.24,
+  "L07a": 0.94
+ },
+ "gaps_s": [
+  1.22
+ ]
+}

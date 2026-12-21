@@ -68,8 +68,9 @@ passes. Checked: the audio in the MP4 is offset 0 ms against the mix; at the dro
 ## Voice
 Gemini 3.8 Flash TTS, voice **Orus** (`pkc_audio/vo_gemini.py`): a directed read (audio profile, scene, a note per
 line), one request for the whole script plus one retake of the opening at a brisker pace. Pieces are cut at the
-pauses and cached; the timeline places each piece on its time. Kokoro stays available offline
-(`voice.engine: kokoro`).
+pauses and cached; the timeline places each piece on its time. A TTS model can change or swallow a word, so
+every take is transcribed back (`pkc_audio/vo_check.py`) and compared with the script before it is used. Kokoro
+stays available offline (`voice.engine: kokoro`).
 
 ## Next: animation (M4)
 - Hook: the kart comes alive (engine start, revs, rear wheel spinning, smoke) instead of a still frame.

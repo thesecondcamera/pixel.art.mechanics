@@ -107,3 +107,10 @@
 | Timing for a natural read | Orus takes ~2 s longer than Kokoro over the opening | Kept 45.1 s: one bar moves from the race to the opening (half to the hook, half to the prize scene). Prize impact 2.754 → 3.460 (a beat after "YOUR race"), drop 8.400 → 9.812, music cut from 1:51.70. Everything from the reveal to the grid fill moves by one bar; the race is 7.06 s instead of 8.47 (wheel and onboard shots on half bars); the call to action is unchanged. The song has no structural accent after the drop (each bar −13 to −15 dB), so the end card one bar earlier in the song changes nothing |
 | Button words | Kept | The stressed (first) syllable of "Comment!", "Follow!", "Like!" starts 0.05–0.06 s before each tap |
 | Time stretch | Available, not used | A line may carry `tempo` (rubberband, pitch kept) for small trims; no line needs it now |
+
+## 2026-12-20: Owner answers, ninth round
+| Topic | Owner's note | Fix |
+|---|---|---|
+| Opening word | The voice said **"racer"**, not "racist" | The text sent was "racist": the brisk retake of L01 had changed the word on its own. L01 re-recorded with the direction "say exactly that word" (retake `fix_words`); L02 starts 0.1 s later at 5 % faster (pitch kept) so the pause after the question stays and "race" still ends before the impact |
+| "But this track…" | The start sounded **cut off** | Not the editing: Orus swallowed "But" in the deadpan read (the dry piece transcribes as "this track"). Re-recorded in the same request with "a distinct, audible 'But'" |
+| Checking takes | Nobody on this side can listen | New `pkc_audio/vo_check.py`: Gemini (audio understanding, `gemini-3.8-flash`) transcribes every piece word for word and flags any piece that differs from the script. All 26 pieces now match |

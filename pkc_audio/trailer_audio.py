@@ -70,7 +70,8 @@ def build_vo(cfg):
         gem = vo_gemini.script(cfg, v["gemini_voice"])
     pieces = []                                   # every synthesised piece, in timeline order
     for ln in v["lines"]:
-        parts = ln.get("parts") or [{"t": ln["t"], "text": ln["text"], "speed": ln.get("speed", 1.0)}]
+        parts = ln.get("parts") or [{"t": ln["t"], "text": ln["text"], "speed": ln.get("speed", 1.0),
+                                     "tempo": ln.get("tempo", 1.0)}]
         line_parts = []
         for k, p in enumerate(parts):
             text = p["text"].format(opening_word=v.get("opening_word", "racer"))

@@ -86,6 +86,13 @@ RETAKES = [
       "L05a": "A playful smirk, quick.",
       "L05b": "Low and quick, a beat of suspense.",
       "L05c": "Explosive and short, a big grin: the music drops right after."}),
+    # owner, round 9: the brisk L01 said "racer" instead of "racist"; "But" of L07a was swallowed
+    ("fix_words", ["L01", "L07a"],
+     "Read every word exactly as written: never change, drop or swallow a word.",
+     {"L01": "A quick, teasing dare, half-smiling, close to the mic. The last word is deliberately the provocative "
+             "word 'racist' (RAY-sist), a cheeky joke: say exactly that word.",
+      "L07a": "Suddenly quiet and deadpan, slowing down, but every word clear: a distinct, audible 'But' at the "
+              "start."}),
 ]
 
 

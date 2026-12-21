@@ -20,8 +20,8 @@ voice:
   # its own time: real dramatic pauses, words landing on beats and cuts. `speed` is for Kokoro only;
   # `tempo` (default 1) trims a Gemini piece without changing its pitch. Times fit the Orus takes.
   lines:
-    - {id: L01, t: 0.18,  text: "Are you a {opening_word}?", speed: 1.0}
-    - {id: L02, t: 1.40,  text: "Because this is YOUR race.", speed: 1.05}  # "race" ends just before the hit
+    - {id: L01, t: 0.16,  text: "Are you a {opening_word}?", speed: 1.0}
+    - {id: L02, t: 1.50,  text: "Because this is YOUR race.", speed: 1.05, tempo: 1.05}  # "race" ends just before the hit
     - {id: L03, t: 3.72,  text: "And there's something else...", speed: 1.0}   # a breath after the hit (3.460)
     - {id: L04, t: 4.86,  text: "The winner of the first race gets a secret prize.", speed: 1.15}
     - id: L05

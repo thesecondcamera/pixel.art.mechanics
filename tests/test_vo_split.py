@@ -35,3 +35,10 @@ def test_piece_ids_match_the_timeline():
     ids = [p for p, _ in pieces(cfg)]
     assert len(ids) == len(set(ids))
     assert {"L01", "L08b", "L08c", "L08d", "L13"} <= set(ids)
+
+
+def test_transcript_comparison_ignores_case_and_punctuation_only():
+    from pkc_audio.vo_check import words
+    assert words("Because this is YOUR race.") == words("because this is your race")
+    assert words("But this track...") != words("this track")          # a swallowed word is a mismatch
+    assert words("Are you a racist?") != words("Are you a racer?")
