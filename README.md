@@ -4,9 +4,10 @@ Reusable pipeline for a cinematic 3D pixel-art kart championship on Instagram:
 trailer production (Blender), race simulator, participant registration (official Meta API),
 championship scoring, referrals and episode continuity.
 
-Status: **M3 animatic ready for approval** (circuit, track data, personalised karts with username decals,
-floating tags, pixel-art look, trailer storyboard, voice-over, music edit and mix, broadcast graphics,
-animatic). Next: M4 trailer animation, sound effects, overnight render.
+Status: **M4 animation preview** (circuit, track data, personalised karts with username decals,
+floating tags, pixel-art look, voice-over, music edit and mix, broadcast graphics, animatic, simulated
+demo race, every trailer shot animated, particle FX, live compositor). Next: owner review, then the
+overnight full-quality render; then the registration app.
 
 - [docs/01_AUDIT_AND_PLAN.md](docs/01_AUDIT_AND_PLAN.md): asset audit, architecture, plan
 - [docs/02_DECISIONS.md](docs/02_DECISIONS.md): owner decisions
@@ -36,10 +37,13 @@ Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `mon
 | Trailer stills | `.venv/bin/python -I pkc_render/storyboard.py` (`PKC_FRAMES=a,b` for some) | `renders/trailer/storyboard/` |
 | Trailer audio | `.venv/bin/python -I pkc_audio/trailer_audio.py` (voice, music, sound effects, mix) | `renders/trailer/audio/trailer_mix.wav` + `timing.json` |
 | Animatic | `.venv/bin/python -I pkc_trailer/animatic.py` | `renders/trailer/animatic.mp4` |
+| Demo race | `.venv/bin/python -I pkc_trailer/demo_race.py` (simulated race used by the race shots) | `data/trailer/race_demo.npz` + `.json` |
+| Shot frames | `.venv/bin/python -I pkc_anim/render.py all --step 5 --samples 8` (preview) or `all` (final: every frame, 32 samples); `--frames a:b`, `--force`; resumable | `renders/anim_preview/<shot>/` or `renders/anim/<shot>/` |
+| Trailer video | `.venv/bin/python -I pkc_trailer/compose.py --preview` (30 fps, review strip) or no flag (final 60 fps) | `renders/trailer/preview_m4.mp4` or `trailer.mp4` |
 | Voice casting (Gemini) | `.venv/bin/python -I pkc_audio/vo_gemini.py audition Fenrir Algenib Puck Orus` | `renders/audio/vo_tests/gemini_audition_*.wav` |
 | Voice script (Gemini) | `.venv/bin/python -I pkc_audio/vo_gemini.py script Orus` (whole script + retakes, cached) | `cache/vo_gemini/Orus/`, `renders/audio/vo_tests/gemini_script_Orus.wav` |
 | Voice check | `.venv/bin/python -I pkc_audio/vo_check.py Orus` (transcribes every piece, flags words that differ) | report in the terminal |
-| Tests | `.venv/bin/python -m pytest -q tests` | 45 tests |
+| Tests | `.venv/bin/python -m pytest -q tests` | 77 tests |
 
 ## Code map
 | Package | Role |
@@ -49,7 +53,8 @@ Source assets go in `assets_raw/` (git-ignored): `monza/source/monza.glb` + `mon
 | `pkc_render/` | Blender: circuit, lighting, kart template/factory, decals, tags, render passes, look-dev and test renders |
 | `pkc_look/` | pixel-art post-process: OKLab colour, palettes/ramps, grading, sky, dithering (no Blender) |
 | `pkc_audio/` | voice-over (Kokoro offline, or directed Gemini TTS), procedural sound effects, trailer music edit and mix |
-| `pkc_trailer/` | trailer graphics (pixel broadcast overlays, "how it works" phone demo) and the animatic |
+| `pkc_anim/` | Blender: per-frame shot plans (karts, cameras, lights; `shots.py` race shots, `story.py` the rest), camera springs and impact shake (`motion.py`), the resumable frame renderer (`render.py`), pixel particles (`fx.py`) |
+| `pkc_trailer/` | trailer graphics (pixel broadcast overlays, "how it works" phone demo), the animatic, the demo race and the compositor (`compose.py`) |
 | `config/` | kart colour palette, look (`look.yaml`), trailer timeline (`trailer.yaml`), track waypoints |
 | `tools/` | audit and contact-sheet scripts |
 

@@ -239,26 +239,38 @@ def beam(im, t, anchor, depth, kart_depth, strength=1.0):
 
 def leaderboard(im, t, rows, lap="LAP 1/5", changed=None):
     """F1-style timing tower: position, colour stripe, name, gap. rows: [(username, colour_hex, gap)]."""
-    x, y = 12, 84
-    panel(im, x, y, 132, 14, fill=INK, border=None, alpha=1.0)
+    x, y, w = 12, 84, 146
+    panel(im, x, y, w, 14, fill=INK, border=None, alpha=1.0)
     paste(im, text_img("PKC", GOLD, fnt="silkb", shadow=False), x + 4, y + 2)
-    paste(im, text_img(lap, CREAM, fnt="silkb", shadow=False), x + 74, y + 2)
+    paste(im, text_img(lap, CREAM, fnt="silkb", shadow=False), x + w - 4, y + 2, "rt")
     for i, (u, c, gap) in enumerate(rows):
         ry = y + 15 + i * 12
         appear = ease_out((t - 0.05 * i) / 0.2)
         if appear <= 0:
             continue
-        panel(im, x, ry, int(132 * appear), 11, fill=NAVY, border=None, alpha=0.92, shadow=False)
+        panel(im, x, ry - 1, int(w * appear), 13, fill=INK, border=None, alpha=1.0, shadow=False)  # dark rule between rows
+        panel(im, x, ry, int(w * appear), 11, fill=NAVY, border=None, alpha=1.0, shadow=False)   # opaque: dither speckles over bright scenery
         if appear < 1:
             continue
         pc = GOLD if i == 0 else CREAM
         paste(im, text_img(f"{i + 1}", pc, fnt="silkb", outline=None), x + 3, ry)
         stripe = Image.new("RGBA", (2, 9), (*hex_rgb(c), 255)); paste(im, stripe, x + 14, ry + 1)
-        name = u.upper()[:14]
+        g = text_img(gap, LAV, fnt="silk", outline=None)
+        room = w - 18 - g.width - 5                        # the name never runs into the gap column
+        name = fit_name(u.upper(), room)
         paste(im, text_img(name, CREAM, fnt="silk", outline=None), x + 18, ry)
-        paste(im, text_img(gap, LAV, fnt="silk", outline=None), x + 131, ry, "rt")
+        paste(im, g, x + w - 1, ry, "rt")
         if changed and u in changed and int(t * 6) % 2 == 0:
-            icon(im, "plus", x + 134, ry + 2, (47, 203, 90))
+            icon(im, "plus", x + w + 2, ry + 2, (47, 203, 90))
+
+
+def fit_name(name, room, fnt="silk"):
+    """Shorten a username until it fits `room` pixels, ending in '.' when cut."""
+    if text_img(name, CREAM, fnt=fnt, outline=None).width <= room:
+        return name
+    while len(name) > 3 and text_img(name + ".", CREAM, fnt=fnt, outline=None).width > room:
+        name = name[:-1]
+    return name.rstrip("-_.") + "."
 
 
 def lights(im, t_on, t):

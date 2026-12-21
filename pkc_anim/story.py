@@ -254,8 +254,8 @@ def flood_arrivals():
 
 
 def flood_plan():
-    """The grid fills: each example comment drops its kart into the next slot, faster and faster,
-    while a crane rises and pulls back behind the grid."""
+    """The grid fills: each example comment drops its kart into the next slot, front row first,
+    while a crane in front of the grid rises and pulls back."""
     t0, t1 = span("S07")
     f, t = frames_of(t0, t1); m = len(t)
     karts, vis, scale = {}, {}, {}
@@ -273,11 +273,13 @@ def flood_plan():
         r[:, 5] = math.radians(-9) * (1 - u) * (t < t_land)
         karts[pid] = r; vis[pid] = t >= ta - 0.02; scale[pid] = squash_scale(0.7 * sq)
         land_times.append(t_land)
-    s28 = grid_slot(28)[0]
-    w = ease(u_of(t, t0, t1))
-    loc = lerp(tp(s28 - 4.0, 0.0, 6.5), tp(s28 - 16.0, 0.0, 11.0), w)
-    tgt = lerp(tp(LAP - 40.0, 0.0, 0.0), tp(LAP - 62.0, 0.0, 0.0), w)
-    cam = camera(loc, tgt, 24.0 - 2.0 * w, smooth=(0.2, 0.2))
+    # In front of the grid looking back down it: the first karts land big and close, then the camera
+    # cranes up and away while the fill runs to the back row. Every slot stays above the comment feed
+    # (which sits in the Reels safe zone) except the front row once it has landed.
+    w = ease(u_of(t, t0, t1), "inout")
+    loc = lerp(tp(LAP + 4.0, 0.0, 3.5), tp(LAP + 15.0, 0.0, 35.0), w)
+    tgt = lerp(tp(LAP - 24.0, 0.0, 1.0), tp(LAP - 30.0, 0.0, 0.0), w)
+    cam = camera(loc, tgt, np.full(m, 24.0), smooth=(0.12, 0.12))
     rot = impact_shake(t, [(x, 0.0012, 0.06) for x in land_times[::3]], seed=15)
     return Plan("flood", f, t, karts, vis, cam, rot, preset="back", anchors=(1,),
                 props={"kart_scale": scale})

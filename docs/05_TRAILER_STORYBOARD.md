@@ -72,11 +72,35 @@ pauses and cached; the timeline places each piece on its time. A TTS model can c
 every take is transcribed back (`pkc_audio/vo_check.py`) and compared with the script before it is used. Kokoro
 stays available offline (`voice.engine: kokoro`).
 
-## Next: animation (M4)
-- Hook: the kart comes alive (engine start, revs, rear wheel spinning, smoke) instead of a still frame.
-- Kart drop: a real fall with squash on landing, dust ring, sparks, and the decal readable on the push-in.
-- Grid fill: 28 karts falling in sequence on the comment arrivals.
-- Race: simulated racing lines for 25–40 karts (`track.npz` racing line, speed profile, per-driver offsets),
-  overtakes, wheel spin, steering, camera rigs with inertia; the leaderboard driven by the simulated order.
-- Race sound from the simulation: per-kart engines, passes with Doppler, tyres, crowd.
-- Final render at 60 fps (about 2,700 frames, 4–5.5 h on this machine), started by the owner overnight.
+## Animation (M4)
+Every shot is a per-frame plan (`pkc_anim/shots.py` race shots, `pkc_anim/story.py` the rest): kart poses,
+camera position/target/lens, lights and props. Cameras use critically damped springs; shake only on impacts.
+
+| Shot | Time | What moves |
+|---|---|---|
+| Hook (void) | 0.00–3.46 | Rim light flickers on, the driver turns to camera, revs, burnout smoke, launch past the camera |
+| Prize (void) | 3.46–9.81 | Orbit around the trophy silhouette, back light pops on the hit, a light sweep crosses it, gold motes |
+| Reveal | 9.81–14.05 | Drone dive from above the Parabolica toward the main straight, title card |
+| Empty track + how it works | 14.05–22.52 | Slow push down the empty straight; phone demo over it; the light beam opens on the pole slot |
+| Kart drop | 22.52–26.75 | The red kart falls 14 m, squashes, hops; dust ring, sparks, gravel; camera cranes to the wing decal |
+| Grid fills | 26.75–29.57 | 28 karts fall into their slots on the comment arrivals, front row first; crane in front of the grid rises 35 m |
+| Race | 29.57–36.63 | Six shots from the simulated demo race (`pkc_trailer/demo_race.py`): low chase, side tracking, rear-wheel mount, onboard, the overtake for the lead (lands at 34.50), Parabolica crane; the timing tower reads the simulation |
+| Call to action | 36.63–45.10 | 29 idling karts, the empty slot glows on the beat, rules card, five lights, crane up for the end card |
+
+Particles (`pkc_anim/fx.py`) are analytic, projected from 3D and depth-tested against the render: tyre dust
+on kerbs, burnout smoke, landing dust/sparks/gravel, exhaust, gold motes. The compositor
+(`pkc_trailer/compose.py`) adds them and the live graphics to every frame.
+
+### Render cost (measured on this 4-core machine, 32 samples, 360×640)
+| Shot type | Frames | s/frame | Time |
+|---|---|---|---|
+| Race shots | 423 | 8.7 | 61 min |
+| Call to action | 508 | 4.9 | 41 min |
+| Empty track | 508 | 4.0 | 34 min |
+| Reveal, drop, grid fill | 678 | ~5.5 | 62 min |
+| Hook | 208 | 3.3 | 11 min |
+| Prize | 381 | 0.9 | 6 min |
+| **Total** | **2706** | | **about 3.6 h**, plus 2 min to compose |
+
+The 12 fps preview (every 5th frame, 8 samples) takes about 25 minutes; 8 and 32 samples look almost the same
+after the denoiser and the palette, so 32 is kept only for frame-to-frame stability.
