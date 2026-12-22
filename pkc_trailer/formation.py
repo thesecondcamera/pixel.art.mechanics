@@ -113,6 +113,10 @@ class Reel:
         for a, b in zip(out, out[1:]):
             a[1] = min(a[1] + 0.30, b[0])
         out[-1][1] = self.cfg["duration"]
+        if self.cut == 2:                                             # the calm kart gets its silence without leftovers
+            for a in out:
+                if a[0] < self.ev["calm"][0] < a[1]:
+                    a[1] = self.ev["calm"][0]
         return out
 
     def draw_captions(self, im, t):
@@ -227,7 +231,7 @@ class Reel:
         ov.panel(im, x + 16, y + 28, w - 32, 34, fill=NAVY, border=INK, alpha=1.0, shadow=False)
         code = self.cfg["code_example"]
         if t < ev["code_reveal"]:
-            code = "PKC-" + "".join("7XQ2MK9AZ"[(int(t * 24) + 5 * i) % 9] for i in range(6))   # spins like a slot machine
+            code = "PKC-" + "".join(("7XQ2MK9AZ" if self.cut == 1 or i % 2 else "#?*%#?*%#")[(int(t * 24) + 5 * i) % 9] for i in range(6))   # spins like a slot machine
         paste(im, text_img(code, CYAN, scale=2, fnt="ps2p"), x + w // 2, y + 34, "mt")
         paste(im, text_img("ONE PER KART - CHECK YOUR REPLIES", INK, fnt="silkb", outline=None), x + w // 2, y + 68, "mt")
         paste(im, text_img("GIVE IT TO A FRIEND", RED, fnt="ps2p", outline=None), x + w // 2, y + 84, "mt")
@@ -387,7 +391,7 @@ def main():
     out = a.out or os.path.join(OUT, "preview.mp4" if a.preview else "formation_lap.mp4")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
            "-i", a.audio or os.path.join(OUT, f"audio/mix_cut{a.cut}.wav"), "-map", "0:v", "-map", "1:a", "-vf", f"scale={W * SCALE}:{H * SCALE}:flags=neighbor",
-           "-c:v", "libx264", "-preset", "medium", "-crf", "24" if a.preview else "14", "-pix_fmt", "yuv420p",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "24" if a.preview else "18", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "256k", "-t", f"{dur:.3f}", "-movflags", "+faststart", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(int(round(dur * fps))):
