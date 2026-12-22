@@ -321,15 +321,22 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--frames", default=None, help="global frame range a:b (inclusive a, exclusive b)")
-    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation"))
+    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1"))
+    ap.add_argument("--threads", type=int, default=0, help="Cycles threads (several processes at once: 1 each)")
     a = ap.parse_args()
     if a.reel == "formation":
         from pkc_anim import formation as F
         every, get, sub = list(F.PLANS), F.plan, "formation/"
         stage = Stage(a.samples, F.DRIVERS, F.PROPS)
+    elif a.reel == "race1":
+        from pkc_anim import race1 as F
+        every, get, sub = list(F.PLANS), F.plan, "race1/"
+        stage = Stage(a.samples, F.DRIVERS, F.PROPS)
     else:
         every, get, sub = S.all_plans(), S.plan, ""
         stage = Stage(a.samples)
+    if a.threads:
+        stage.sc.render.threads_mode = "FIXED"; stage.sc.render.threads = a.threads
     names = every if a.shots == ["all"] else a.shots
     out = a.out or os.path.join(ROOT, "renders", sub + ("anim" if a.step == 1 else "anim_preview"))
     for name in names:

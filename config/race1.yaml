@@ -1,0 +1,175 @@
+# Reel "Race 1, part 1": 32 karts start, 17 go out, 15 are left. Times in seconds from the first frame.
+# Drivers are referred to by kart number only: usernames and spoken nicknames live in data/local/ (git-ignored).
+fps: 60
+duration: 58.6
+roster: data/local/roster_race1.json
+nicknames: data/local/nicknames_race1.yaml      # {1: "spoken name"}; missing -> "Kart 1"
+
+voice:
+  engine: gemini
+  gemini_voice: Orus
+  profile: |-
+    AUDIO PROFILE: The live commentator of a retro arcade kart race. A charismatic man with a warm, slightly
+    gravelly voice and a playful swagger, half sports commentator, half stand-up comedian.
+    THE SCENE: A pixel-art kart race at Monza at golden hour. Thirty-two karts, and they are being wiped out in
+    more and more ridiculous ways right in front of him. He is having the best day of his life.
+    DIRECTOR'S NOTES:
+    - Live and spontaneous, reacting to what he sees; never read-aloud. Real breaths, real laughs, wide pitch range.
+    - Very fast sports-commentary pace, punchy consonants; the jokes land because he plays them straight.
+    - Drivers' names are shouted loud and clear, like a football commentator naming a goal scorer.
+    - Read every word exactly as written. Accent: General American.
+  take: fl_race1             # cache/vo_gemini/Orus/<take>/: one recording, cut by hand into these pieces
+  lines:                     # keep: seconds of the piece that are played, joined; the explosion cuts the first line short
+    - {id: r01, t: 0.03, keep: [[0.0, 1.04], [1.26, 2.12], [2.58, 3.20]], text: "Entries closed! Race one! Start your en-", caption: "START|YOUR EN-", caption_from: 1.88, caption_scale: 2}
+    - {id: r02, t: 3.62, text: "...Okay.", caption: "...OKAY."}
+    - {id: r03a, t: 4.12, text: "{n25} is out.", caption: null}
+    - {id: r03b, t: 5.10, text: "We haven't even moved.", caption: "WE HAVEN'T|EVEN MOVED"}
+    - {id: r04a, t: 6.10, text: "Thirty-one left.", caption: "31 LEFT"}
+    - {id: r04b, t: 7.14, text: "GO, GO, GO!", caption: "GO GO GO!", caption_scale: 3}
+    - {id: r05, t: 8.10, text: "{n6}! That's REVERSE! {n6}!!", caption: "THAT'S|REVERSE!!", caption_scale: 2}
+    - {id: r06a, t: 10.30, text: "STRIKE!", caption: "STRIKE!", caption_scale: 3}
+    - {id: r06b, t: 10.72, text: "{n26}, {n32}, {n29}...", caption: null}
+    - {id: r06c, t: 12.55, text: "GONE!", caption: "ALL GONE"}
+    - {id: r07a, t: 13.02, text: "{n22}! {n23}! Door to door!", caption: "DOOR|TO DOOR"}
+    - {id: r07b, t: 14.32, text: "And {n28} goes straight THROUGH them!", caption: "STRAIGHT|THROUGH"}
+    - {id: r08a, t: 16.50, text: "{n3} and {n30},", caption: null}
+    - {id: r08b, t: 17.46, text: "staring each other down...", caption: "STARING|EACH OTHER|DOWN"}
+    - {id: r09, t: 18.72, text: "The ROAD, guys! Look at the ROAD!", caption: "LOOK AT|THE ROAD!!"}
+    - {id: r10a, t: 21.30, text: "Last time, {n5} lost a wheel.", caption: "LAST TIME:|LOST A WHEEL"}
+    - {id: r10b, t: 23.27, text: "Today?", caption: "TODAY?"}
+    - {id: r10c, t: 23.76, text: "Payback.", caption: "PAYBACK"}
+    - {id: r11a, t: 24.40, text: "{n8}!", caption: null}
+    - {id: r11b, t: 25.26, text: "{n19}!", caption: null}
+    - {id: r11c, t: 25.68, text: "{n20}!", caption: null}
+    - {id: r11d, t: 26.08, text: "THREE with one wheel!", caption: "3 KARTS|1 WHEEL"}
+    - {id: r12a, t: 27.72, text: "{n17}.", caption: null}
+    - {id: r12b, t: 28.12, text: "Perfect line.", caption: "PERFECT LINE"}
+    - {id: r12c, t: 28.72, text: "Perfect pace.", caption: "PERFECT PACE"}
+    - {id: r12d, t: 29.36, max: 0.20, text: "Per-", caption: "PERFECT-"}
+    - {id: r13a, t: 30.20, text: "Oh.", caption: "OH."}
+    - {id: r13b, t: 30.62, text: "Anvil.", caption: "ANVIL."}
+    - {id: r14, t: 31.36, text: "Why is there a GIANT TIRE?!", caption: "WHY IS THERE A|GIANT TIRE?!"}
+    - {id: r15a, t: 32.96, keep: [[0.0, 2.08]], text: "{n18}! {n24}! And... d-", caption: null}
+    - {id: r15c, piece: r15a, t: 35.06, keep: [[2.10, 2.73]], text: "THAT one!", caption: "THAT ONE"}
+    - {id: r15b, t: 36.98, text: "Friend boost!", caption: null}
+    - {id: r16, t: 37.70, text: "Somebody commented the code, and {n7} is FLYING!", caption: null}
+    - {id: r17a, t: 40.46, text: "{n9} takes the ramp...", caption: "TAKES|THE RAMP"}
+    - {id: r17b, t: 42.00, text: "and leaves the planet.", caption: "AND LEAVES|THE PLANET"}
+    - {id: r18a, t: 43.76, text: "And {n16}...", caption: null}
+    - {id: r18b, t: 44.40, text: "is going to the stars.", caption: "GOING TO|THE STARS"}
+    - {id: r18c, t: 45.95, text: "Bye!", caption: "BYE!"}
+    - {id: r19a, t: 47.06, text: "{n10} in the gravel.", caption: "IN THE GRAVEL"}
+    - {id: r19b, t: 48.22, text: "Safe and sound.", caption: "SAFE AND SOUND"}
+    - {id: r20, t: 49.56, text: "Since WHEN is there a SHARK?!", caption: "SINCE WHEN|IS THERE A|SHARK?!"}
+    - {id: r21, t: 51.28, text: "Fifteen left!", caption: null}
+    - {id: r22a, piece: r22n, t: 51.84, tempo: 1.13, text: "Every driver has a friend code!", caption: "EVERY DRIVER|HAS A CODE"}
+    - {id: r22b, t: 53.50, text: "Comment it now, and that driver gets a boost in part two.", caption: null}
+    - {id: r23, t: 56.24, text: "And they are gonna NEED it.", caption: "AND THEY'RE|GONNA NEED IT"}
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -4.5
+  # [reel time, track from, track to, fade out]: the track's breakdown is the hook, its hit (101.10) the explosion;
+  # then silence until GO, and from there one run up to the track's own last hit (168.90) on TO BE CONTINUED
+  clips: [[0.0, 98.60, 101.55, 0.40], [7.14, 118.84, 170.30, 0.40]]
+  beat: [7.20, 0.384615]      # first beat after GO, seconds per beat: action hits below sit on this grid
+
+events:                       # picture, graphics and sound read the same times
+  ignite: 2.05
+  boom: 2.50
+  boom_card: [2.86, 3.38]
+  body_falls: 4.62
+  wheel_falls: 5.45
+  lights: [6.10, 6.30, 6.50, 6.70, 6.90]
+  go: 7.20
+  strike: 10.277
+  strike_card: [10.52, 11.02]
+  through: 15.66
+  road_cut: 18.70
+  crash: 20.277
+  crash_card: [20.52, 21.02]
+  grab: 23.30
+  rip: 23.74
+  throw: 24.89
+  hit1: 25.277
+  hit2: 25.66
+  three_card: [25.92, 26.50]
+  clang: 29.51
+  anvil_card: [29.70, 30.10]
+  flat1: 33.02
+  flat2: 33.55
+  flat3: 35.16
+  tyre_card: [35.98, 36.50]
+  boost: 37.20
+  code_pop: 36.92
+  takeoff: 41.43
+  gone: 43.05
+  lift: 44.12
+  sucked: 45.66
+  zip: 46.05
+  stop: 48.10
+  fin: 48.20
+  chomp: 49.12
+  shark_card: [49.36, 49.98]
+  list_in: 51.30
+  cta_code: 53.50
+  cta_boost: 54.75
+  list_out: 56.18
+  stamp: 57.20
+
+shots:                        # name = plan in pkc_anim/race1.py
+  - {name: r1_dive,   t0: 0.00,  t1: 3.50,  desc: "FPV dive through the grid to kart 25, which blows up when it starts"}
+  - {name: r1_sit,    t0: 3.50,  t1: 6.00,  desc: "The driver still sits there, without a kart; pieces rain down"}
+  - {name: r1_go,     t0: 6.00,  t1: 7.97,  desc: "Lights out, the front rows launch at the camera"}
+  - {name: r1_strike, t0: 7.97,  t1: 12.95, desc: "Kart 6 launches in reverse into karts 26, 29, 32: bowling strike"}
+  - {name: r1_door,   t0: 12.95, t1: 14.35, desc: "Karts 22 and 23 bang wheels, head-on"}
+  - {name: r1_split,  t0: 14.35, t1: 16.40, desc: "Kart 28 splits them on nitro"}
+  - {name: r1_stare,  t0: 16.40, t1: 21.20, desc: "Karts 3 and 30 stare each other down into a tyre wall"}
+  - {name: r1_arm,    t0: 21.20, t1: 27.60, desc: "Kart 5's mechanical arm rips a wheel off kart 8 and throws it at 19 and 20"}
+  - {name: r1_anvil,  t0: 27.60, t1: 31.26, desc: "An anvil lands on kart 17"}
+  - {name: r1_tyre,   t0: 31.26, t1: 36.90, desc: "A giant tyre rolls over karts 18, 24, 21; they stick to it"}
+  - {name: r1_boost,  t0: 36.90, t1: 40.40, desc: "Friend boost: kart 7 drifts through the field at the Parabolica"}
+  - {name: r1_ramp,   t0: 40.40, t1: 43.66, desc: "Kart 9 takes a ramp and leaves the planet"}
+  - {name: r1_ufo,    t0: 43.66, t1: 46.85, desc: "Kart 16 is abducted"}
+  - {name: r1_shark,  t0: 46.85, t1: 51.20, desc: "Kart 10 stops in the gravel; a shark takes it"}
+  - {name: r1_final,  t0: 51.20, t1: 58.60, desc: "The 15 left, chased by everything; the code; to be continued"}
+
+cards:                        # freeze-frame cards: karts, joke, seconds the card stays after the freeze, prop classes lit with them
+  boom_card:   {karts: [25],            line: "RACE TIME: 0.0 SEC", stay: 0.10}
+  strike_card: {karts: [6, 26, 32, 29], line: "WRONG GEAR", stay: 1.50}
+  crash_card:  {karts: [3, 30],         line: "NOBODY BLINKED", stay: 0.18}
+  three_card:  {karts: [8, 19, 20],     line: "3 IN 1", stay: 1.05}
+  anvil_card:  {karts: [17],            line: "FLAT PACKED", stay: 0.75, props: [24]}
+  tyre_card:   {karts: [18, 24, 21],    line: "PART OF THE TIRE", stay: 0.40}
+  shark_card:  {karts: [10],            line: "TODAY'S SPECIAL", stay: 1.00, props: [24]}
+titles:                       # big words at the top: from, to, text, style
+  - {t0: 0.05, t1: 0.98, text: "ENTRIES|CLOSED", stamp: true}
+  - {t0: 1.02, t1: 1.86, text: "RACE 1|PART 1"}
+pops:                         # one word where the captions go
+  - {t0: 49.14, t1: 49.56, text: "CHOMP!"}
+heroes:                       # whose name is on screen, big, and from when to when
+  - {t0: 1.55, t1: 2.50, karts: [25]}
+  - {t0: 3.55, t1: 6.00, karts: [25]}
+  - {t0: 7.97, t1: 10.50, karts: [6]}
+  - {t0: 12.95, t1: 14.35, karts: [22, 23]}
+  - {t0: 14.35, t1: 16.40, karts: [28, 22, 23]}
+  - {t0: 16.40, t1: 20.50, karts: [3, 30]}
+  - {t0: 21.20, t1: 23.40, karts: [5]}
+  - {t0: 23.40, t1: 24.95, karts: [8, 5]}
+  - {t0: 24.95, t1: 25.92, karts: [20, 19]}
+  - {t0: 27.60, t1: 29.68, karts: [17]}
+  - {t0: 30.90, t1: 31.26, karts: [17]}
+  - {t0: 31.26, t1: 33.40, karts: [18, 24]}
+  - {t0: 33.40, t1: 34.10, karts: [24, 18]}
+  - {t0: 34.10, t1: 35.58, karts: [21]}
+  - {t0: 36.90, t1: 40.40, karts: [7]}
+  - {t0: 40.40, t1: 43.05, karts: [9]}
+  - {t0: 43.66, t1: 45.70, karts: [16]}
+  - {t0: 46.85, t1: 49.34, karts: [10]}
+stamps:                       # eliminations without a freeze: from, to
+  - {kart: 9,  t0: 43.05, t1: 43.66, line: "STILL GOING UP"}
+  - {kart: 16, t0: 46.10, t1: 46.85, line: "BEAMED UP"}
+
+out_at: {25: 2.50, 6: 10.277, 26: 10.277, 32: 10.277, 29: 10.277, 3: 20.277, 30: 20.277, 8: 23.74, 19: 25.277, 20: 25.66,
+         17: 29.51, 18: 33.02, 24: 33.55, 21: 35.16, 9: 43.05, 16: 45.66, 10: 49.12}
+code_example: "PKC-??????"    # never a real or readable code
