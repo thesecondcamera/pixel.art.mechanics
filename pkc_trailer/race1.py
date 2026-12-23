@@ -262,16 +262,16 @@ class Reel:
                 for i, s in enumerate(ls):
                     paste(im, text_img(s, (GOLD, CYAN)[i % 2], scale=4), CX, 118 + 46 * i - int((1 - k) * 24), "mt")
 
-    def bubble(self, im, t, t0, y, sub=None):
-        """The comment that does it: somebody else writes the driver's code. The code itself is never readable."""
+    def bubble(self, im, t, t0, y, sub=None, who="your-friend", code=None):
+        """The comment that does it: somebody else writes the driver's code. The code itself is never fully readable."""
         u = t - t0
         if u < 0:
             return
-        code = self.cfg["code_example"]; typed = code[:int(u / 0.035) + 1]
+        code = code or self.cfg["code_example"]; typed = code[:int(u / 0.035) + 1]
         x, w, h = 24, 288, 46; yy = y + int((1 - ease_out(u / 0.14)) * 40)
         ov.panel(im, x, yy, w, h, fill=WHITE, border=INK, alpha=1.0)
         fill(im, x + 6, yy + 7, 32, 32, CYAN); ov.icon(im, "helmet", x + 12, yy + 13, NAVY, 3)
-        paste(im, text_img("your-friend", (90, 90, 120), fnt="ps2p", outline=None), x + 46, yy + 5)
+        paste(im, text_img(who, (50, 50, 85), fnt="ps2p", outline=None), x + 46, yy + 5)
         paste(im, text_img(typed, NAVY, scale=2, fnt="ps2p", outline=None), x + 44, yy + 18)
         if sub:
             paste(im, text_img(sub, GOLD, fnt="ps2p"), CX, yy + h + 4, "mt")
@@ -379,7 +379,8 @@ class Reel:
         if shot == "r1_go" and t < ev["go"] + 0.05:
             self.lamps(im, t)
         if shot == "r1_boost":
-            self.bubble(im, t, ev["code_pop"], 420, "A FRIEND COMMENTED THE CODE")
+            fr_ = self.cfg.get("boost_friend", {})
+            self.bubble(im, t, ev["code_pop"], 420, "A FRIEND COMMENTED THE CODE", fr_.get("username", "your-friend"), fr_.get("code"))
         if shot == "r1_final":
             self.left_list(im, t); self.cta(im, t); self.finale(im, t)
         for t0, dur, col in ((ev["boom"], 0.12, WHITE), (ev["go"], 0.06, (190, 255, 190)), (ev["strike"], 0.10, WHITE), (ev["through"], 0.06, CYAN), (ev["crash"], 0.12, WHITE),

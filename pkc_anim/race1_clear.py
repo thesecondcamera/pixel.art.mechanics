@@ -83,6 +83,12 @@ def build_cfg():
     at = {**{k: (v[0] if isinstance(v, list) else v) for k, v in ev.items()}, **{k: v / FPS for k, v in STARTS.items()}}
     M = lambda m: round(at[m[0]] + m[1], 4)                          # noqa: E731
     names = {f"n{i}": n for i, n in F.NICK.items()}
+    friend = {"spoken": "A friend", "username": "your-friend", "code": cfg["code_example"]}
+    path = os.path.join(ROOT, SPEC["boost"]["friend"])               # who commented: private, like the roster
+    if os.path.exists(path):
+        with open(path) as f:
+            friend.update(yaml.safe_load(f))
+    names["friend"], cfg["boost_friend"] = friend["spoken"], friend
     lines, timing = [], []
     for ln in SPEC["voice"]:
         ln = dict(ln); ln["t"] = M(ln.pop("at")); ln["text"] = ln["text"].format(**names)
@@ -152,6 +158,8 @@ def plan(name, xs=None):
 def reuse(src, dst, shots):
     """Hard links: the frames of the first cut under their position in this one."""
     for name in F.PLANS if list(shots) == ["all"] else shots:
+        if name == "r1_boost":                                      # another kart is boosted in this cut
+            continue
         need = set(positions(name)); os.makedirs(os.path.join(dst, name), exist_ok=True)
         for k, f in enumerate(F.plan(name).frames):
             if k * Q in need:
@@ -161,4 +169,5 @@ def reuse(src, dst, shots):
                         os.link(a, b)
 
 
+F.BOOSTED = SPEC["boost"]["kart"]
 PLANS, DRIVERS, PROPS = F.PLANS, F.DRIVERS, F.PROPS

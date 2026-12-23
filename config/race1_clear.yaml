@@ -15,11 +15,14 @@ edit:
   r1_arm:    [[grab, 0, 9], [rip, 0.05, 4], [throw, 0, 10], [hit1, 0, 4], [hit2, 0, 4], [three_card, 0, 4], [hold, 0.80, three_card], [end, 0, 9]]
   r1_anvil:  [[clang, 0, 8], [anvil_card, 0, 4], [hold, 0.90, anvil_card], [end, 0, 9]]
   r1_tyre:   [[flat1, -0.25, 7], [flat1, 0.20, 4], [flat2, 0.10, 5], [flat3, -0.20, 7], [flat3, 0.15, 4], [tyre_card, 0, 10], [hold, 0.90, tyre_card], [end, 0, 8]]
-  r1_boost:  [[boost, 0, 6], [end, 0, 8]]
+  r1_boost:  [[boost, 0, 6], [end, 0, 6]]
   r1_ramp:   [[takeoff, 0, 7], [takeoff, 0.50, 6], [gone, 0, 9], [end, 0, 8]]
   r1_ufo:    [[lift, 0, 8], [sucked, 0, 7], [end, 0, 12]]
   r1_shark:  [[chomp, -0.10, 9], [shark_card, 0, 4], [hold, 0.80, shark_card], [end, 0, 9]]
   r1_final:  [[stamp, 0, 9], [end, 0, 12]]
+
+# the friend boost shown in the reel is a real one: somebody commented the code of this kart's driver
+boost: {kart: 23, friend: data/local/boost_race1.yaml}
 
 # voice: a calmer take, in which every name has room. at: [moment, offset], a moment being an event, a shot or
 # ">line" (the end of another line). keep: parts of the piece that are played.
@@ -57,7 +60,7 @@ voice:
   - {id: g3, at: [flat2, 0.0], text: "{n24}!"}
   - {id: g4, at: [flat3, -1.53], text: "And... that one.", caption: "AND...|THAT ONE", squeeze: 0.55}
   - {id: h1, at: [r1_boost, 0.08], text: "Friend boost!"}
-  - {id: h2, at: [">h1", 0.15], text: "Somebody commented {n7}'s code... and {n7} is FLYING!"}
+  - {id: m1, at: [">h1", 0.12], text: "{friend} commented {n23}'s code... and {n23} is FLYING!", squeeze: 0.22}
   - {id: i1, at: [r1_ramp, 0.20], text: "{n9} takes the ramp...", caption: "TAKES|THE RAMP", caption_delay: 0.8}
   - {id: i2, at: [">i1", 0.30], text: "...and leaves the planet.", caption: "AND LEAVES|THE PLANET"}
   - {id: j1, at: [r1_ufo, 0.15], text: "{n16}... is going to the stars.", caption: "GOING TO|THE STARS", caption_delay: 1.4}
@@ -85,7 +88,7 @@ heroes:
   - {from: [r1_tyre, 0], to: [flat1, 0.7], karts: [18]}
   - {from: [flat1, 0.7], to: [flat2, 1.3], karts: [24]}
   - {from: [flat2, 1.3], to: [tyre_card, 0], karts: [21]}
-  - {from: [r1_boost, 0], to: [r1_ramp, 0], karts: [7]}
+  - {from: [r1_boost, 0], to: [r1_ramp, 0], karts: [23]}
   - {from: [r1_ramp, 0], to: [gone, 0], karts: [9]}
   - {from: [r1_ufo, 0], to: [sucked, 0.05], karts: [16]}
   - {from: [r1_shark, 0], to: [shark_card, 0], karts: [10]}

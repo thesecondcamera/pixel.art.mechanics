@@ -48,6 +48,7 @@ def load_cfg(path=os.path.join(ROOT, "config/race1.yaml")):
 CFG = load_cfg()
 EV, DRIVERS, OUT_AT = CFG["events"], CFG["drivers"], CFG["out_at"]
 NICK = CFG["spoken"]
+BOOSTED = 7            # the kart of the friend boost scene; the second cut sets the driver whose code was really commented
 LEFT = [k for k in sorted(DRIVERS) if k not in OUT_AT]                 # still racing after part 1
 SHOT = {s["name"]: s for s in CFG["shots"]}
 FREEZES = sorted(tuple(EV[k]) for k in CFG["cards"])
@@ -500,14 +501,14 @@ def tyre_plan():
 
 
 def boost_plan():
-    """The code lands, kart 7 ignites and slides through the whole field on the inside of the Parabolica."""
+    """The code lands, the boosted kart ignites and slides through the whole field on the inside of the Parabolica."""
     f, t, ta, u = shot_frames("r1_boost"); m = len(u)
     ub = au("r1_boost", "boost"); s0, v = 4752.0, 17.0
     tau = np.clip(u - ub, 0, None); extra = 11.0 * tau ** 1.22
     s7 = s0 + v * u + extra
     lat7 = zero_phase(np.interp(extra, [0, 3, 6, 9, 12.5, 16, 19.5, 23, 27, 31, 40], [0.0, 0.9, 1.5, 0.3, -1.6, -0.6, 1.4, 0.6, -1.5, -0.2, 0.6]), 1 / FPS, 0.08)
     slide = zero_phase(0.42 * ease(np.clip(tau / 0.5, 0, 1)) + 0.75 * np.gradient(lat7, u) / v, 1 / FPS, 0.05)
-    karts = {7: drive(u, 7, s7, lat7, spin=-slide, pitch=0.14 * np.exp(-tau / 0.25) * (u >= ub), roll=0.05 * np.sin(6 * u))}
+    karts = {BOOSTED: drive(u, BOOSTED, s7, lat7, spin=-slide, pitch=0.14 * np.exp(-tau / 0.25) * (u >= ub), roll=0.05 * np.sin(6 * u))}
     for pid, gap, lat in ((12, 5.6, -0.9), (27, 12.2, 1.1), (2, 19.2, -0.9), (4, 26.0, 1.2), (1, 33.0, -0.8)):
         flinch = 0.6 * np.sign(lat) * ease(np.clip((extra - gap + 3.0) / 5.0, 0, 1))
         karts[pid] = drive(u, pid, s0 + v * u + gap, lat + flinch, spin=-0.10 + 0.12 * np.sin(8 * u + pid) * hump((extra - gap + 2) / 5))
@@ -750,8 +751,8 @@ def particles(p, ev=None):
             out += [_burst(rng, pos, v * 0.8, A(k), 40, "spark", (3, 9), **SPARK), _burst(rng, pos, v * 0.8, A(k), 22, "gold", (3, 7), (0.05, 0.09, 0.02, 0.04), (0.4, 0.9), drag=1.0, grav=7.0, alpha=1.0),
                     _burst(rng, pos, v * 0.6, A(k), 16, "smoke", (2, 5), (0.2, 0.35, 0.6, 1.1), (0.4, 0.8), drag=2.4, alpha=0.9)]
     elif n == "r1_boost":
-        b = A("boost"); out = _nitro(p, 7, rng, b, end) + _smoke(p, 7, rng, b, end, 85)
-        pos, v = _at(p, 7, b, (0, -1.0, 0.3)); out.append(_burst(rng, pos, v * 0.6, b, 50, "boost", (2, 7), (0.05, 0.10, 0.02, 0.04), (0.2, 0.5), drag=1.5, alpha=1.0))
+        b = A("boost"); out = _nitro(p, BOOSTED, rng, b, end) + _smoke(p, BOOSTED, rng, b, end, 85)
+        pos, v = _at(p, BOOSTED, b, (0, -1.0, 0.3)); out.append(_burst(rng, pos, v * 0.6, b, 50, "boost", (2, 7), (0.05, 0.10, 0.02, 0.04), (0.2, 0.5), drag=1.5, alpha=1.0))
     elif n == "r1_ramp":
         k, z = A("takeoff"), A("gone"); out = _nitro(p, 9, rng, k - 0.35, z)
         out.append(_trail(p, 9, (0, -0.9, 0.3), rng, 70, "smoke", k - 0.1, z, size=(0.15, 0.25, 0.7, 1.3), life=(0.8, 1.6), back=0.05, up=0.0, drag=1.5, grav=-0.1, alpha=0.9))

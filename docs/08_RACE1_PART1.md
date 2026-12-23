@@ -71,3 +71,6 @@ Virality review, same method, on a preview made of the frames of the first cut:
 | Length: 91 s against the 30-59 s that does best on average | Kept: clarity was the request. The risk is retention in the second half |
 
 The mix was transcribed with Whisper (small.en): every line is understood, with names spelled its own way.
+
+The friend boost in this cut is a real one: somebody commented the code of kart 23's driver. Who it was is in
+`data/local/boost_race1.yaml` (git-ignored, copy in the project files); the code is masked in the picture.
