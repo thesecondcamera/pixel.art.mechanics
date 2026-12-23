@@ -36,7 +36,8 @@ def load_cfg(path=os.path.join(ROOT, "config/race1.yaml")):
     if os.path.exists(np_):
         with open(np_) as f:
             nick = yaml.safe_load(f) or {}
-    names = {f"n{i}": nick.get(i, f"Kart {i}") for i in range(1, 33)}
+    cfg["spoken"] = {i: nick.get(i, f"Kart {i}") for i in range(1, 33)}
+    names = {f"n{i}": n for i, n in cfg["spoken"].items()}
     for ln in cfg["voice"]["lines"]:
         ln["text"] = ln["text"].format(**names)
     with open(os.path.join(ROOT, "config/palette.yaml")) as f:
@@ -46,6 +47,7 @@ def load_cfg(path=os.path.join(ROOT, "config/race1.yaml")):
 
 CFG = load_cfg()
 EV, DRIVERS, OUT_AT = CFG["events"], CFG["drivers"], CFG["out_at"]
+NICK = CFG["spoken"]
 LEFT = [k for k in sorted(DRIVERS) if k not in OUT_AT]                 # still racing after part 1
 SHOT = {s["name"]: s for s in CFG["shots"]}
 FREEZES = sorted(tuple(EV[k]) for k in CFG["cards"])

@@ -33,13 +33,14 @@ def build_vo(cfg):
     v = cfg["voice"]; d = os.path.join(ROOT, "cache/vo_gemini", v["gemini_voice"], v["take"])
     track = np.zeros(int((cfg["duration"] + 3) * VSR), np.float32); lines, warn, end = [], [], (0.0, "")
     for ln in v["lines"]:
-        a, sr = sf.read(os.path.join(d, ln.get("piece", ln["id"]) + ".wav"), dtype="float32"); tail = TAIL
-        if ln.get("keep"):
+        a, sr = sf.read(ln.get("path") or os.path.join(d, ln.get("piece", ln["id"]) + ".wav"), dtype="float32"); tail = TAIL
+        keep = ln.get("parts") or ln.get("keep")
+        if keep:
             parts = []
-            for x0, x1 in ln["keep"]:
-                p = a[int(x0 * sr):int(x1 * sr)].copy(); n = int(0.012 * sr)
-                p[:n] *= np.linspace(0, 1, n); p[-n:] *= np.linspace(1, 0, n); parts.append(p)
-            a = np.concatenate(parts); tail = 0.02
+            for x0, x1 in keep:
+                p = a[int(x0 * sr):int(x1 * sr)].copy(); n = min(int(0.012 * sr), len(p) // 2)
+                p[:n] *= np.linspace(0, 1, n); p[len(p) - n:] *= np.linspace(1, 0, n); parts.append(p)
+            a = np.concatenate(parts); tail = TAIL if ln.get("parts") and not ln.get("keep") else 0.02
         if ln.get("max"):
             a = a[:int(ln["max"] * sr)].copy(); a[-120:] *= np.linspace(1, 0, 120); tail = 0.0
         if ln.get("tempo"):
@@ -97,7 +98,7 @@ def rumble(d, db=-12):
 
 
 def build_sfx(cfg):
-    ev, dur, S = cfg["events"], cfg["duration"], F.SHOT
+    ev, dur, S = cfg["events"], cfg["duration"], {x["name"]: x for x in cfg["shots"]}
     track = np.zeros(sfx.n_(dur + 3))
 
     def put(t, x, fade=0.0):
@@ -202,14 +203,22 @@ def build_sfx(cfg):
         put(ev["cta_code"] + 0.05 + 0.035 * k, sfx.key(-11))
     put(ev["cta_boost"], sfx.shimmer(0.9, -14)); put(ev["list_out"], sfx.whoosh(0.35, False, -14)); put(ev["stamp"] - 0.5, sfx.riser(0.5, -11))
     put(ev["stamp"], sfx.impact(1.4, db=-2)); put(ev["stamp"] + 0.30, sfx.tap(-8))
+    for t in cfg.get("slow", []):                              # time slows down: a falling breath under the action
+        put(t, sfx.norm(sfx.sweep(260, 60, 0.7) * sfx.decay(0.7, 0.30), -13)); put(t, sfx.whoosh(0.6, False, -17))
     x = track[:sfx.n_(dur)]; x = np.tanh(x * 1.1) / 1.1
     x = x / max(1.0, np.max(np.abs(x)) / 0.89); k = sfx.n_(0.25); x[-k:] *= np.linspace(1, 0, k)
     sf.write(os.path.join(OUT, "sfx.wav"), np.stack([x, x], 1).astype(np.float32), SR)
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--no-voice", action="store_true"); a = ap.parse_args()
-    cfg = F.CFG; os.makedirs(OUT, exist_ok=True); A.OUT = OUT; tj = os.path.join(OUT, "timing.json")
+    ap = argparse.ArgumentParser(); ap.add_argument("--no-voice", action="store_true")
+    ap.add_argument("--clear", action="store_true", help="the slower second cut (pkc_anim.race1_clear)"); a = ap.parse_args()
+    global OUT
+    cfg = F.CFG
+    if a.clear:
+        from pkc_anim import race1_clear as C
+        cfg = C.build_cfg()[0]; OUT = os.path.join(ROOT, "renders/race1/audio_clear")
+    os.makedirs(OUT, exist_ok=True); A.OUT = OUT; tj = os.path.join(OUT, "timing.json")
     if a.no_voice:
         if os.path.exists(tj):
             os.remove(tj)

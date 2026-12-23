@@ -1,0 +1,116 @@
+# Second cut of "Race 1, part 1", asked for by the owner: slower and clearer. The choreography is the one of
+# config/race1.yaml, untouched; this file says how fast it is played, what is said, and what is written.
+#
+# edit: per shot, a list of pieces.
+#   [event, offset, speed]   play up to that moment of config/race1.yaml at speed/12 (12 = as filmed, 4 = slow motion)
+#   [hold, seconds, card]    stop the picture (and show that card)
+edit:
+  r1_dive:   [[boom, 0.04, 12], [boom_card, 0, 4], [hold, 1.25, boom_card], [end, 0, 6]]
+  r1_sit:    [[end, 0, 12]]
+  r1_go:     [[go, 0, 12], [end, 0, 8]]
+  r1_strike: [[strike, -0.30, 10], [strike_card, 0, 4], [hold, 0.70, strike_card], [strike_card, 0.80, 4], [end, 0, 12]]
+  r1_door:   [[end, 0, 8]]
+  r1_split:  [[through, -0.25, 8], [through, 0.15, 4], [end, 0, 10]]
+  r1_stare:  [[road_cut, 0, 7], [crash, 0, 9], [crash_card, 0, 4], [hold, 1.75, crash_card], [end, 0, 3]]
+  r1_arm:    [[grab, 0, 9], [rip, 0.05, 4], [throw, 0, 10], [hit1, 0, 4], [hit2, 0, 4], [three_card, 0, 4], [hold, 0.80, three_card], [end, 0, 9]]
+  r1_anvil:  [[clang, 0, 8], [anvil_card, 0, 4], [hold, 0.90, anvil_card], [end, 0, 9]]
+  r1_tyre:   [[flat1, -0.25, 7], [flat1, 0.20, 4], [flat2, 0.10, 5], [flat3, -0.20, 7], [flat3, 0.15, 4], [tyre_card, 0, 10], [hold, 0.90, tyre_card], [end, 0, 8]]
+  r1_boost:  [[boost, 0, 6], [end, 0, 8]]
+  r1_ramp:   [[takeoff, 0, 7], [takeoff, 0.50, 6], [gone, 0, 9], [end, 0, 8]]
+  r1_ufo:    [[lift, 0, 8], [sucked, 0, 7], [end, 0, 12]]
+  r1_shark:  [[chomp, -0.10, 9], [shark_card, 0, 4], [hold, 0.80, shark_card], [end, 0, 9]]
+  r1_final:  [[stamp, 0, 9], [end, 0, 12]]
+
+# voice: a calmer take, in which every name has room. at: [moment, offset], a moment being an event, a shot or
+# ">line" (the end of another line). keep: parts of the piece that are played.
+take: fl_race1_clear
+hook_take: fl_race1
+voice:
+  - {id: r01, hook: true, at: [r1_dive, 0.03], keep: [[0.0, 1.04], [1.26, 2.12], [2.58, 3.20]], text: "Entries closed! Race one! Start your en-", caption: "START|YOUR EN-", caption_delay: 1.85}
+  - {id: a1, at: [boom_card, 0.10], text: "{n25}... is out."}
+  - {id: a2, at: [">a1", 0.35], text: "We haven't even moved.", caption: "WE HAVEN'T|EVEN MOVED"}
+  - {id: a4, at: [go, 0.0], text: "GO, GO, GO!", caption: "GO GO GO!", caption_scale: 3}
+  - {id: b1, at: [r1_strike, 0.10], text: "{n6}! That's REVERSE, {n6}!", caption: "THAT'S|REVERSE!"}
+  - {id: b2, at: [strike, 0.02], text: "STRIKE!", caption: "STRIKE!", caption_scale: 3}
+  - {id: b4, at: [">b2", 0.18], text: "{n26}."}
+  - {id: b5, at: [">b4", 0.14], text: "{n32}."}
+  - {id: b6, at: [">b5", 0.14], text: "{n29}."}
+  - {id: b7, at: [">b6", 0.14], text: "All gone.", caption: "ALL GONE"}
+  - {id: c1, at: [r1_door, 0.05], text: "{n22} and {n23}. Door to door!", caption: "DOOR|TO DOOR", caption_delay: 1.35}
+  - {id: c2, at: [">c1", 0.08], text: "And {n28}... goes straight THROUGH them!", caption: "STRAIGHT|THROUGH", caption_delay: 1.3}
+  - {id: d1, at: [r1_stare, 0.05], text: "{n3} and {n30}. Staring each other down.", caption: "STARING|EACH OTHER|DOWN", caption_delay: 2.5, squeeze: 0.25}
+  - {id: d2, at: [">d1", 0.05], text: "The road, guys. Look at the ROAD!", caption: "LOOK AT|THE ROAD!", caption_delay: 1.1}
+  - {id: d3, at: [crash_card, 0.05], text: "{n3}: out.", squeeze: 0.20}
+  - {id: d4, at: [">d3", 0.08], text: "{n30}: out.", squeeze: 0.20}
+  - {id: e1, at: [r1_arm, 0.15], text: "Last time, {n5} lost a wheel.", caption: "LAST TIME:|LOST A WHEEL"}
+  - {id: e2, at: [">e1", 0.15], text: "Today: payback.", caption: "TODAY:|PAYBACK", squeeze: 0.35}
+  - {id: e3, at: [rip, 0.25], text: "{n8}!"}
+  - {id: e4, at: [hit1, 0.02], text: "{n19}!"}
+  - {id: e5, at: [hit2, 0.02], text: "{n20}!"}
+  - {id: e6, at: [">e5", 0.15], text: "Three karts. ONE wheel!", caption: "3 KARTS|1 WHEEL"}
+  - {id: f1, at: [r1_anvil, 0.42], keep: [[0.78, 1.36], [1.80, 3.07]], text: "{n17}. Perfect line.", caption: "PERFECT LINE", caption_delay: 0.65}
+  - {id: f2, at: [clang, -0.36], keep: [[0.0, 0.40]], text: "Perfect-", caption: "PERFECT-"}
+  - {id: f3, at: [clang, 0.95], text: "Oh.", caption: "OH."}
+  - {id: f4, at: [">f3", 0.55], text: "Anvil.", caption: "ANVIL."}
+  - {id: g1, at: [r1_tyre, 0.05], text: "Why is there a GIANT TIRE?!", caption: "WHY IS THERE A|GIANT TIRE?!", squeeze: 0.20}
+  - {id: g2, at: [flat1, 0.0], text: "{n18}!"}
+  - {id: g3, at: [flat2, 0.0], text: "{n24}!"}
+  - {id: g4, at: [flat3, -1.53], text: "And... that one.", caption: "AND...|THAT ONE", squeeze: 0.55}
+  - {id: h1, at: [r1_boost, 0.08], text: "Friend boost!"}
+  - {id: h2, at: [">h1", 0.15], text: "Somebody commented {n7}'s code... and {n7} is FLYING!"}
+  - {id: i1, at: [r1_ramp, 0.20], text: "{n9} takes the ramp...", caption: "TAKES|THE RAMP", caption_delay: 0.8}
+  - {id: i2, at: [">i1", 0.30], text: "...and leaves the planet.", caption: "AND LEAVES|THE PLANET"}
+  - {id: j1, at: [r1_ufo, 0.15], text: "{n16}... is going to the stars.", caption: "GOING TO|THE STARS", caption_delay: 1.4}
+  - {id: j2, at: [zip, -0.05], text: "Bye!", caption: "BYE!"}
+  - {id: k1, at: [r1_shark, 0.05], text: "{n10}, in the gravel. Safe and sound.", caption: "SAFE|AND SOUND", caption_delay: 1.7, squeeze: 0.18}
+  - {id: k2, at: [shark_card, 0.35], text: "Since WHEN is there a SHARK?!", caption: "SINCE WHEN|IS THERE A|SHARK?!"}
+  - {id: l1, at: [r1_final, 0.10], text: "Fifteen left!"}
+  - {id: l2, at: [">l1", 0.30], text: "Every driver has a friend code.", caption: "EVERY DRIVER|HAS A CODE"}
+  - {id: l3, at: [">l2", 0.25], text: "Comment it now, and that driver gets a boost in part two!"}
+  - {id: l4, at: [">l3", 0.20], text: "And they're gonna NEED it.", caption: "AND THEY'RE|GONNA NEED IT"}
+
+# whose plate is up, in moments as above; one star at a time wherever the scene allows it
+heroes:
+  - {from: [r1_dive, 1.55], to: [boom, 0], karts: [25]}
+  - {from: [r1_sit, 0.0], to: [r1_go, 0], karts: [25]}
+  - {from: [r1_strike, 0], to: [strike_card, 0], karts: [6]}
+  - {from: [r1_door, 0], to: [r1_split, 0], karts: [22, 23]}
+  - {from: [r1_split, 0], to: [r1_stare, 0], karts: [28]}
+  - {from: [r1_stare, 0], to: [crash, 0.5], karts: [3, 30]}
+  - {from: [r1_arm, 0], to: [grab, 0], karts: [5]}
+  - {from: [grab, 0], to: [throw, 0], karts: [8]}
+  - {from: [throw, 0], to: [hit2, 0], karts: [19]}
+  - {from: [hit2, -0.5], to: [three_card, 0], karts: [20]}
+  - {from: [r1_anvil, 0], to: [clang, 0.3], karts: [17]}
+  - {from: [r1_tyre, 0], to: [flat1, 0.7], karts: [18]}
+  - {from: [flat1, 0.7], to: [flat2, 1.3], karts: [24]}
+  - {from: [flat2, 1.3], to: [tyre_card, 0], karts: [21]}
+  - {from: [r1_boost, 0], to: [r1_ramp, 0], karts: [7]}
+  - {from: [r1_ramp, 0], to: [gone, 0], karts: [9]}
+  - {from: [r1_ufo, 0], to: [sucked, 0.05], karts: [16]}
+  - {from: [r1_shark, 0], to: [shark_card, 0], karts: [10]}
+
+cards:                        # rows: [kart, moment its name comes in]
+  boom_card:   {rows: [[25, [boom_card, 0]]], joke: [boom_card, 0.6], to: [r1_sit, 0]}
+  strike_card: {rows: [[6, [strike_card, 0]], [26, [b4, 0]], [32, [b5, 0]], [29, [b6, 0]]], joke: [b7, 0], to: [r1_door, 0]}
+  crash_card:  {rows: [[3, [crash_card, 0]], [30, [d4, 0]]], joke: [d4, 0.8], to: [r1_arm, 0]}
+  three_card:  {rows: [[8, [three_card, 0]], [19, [three_card, 0.15]], [20, [three_card, 0.30]]], joke: [three_card, 0.6], to: [r1_anvil, 0]}
+  anvil_card:  {rows: [[17, [anvil_card, 0]]], joke: [anvil_card, 0.3], to: [r1_tyre, 0]}
+  tyre_card:   {rows: [[18, [tyre_card, 0]], [24, [tyre_card, 0.15]], [21, [tyre_card, 0.30]]], joke: [tyre_card, 0.6], to: [r1_boost, 0]}
+  shark_card:  {rows: [[10, [shark_card, 0]]], joke: [shark_card, 0.3], to: [r1_final, 0]}
+stamps:
+  - {kart: 9,  from: [gone, 0], to: [r1_ufo, 0], line: "STILL GOING UP"}
+  - {kart: 16, from: [zip, 0.05], to: [r1_shark, 0], line: "BEAMED UP"}
+pops:
+  - {from: [chomp, 0.02], to: [shark_card, 0], text: "CHOMP!"}
+tags: [r1_go, r1_final]       # shots where the other karts keep their small plates; elsewhere they are clutter
+events:                       # moments that follow the voice instead of the choreography
+  list_in: [l1, 0.0]
+  cta_code: [l3, 0.0]
+  cta_boost: [l3, 1.75]
+  list_out: [l4, -0.05]
+music:
+  gain_db: -6.0
+  hook: [98.60, 101.55, 0.40]
+  last_hit: 168.90            # of the track, on TO BE CONTINUED; the run starts at GO, wherever that falls
+  track_end: 171.5

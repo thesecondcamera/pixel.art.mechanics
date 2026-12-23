@@ -45,3 +45,29 @@ mean frame difference per second on the 12 fps preview.
 | The boost comment covered the boosted kart | Moved below it |
 | Cards of the anvil and the shark lit only the kart | The culprit is lit too |
 | Effects covered four spoken names or jokes | Shorter and quieter there |
+
+## Second cut: slower and clearer (2026-12-23)
+
+The owner liked the first cut (58.6 s) but found it too fast: names and scenes were hard to read, hear and follow. The
+choreography is the same; `config/race1_clear.yaml` says how fast each piece of it is played, `pkc_anim/race1_clear.py`
+turns that into real in-between frames (not repeated ones) at positions counted in twelfths of a planned frame.
+
+- 91 s. Every elimination is in slow motion (a third of the speed), then a still card, then it goes on.
+- A calmer voice take with one name at a time. Each name on a card comes in when the voice says it.
+- One big name plate at a time where the scene allows it; small plates only on the grid and in the last shot.
+
+```
+.venv/bin/python -I pkc_anim/render.py --reel race1_clear --samples 8 --threads 1 <shot>   # reuses renders/race1/anim
+.venv/bin/python -I pkc_audio/race1_audio.py --clear
+.venv/bin/python -I pkc_trailer/race1.py --clear [--part k/n]                              # parts carry no sound
+```
+
+Virality review, same method, on a preview made of the frames of the first cut:
+
+| Found | Changed |
+|---|---|
+| Seconds 5-9 weak (1.6-4.9), right after the hook, where people leave | "Thirty-one left" dropped (the counter shows it), start lights at full speed: GO comes 0.9 s earlier |
+| The second name of the crash card was up for 0.7 s | The card holds 0.55 s longer |
+| Length: 91 s against the 30-59 s that does best on average | Kept: clarity was the request. The risk is retention in the second half |
+
+The mix was transcribed with Whisper (small.en): every line is understood, with names spelled its own way.

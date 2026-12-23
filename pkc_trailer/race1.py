@@ -25,7 +25,7 @@ from pkc_anim import race1 as F  # noqa: E402
 from pkc_anim.fx import FX  # noqa: E402
 from pkc_trailer import overlays as ov  # noqa: E402
 from pkc_trailer.animatic import H, SCALE, W, dither_mix  # noqa: E402
-from pkc_trailer.compose import FrameIndex  # noqa: E402
+from pkc_trailer.compose import AnimFrame, FrameIndex  # noqa: E402
 from pkc_trailer.formation import CX, fit_text  # noqa: E402
 from pkc_trailer.overlays import CREAM, CYAN, GOLD, GREY, INK, LAV, NAVY, RED, WHITE, ease_out, hex_rgb, paste, text_img  # noqa: E402
 
@@ -51,14 +51,34 @@ def cross(s=2, col=RED, edge=WHITE):
     return Image.fromarray(x, "RGBA").resize((11 * s, 11 * s), Image.NEAREST)
 
 
+class RetimedIndex(FrameIndex):
+    """The frames of the second cut: output frame -> (shot, position), or the nearest earlier position rendered."""
+
+    def __init__(self, root, edit):
+        self.root, self.edit, self._cache, self.have = root, edit, {}, {}
+        for n in {n for n, _ in edit}:
+            self.have[n] = np.array(sorted(int(p[1:6]) for p in os.listdir(os.path.join(root, n)) if p.endswith("_px.png")))
+
+    def at(self, t, fps=60):
+        n, x = self.edit[min(int(round(t * fps)), len(self.edit) - 1)]
+        h = self.have[n]; k = (n, int(h[max(0, np.searchsorted(h, x, side="right") - 1)]))
+        if k not in self._cache:
+            self._cache.clear(); self._cache[k] = AnimFrame(os.path.join(self.root, n, f"f{k[1]:05d}"))
+        return self._cache[k]
+
+
 class Reel:
     def __init__(self, cfg, idx, timing=None):
         self.cfg, self.ev, self.idx = cfg, cfg["events"], idx
         self.pal, self.drivers = cfg["palette_hex"], cfg["drivers"]
         self.fx = FX(self.ev, F.plan, F.particles)
         self.captions = self.caption_windows(timing)
-        self.cards = [(self.ev[k][0], self.ev[k][1], self.ev[k][1] + c["stay"], c["karts"], c["line"], c.get("props", [])) for k, c in cfg["cards"].items()]
-        self.cards += [(s["t0"], s["t0"], s["t1"], [s["kart"]], s["line"], []) for s in cfg["stamps"]]
+        self.cards = []                                        # from, frozen until, to, [(kart, its row's moment)], joke, its moment, props
+        for k, c in cfg["cards"].items():
+            a, b = self.ev[k]; n = len(c["karts"])
+            self.cards.append((a, b, c.get("to", b + c["stay"]), list(zip(c["karts"], c.get("rows", [a + 0.07 * i for i in range(n)]))), c["line"],
+                               c.get("joke", a + 0.07 * n), c.get("props", [])))
+        self.cards += [(s["t0"], s["t0"], s["t1"], [(s["kart"], s["t0"])], s["line"], s["t0"] + 0.07, []) for s in cfg["stamps"]]
 
     def name(self, pid):
         return self.drivers[pid][0].upper()
@@ -188,12 +208,11 @@ class Reel:
 
     # ------------------------------------------------------------------------------- freeze cards
     def card(self, im, t, fr):
-        for a, frozen_to, b, pids, line, props in self.cards:
+        for a, frozen_to, b, rows, line, joke, props in self.cards:
             if not a <= t < b:
                 continue
-            u = t - a
             if t < frozen_to:                                     # everything but the stars goes flat navy
-                ob = np.load(fr.base + "_p.npz")["obj"]; m = np.isin(ob, [1000 + p for p in pids] + props)
+                ob = np.load(fr.base + "_p.npz")["obj"]; m = np.isin(ob, [1000 + p for p, _ in rows] + props)
                 x = np.asarray(im).copy()
                 lum = x[..., :3].astype(int) @ np.array([3, 6, 1]) // 10
                 duo = np.where(lum[..., None] > 150, np.array([52, 48, 108]), np.where(lum[..., None] > 85, np.array([30, 30, 76]), np.array(NAVY)))
@@ -210,8 +229,8 @@ class Reel:
                 x[..., :3] = np.where(m[..., None], x[..., :3], duo)
                 im.paste(Image.fromarray(x.astype(np.uint8), "RGBA"))
             y = 110
-            for i, pid in enumerate(pids):                        # one row per victim: X, name
-                ui = u - 0.07 * i
+            for pid, on in rows:                                  # one row per victim: X, name
+                ui = t - on
                 if ui < 0:
                     break
                 dx = int((1 - ease_out(ui / 0.09)) * -160)
@@ -220,7 +239,7 @@ class Reel:
                 paste(im, cross(2), 11 + dx, y + rh // 2 - 12)
                 paste(im, nm, 36 + dx, y + (rh - nm.height) // 2)
                 y += rh + 2
-            if u > 0.07 * len(pids):
+            if t > joke:
                 ln = fit_text(line, INK, 300, styles=(("ps2p", 2), ("silkb", 2), ("ps2p", 1)), outline=None)
                 ov.panel(im, 11, y + 2, ln.width + 9, ln.height + 6, fill=GOLD, border=INK, alpha=1.0)
                 paste(im, ln, 16, y + 4)
@@ -353,7 +372,7 @@ class Reel:
         if not held:
             boxes = self.heroes(im, t, fr)
             star = {p for h in self.cfg["heroes"] if h["t0"] <= t < h["t1"] for p in h["karts"]}
-            if shot not in ("r1_sit", "r1_final", "r1_dive") or (shot == "r1_dive" and 0.98 <= t < ev["boom"]) or (shot == "r1_final" and ev["cta_code"] <= t < ev["stamp"]):
+            if shot in self.cfg["tags"] if "tags" in self.cfg else shot not in ("r1_sit", "r1_final", "r1_dive") or (shot == "r1_dive" and 0.98 <= t < ev["boom"]) or (shot == "r1_final" and ev["cta_code"] <= t < ev["stamp"]):
                 self.tags(im, fr, [p for p in self.drivers if p not in star and not self.out(p, t)], boxes, 16.0)
         self.strip(im, t)
         self.titles(im, t)
@@ -405,11 +424,17 @@ def main():
     ap.add_argument("--stills", nargs=2, metavar=("TIMES", "PNG"))
     ap.add_argument("--audio", default=os.path.join(OUT, "audio/mix.wav"))
     ap.add_argument("--out", default=None)
+    ap.add_argument("--clear", action="store_true", help="the slower second cut (pkc_anim.race1_clear)")
+    ap.add_argument("--part", default="0/1", help="k/n: only the k-th of n parts, without sound (to encode in parallel)")
     ap.add_argument("--frames", default=None, help="rendered frames directory")
     a = ap.parse_args()
-    tj = os.path.join(OUT, "audio/timing.json")
-    timing = json.load(open(tj)) if os.path.exists(tj) else None
-    reel = Reel(F.CFG, FrameIndex(a.frames or os.path.join(OUT, "anim_preview" if a.preview or a.stills else "anim")), timing)
+    if a.clear:
+        from pkc_anim import race1_clear as C
+        cfg, timing = C.build_cfg(); reel = Reel(cfg, RetimedIndex(a.frames or os.path.join(OUT, "anim_clear"), C.EDIT), {"lines": timing})
+    else:
+        tj = os.path.join(OUT, "audio/timing.json")
+        timing = json.load(open(tj)) if os.path.exists(tj) else None
+        reel = Reel(F.CFG, FrameIndex(a.frames or os.path.join(OUT, "anim_preview" if a.preview or a.stills else "anim")), timing)
     if a.stills:
         ims = [reel.frame(float(x)).convert("RGB") for x in a.stills[0].split(",")]
         c = min(8, len(ims)); sheet = Image.new("RGB", (W * c, H * ((len(ims) + c - 1) // c)))
@@ -417,8 +442,10 @@ def main():
             sheet.paste(im, (W * (i % c), H * (i // c)))
         sheet.save(a.stills[1])
         return
-    out = a.out or os.path.join(OUT, "preview.mp4" if a.preview else "race1_part1.mp4")
-    encode(reel, out, a.audio, 30 if a.preview else 60, a.preview)
+    fps = 30 if a.preview else 60; k, n = (int(x) for x in a.part.split("/")); N = int(round(reel.cfg["duration"] * fps))
+    out = a.out or os.path.join(OUT, "preview.mp4" if a.preview else "race1_part1_clear.mp4" if a.clear else "race1_part1.mp4")
+    audio = os.path.join(OUT, "audio_clear/mix.wav") if a.clear else a.audio
+    encode(reel, out, audio if n == 1 else None, fps, a.preview, N * k // n, N * (k + 1) // n)
     print("[race1] wrote", out)
 
 
