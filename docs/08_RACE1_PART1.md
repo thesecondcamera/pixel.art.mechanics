@@ -74,3 +74,16 @@ The mix was transcribed with Whisper (small.en): every line is understood, with 
 
 The friend boost in this cut is a real one: somebody commented the code of kart 23's driver. Who it was is in
 `data/local/boost_race1.yaml` (git-ignored, copy in the project files); the code is masked in the picture.
+
+## Third cut: shorter, with the standings (2026-12-23)
+
+The owner found the second cut (93 s) too long and visibly slowed down. This one lasts 70 s, the last 3 of them a timing
+screen with all 32. It replaces the second cut in `config/race1_clear.yaml`.
+
+- Action at 10-12 twelfths of the filmed speed; only the instants of an impact go down to 6. Below 9 it looks slowed down.
+- The same calm voice take, 12 % faster at the same pitch (`rubberband`), with the pauses shortened and four lines dropped.
+- `race1.standing()`: the order of the last shot, then the eliminated from the last one out (16th) to the first (32nd).
+  There is no simulation behind it. The boosted kart leads, in the shot as well.
+- `render.py --near 2` skips a frame when one within 2 twelfths of a frame (3 ms) is already rendered.
+
+Review: nothing under 3.5 except the joke after the first explosion (2.0) and the standings, which stand still on purpose.

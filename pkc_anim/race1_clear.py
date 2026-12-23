@@ -80,6 +80,7 @@ def build_cfg():
     cfg = copy.deepcopy(F.CFG); ev = {}
     for k, v in F.EV.items():
         ev[k] = [i / FPS for i in HOLDS[k]] if k in HOLDS else [new_time(x) for x in v] if isinstance(v, list) else new_time(v)
+    ev.update({k: [i / FPS for i in v] for k, v in HOLDS.items() if k not in ev})
     at = {**{k: (v[0] if isinstance(v, list) else v) for k, v in ev.items()}, **{k: v / FPS for k, v in STARTS.items()}}
     M = lambda m: round(at[m[0]] + m[1], 4)                          # noqa: E731
     names = {f"n{i}": n for i, n in F.NICK.items()}
@@ -110,7 +111,7 @@ def build_cfg():
     cfg["pops"] = [{"t0": M(p["from"]), "t1": M(p["to"]), "text": p["text"]} for p in SPEC["pops"]]
     cfg["out_at"] = {k: new_time(v) for k, v in F.OUT_AT.items()}
     cfg["tags"] = SPEC["tags"]
-    m = SPEC["music"]; off = m["last_hit"] - ev["stamp"]; go = ev["go"] - 0.06
+    m = SPEC["music"]; off = m["last_hit"] - at[m["last_hit_at"]]; go = ev["go"] - 0.06
     cfg["music"] = {**F.CFG["music"], "gain_db": m["gain_db"],
                     "clips": [[0.0, *m["hook"]], [go, go + off, m["track_end"], 0.40]]}
     slow = []                                                       # where slow motion starts, for the mix
@@ -125,6 +126,13 @@ def build_cfg():
 # --------------------------------------------------------------------------------------------- plans
 def positions(name):
     return sorted({x for n, x in EDIT if n == name})
+
+
+def missing(name, root, near=0):
+    """The positions still to render: those without a rendered one within `near` twelfths of a frame (2 = 3 ms, not visible)."""
+    d = os.path.join(root, name)
+    have = np.array([int(f[1:6]) for f in os.listdir(d) if f.endswith("_px.png")] if os.path.isdir(d) else [], int)
+    return [x for x in positions(name) if not len(have) or np.abs(have - x).min() > near]
 
 
 def _sample(v, i, w, m, jump=None):
@@ -158,7 +166,7 @@ def plan(name, xs=None):
 def reuse(src, dst, shots):
     """Hard links: the frames of the first cut under their position in this one."""
     for name in F.PLANS if list(shots) == ["all"] else shots:
-        if name == "r1_boost":                                      # another kart is boosted in this cut
+        if name in ("r1_boost", "r1_final"):                        # another kart is boosted in this cut, and leads
             continue
         need = set(positions(name)); os.makedirs(os.path.join(dst, name), exist_ok=True)
         for k, f in enumerate(F.plan(name).frames):

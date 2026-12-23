@@ -624,11 +624,24 @@ FORMATION = ((7, 0.0, 0.0), (28, 1.9, -1.5), (5, 2.2, 1.55), (22, 5.0, -0.2), (2
              (15, 12.4, 0.0), (4, 12.9, -3.0), (13, 13.2, 3.0), (14, 16.4, -1.4), (27, 16.8, 1.5), (31, 20.2, 0.1), (11, 25.0, 3.0))
 
 
+def formation():
+    """The order of the last shot, which is also the standing: whoever got the friend boost leads."""
+    swap = {7: BOOSTED, BOOSTED: 7}
+    return tuple((swap.get(pid, pid), gap, lat) for pid, gap, lat in FORMATION)
+
+
+def standing():
+    """All 32 after part 1: [(kart, seconds behind the leader, None if out)]. The last one out is 16th, the first 32nd."""
+    tie = (30, 3, 29, 32, 26, 6)                                    # out in the same moment: the one that was hit first goes last
+    out = sorted(OUT_AT, key=lambda p: (-OUT_AT[p], tie.index(p) if p in tie else 0))
+    return [(pid, gap / 17.0) for pid, gap, _ in formation()] + [(pid, None) for pid in out]
+
+
 def final_plan():
     """The fifteen that are left, flat out at the camera; behind them the tyre, the saucer and a fin."""
     f, t, ta, u = shot_frames("r1_final"); m = len(u)
     s0, v = 4075.0, 17.0; run = s0 + v * u
-    karts = {pid: drive(u, pid, run - gap + (0.75 if pid not in (22, 23) else 0.3) * np.sin(1.5 * u + 1.7 * pid), lat + weave(u, pid, 0.24, 0.6)) for pid, gap, lat in FORMATION}
+    karts = {pid: drive(u, pid, run - gap + (0.75 if pid not in (22, 23) else 0.3) * np.sin(1.5 * u + 1.7 * pid), lat + weave(u, pid, 0.24, 0.6)) for pid, gap, lat in formation()}
     R = TYRE_R; st = run - 29.0 + 4.0 * ease(u_of(u, 0, u[-1])); hd = track_frame(st)[1]; yw = yaw_from_heading(hd[:, 0], hd[:, 1])
     objects = {"giant": obj(m, tp_arr(st, -1.3, R + bounce((u + 0.12) % 0.62, 0.62, 0.55, 1)), (-(st - st[0]) / R, 0.04 * np.sin(4 * u), yw), 1.0),
                "ufo": obj(m, tp_arr(run - 21.0, 3.4 * np.sin(1.6 * u + 0.5), 9.6 + 0.4 * np.sin(2 * u)), (0.08 * np.sin(3 * u), 0.10 * np.cos(2.3 * u), 3 * u), 1.0),
@@ -773,9 +786,9 @@ def particles(p, ev=None):
             out += [_burst(rng, w, [0, 0, 2.5], tb, int(150 * k), "gravel", (2, 9), (0.03, 0.06, 0.02, 0.04), (0.5, 1.1), drag=0.5, grav=9.8, alpha=1.0),
                     _burst(rng, w, [0, 0, 1.0], tb, int(36 * k), "dust", (2, 7), (0.2, 0.4, 0.7, 1.3), (0.5, 1.1), drag=2.6, alpha=0.85)]
     elif n == "r1_final":
-        for pid, gap, lat in FORMATION[:3]:
+        for pid, gap, lat in formation()[:3]:
             out += _smoke(p, pid, rng, t0, end, 14)
-        out += _nitro(p, 7, rng, t0, end, 0.4)
+        out += _nitro(p, BOOSTED, rng, t0, end, 0.4)
         o = p.props["objects"]["giant"]
         for i in range(0, len(p.t), 3):
             out.append(fx.spawn(rng, 3, o[i, :3] - [0, 0, TYRE_R - 0.1], [0, 0, 0.9], p.t[i], (0.5, 1.1), (0.2, 0.4, 0.9, 1.7), "dust", drag=2.0, grav=0.2, alpha=0.8, spread=0.9, vspread=(1.5, 1.5, 0.5)))

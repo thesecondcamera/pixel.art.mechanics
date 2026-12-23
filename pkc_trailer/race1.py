@@ -52,7 +52,7 @@ def cross(s=2, col=RED, edge=WHITE):
 
 
 class RetimedIndex(FrameIndex):
-    """The frames of the second cut: output frame -> (shot, position), or the nearest earlier position rendered."""
+    """The frames of the second cut: output frame -> (shot, position), or the nearest position rendered."""
 
     def __init__(self, root, edit):
         self.root, self.edit, self._cache, self.have = root, edit, {}, {}
@@ -61,7 +61,7 @@ class RetimedIndex(FrameIndex):
 
     def at(self, t, fps=60):
         n, x = self.edit[min(int(round(t * fps)), len(self.edit) - 1)]
-        h = self.have[n]; k = (n, int(h[max(0, np.searchsorted(h, x, side="right") - 1)]))
+        h = self.have[n]; k = (n, int(h[np.abs(h - x).argmin()]))
         if k not in self._cache:
             self._cache.clear(); self._cache[k] = AnimFrame(os.path.join(self.root, n, f"f{k[1]:05d}"))
         return self._cache[k]
@@ -356,6 +356,33 @@ class Reel:
             fill(im, 28, 440, 282, 38, CYAN)
             paste(im, text_img("RACE 1 PART 2", INK, scale=2, fnt="ps2p", outline=None), CX, 447, "mt")
 
+    def standing(self, im, t):
+        """The last picture: a timing screen with all 32, who is still racing on top, who is out below."""
+        u = t - self.ev["standing"][0]
+        im.paste(Image.blend(im.convert("RGB"), Image.new("RGB", im.size, INK), 0.72))
+        fill(im, 10, 78, 310, 30, CYAN); paste(im, text_img("STANDINGS", INK, scale=2, fnt="ps2p", outline=None), 16, 82)
+        paste(im, text_img("RACE 1", INK, fnt="ps2p", outline=None), 314, 82, "rt"); paste(im, text_img("AFTER PART 1", INK, fnt="ps2p", outline=None), 314, 94, "rt")
+        rows = F.standing(); n = len(F.LEFT)
+        for i, (pid, gap) in enumerate(rows[:n]):
+            k = ease_out((u - 0.015 * i) / 0.10)
+            if k <= 0:
+                break
+            x, y = 10 - int((1 - k) * 330), 110 + 17 * i; first = i == 0
+            fill(im, x, y, 310, 16, (54, 44, 16) if first else NAVY); fill(im, x, y, 26, 16, GOLD if first else CREAM); fill(im, x + 28, y, 5, 16, self.col(pid))
+            paste(im, text_img(str(i + 1), INK, fnt="ps2p", outline=None), x + 14, y + 2, "mt")
+            paste(im, fit_text(self.name(pid), GOLD if first else WHITE, 190, styles=(("ps2p", 1), ("silkb", 1)), outline=None), x + 37, y + 2)
+            paste(im, text_img("LEADER" if first else f"+{gap:.3f}", GOLD if first else LAV, fnt="ps2p", outline=None), x + 307, y + 2, "rt")
+        y0 = 110 + 17 * n + 3
+        if u > 0.25:
+            fill(im, 10, y0, 310, 14, RED); paste(im, text_img(f"OUT  {len(rows) - n} KARTS", WHITE, fnt="ps2p", outline=None), 16, y0 + 1)
+        for j, (pid, _) in enumerate(rows[n:]):
+            if u < 0.28 + 0.012 * j:
+                break
+            x, y = 10 + 150 * (j // 9), y0 + 16 + 12 * (j % 9); w = 160 if j >= 9 else 148
+            fill(im, x, y, w, 11, (44, 16, 30)); fill(im, x + 20, y, 3, 11, self.col(pid))
+            paste(im, text_img(str(n + 1 + j), (255, 120, 120), fnt="ps2p", outline=None), x + 1, y - 1)
+            paste(im, fit_text(self.name(pid), (214, 200, 214), w - 25, styles=(("ps2p", 1), ("silkb", 1), ("silk", 1)), outline=None), x + 25, y - 1)
+
     # --------------------------------------------------------------------------------------- frame
     def frame(self, t):
         ev = self.ev
@@ -368,6 +395,11 @@ class Reel:
             self.boost(im, t)
         if shot == "r1_ramp":
             self.twinkle(im, t, fr)
+        if "standing" in ev and t >= ev["standing"][0] - 1e-6:
+            self.standing(im, t)
+            if t - ev["standing"][0] < 0.08:
+                dither_mix(im, WHITE, 1 - (t - ev["standing"][0]) / 0.08)
+            return im
         held = self.card(im, t, fr)
         if not held:
             boxes = self.heroes(im, t, fr)

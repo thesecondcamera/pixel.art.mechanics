@@ -322,6 +322,7 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--frames", default=None, help="global frame range a:b (inclusive a, exclusive b)")
     ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear"))
+    ap.add_argument("--near", type=int, default=0, help="race1_clear: skip positions with a rendered one this near (twelfths of a frame)")
     ap.add_argument("--threads", type=int, default=0, help="Cycles threads (several processes at once: 1 each)")
     a = ap.parse_args()
     if a.reel == "formation":
@@ -334,7 +335,8 @@ def main():
         stage = Stage(a.samples, F.DRIVERS, F.PROPS)
     elif a.reel == "race1_clear":                      # the same shots at the positions the slower cut needs
         from pkc_anim import race1_clear as F
-        every, get, sub = list(F.PLANS), F.plan, "race1/"
+        every, sub = list(F.PLANS), "race1/"
+        get = lambda n: F.plan(n, F.missing(n, a.out, a.near))    # noqa: E731
         a.out = a.out or os.path.join(ROOT, "renders/race1/anim_clear"); F.reuse(os.path.join(ROOT, "renders/race1/anim"), a.out, a.shots)
         stage = Stage(a.samples, F.DRIVERS, F.PROPS)
     else:
