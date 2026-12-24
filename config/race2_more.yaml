@@ -1,0 +1,180 @@
+# Nine test versions of "Pick a kart": each one changes one thing on purpose (`tests`). Times in seconds.
+#
+# segs:  [reel time, shot, time in that shot's clock, speed]      (k_* from renders/race2_pick, m_* from renders/race2_more)
+# lines: [reel time, take, from, to, caption or null, shown until or null, tempo]; `|` = new line
+#        takes A, B: cache/vo_gemini/Orus/fl_race2_pick; C, D, E: .../fl_race2_more
+# title: [from, to, line|line]      plate: [from, to, small, BIG, kart colour]    flag: [from, to, anchor, text, kart colour]
+# strip: {kart: crossed off at}     send: [from, to, line|line]                   cta: call to action panel, to the end
+# music: [reel time, track (a = apex_corner_sprint, f = final_lap_triumphs), from, to, fade out]
+# sfx:   extra sounds [reel time, name]; segments at speed 1 bring the sound of the original reel with them
+
+v1_squalo_subito:
+  tests: "The first gag at 1.5 s instead of 5 s; the request to send it at 3 s instead of 28 s"
+  duration: 26.1
+  segs: [[0, m_bite, 0, 1], [4.95, k_blue, 7.40, 1], [7.85, k_yellow, 10.75, 1], [11.5, k_green, 14.55, 1], [15.7, k_green, 19.30, 1], [19.25, k_empty, 22.85, 1]]
+  strip: {1: 1.62, 2: 6.65, 3: 9.80, 4: 14.43}
+  title: [[0, 1.42, "PICK A|KART!"]]
+  names: [0, 1.42]
+  plate: [[2.10, 2.85, "RED GOT", "EATEN", red], [7.17, 7.85, "BLUE GOT", "ABDUCTED", blue], [10.82, 11.5, "YELLOW GOT", "FLATTENED", yellow], [14.9, 16.2, "GREEN WAS", "SO CLOSE", green], [17.7, 19.25, "THE WINNER IS", "WHITE?!", white]]
+  flag: [[16.0, 17.7, "kart:5", "???", white], [19.8, 21.0, seat, NOBODY, white], [21.0, 22.2, seat, "YOUR SEAT", cyan]]
+  send: [[2.95, 4.95, "KNOW SOMEONE WHO'D|PICK RED? SEND IT"]]
+  cta: 22.60
+  lines:
+    - [0.03, A, 0.02, 0.95]
+    - [0.98, A, 10.74, 11.30, "RED IS...", 1.75]
+    - [2.12, A, 13.17, 13.76, "...LUNCH.", 2.80]
+    - [2.80, C, 0.0, 2.65, null, null, 1.22]
+    - [5.05, A, 16.70, 17.78, "BLUE LOOKS|GOOD!", 5.52]
+    - [6.80, A, 19.63, 20.66, "...LEFT|THE PLANET", 7.85]
+    - [7.95, A, 22.91, 24.68, "YELLOW?|BEHIND YOU!", 9.75]
+    - [10.28, A, 26.67, 27.86, "NOW IT'S|A STICKER", 11.5]
+    - [11.57, B, 0.0, 2.60, "SO GREEN|WINS!!!", 14.35]
+    - [14.97, B, 3.82, 5.34, "OH,|COME ON!", 16.5]
+    - [16.55, B, 7.56, 8.70, "WAIT. WHO|IS THAT?", 17.7]
+    - [17.85, B, 9.72, 11.06, "NOBODY|PICKED IT!", 19.25]
+    - [19.35, B, 12.01, 13.87, "THERE'S NO|DRIVER!", 21.35]
+    - [21.45, B, 14.98, 16.07, "SO IT|NEEDS ONE", 22.55]
+    - [22.65, B, 17.21, 20.63]
+  music: [[0, a, 117.24, 131.61, 0.03], [17.70, a, 101.10, 109.6, 0.35]]
+  sfx: []
+
+v2_un_metro:
+  tests: "One story only, already at its peak in the first frame: a win that is lost one metre from the line"
+  duration: 15.05
+  segs: [[0, k_green, 14.52, 0.5], [1.6, k_green, 15.32, 1], [3.70, k_green, 17.42, 1], [5.05, k_green, 19.30, 1], [8.50, k_empty, 23.40, 1], [9.70, k_empty, 24.60, 1]]
+  title: [[0, 3.64, "GREEN IS|1 METRE|FROM WINNING"]]
+  plate: [[4.05, 5.6, "GREEN WAS", "SO CLOSE", green], [7.05, 8.5, "THE WINNER IS", "WHITE?!", white]]
+  flag: [[5.35, 7.05, "kart:5", "???", white], [8.6, 9.72, seat, NOBODY, white], [9.72, 11.0, seat, "YOUR SEAT", cyan]]
+  send: [[13.0, 15.05, "SEND THIS TO WHOEVER|CELEBRATES TOO EARLY"]]
+  cta: 11.30
+  lines:
+    - [0.05, C, 6.14, 9.87, null, null, 1.04]
+    - [4.30, B, 3.82, 5.34, "OH,|COME ON!", 5.85]
+    - [5.90, B, 7.56, 8.70, "WAIT. WHO|IS THAT?", 7.05]
+    - [7.40, B, 12.01, 13.87, "THERE'S NO|DRIVER!", 9.6]
+    - [9.75, B, 14.98, 16.07, "SO IT|NEEDS ONE", 11.2]
+    - [11.40, B, 17.21, 20.63]
+  music: [[0, f, 72.0, 75.70, 0.03], [7.05, a, 101.10, 109.9, 0.35]]
+  sfx: [[0, cheer_long], [0, engine_long]]
+
+v3_cosa_puo_andare_storto:
+  tests: "The shortest: one gag, about 11 s, seen from behind; it can be watched to the end without noticing"
+  duration: 11.3
+  segs: [[0, m_ufo, 7.05, 0.5], [1.8, m_ufo, 7.95, 1], [4.25, k_empty, 22.95, 1]]
+  title: [[0, 1.25, "WHAT COULD|GO WRONG?"]]
+  flag: [[4.7, 6.0, seat, NOBODY, white], [6.0, 7.1, seat, "YOUR SEAT", cyan]]
+  cta: 7.50
+  lines:
+    - [0.05, C, 12.18, 14.45, null, null, 1.05]
+    - [3.05, C, 16.78, 18.24, "OKAY.|NOT THAT.", 4.55]
+    - [4.95, C, 20.30, 22.29, "WE'RE ONE|DRIVER SHORT", 7.2]
+    - [7.55, B, 17.21, 20.63]
+  music: [[0, a, 57.0, 59.88, 0.05], [4.25, a, 101.10, 108.2, 0.35]]
+  sfx: [[0, engine_mid], [1.45, theremin]]
+
+v4_quel_amico:
+  tests: "Made to be sent: it is about a friend of yours, and asks for it out loud"
+  duration: 10.85
+  segs: [[0, m_shark, 3.25, 0.5], [1.4, m_shark, 3.95, 1], [3.62, k_empty, 22.86, 1]]
+  title: [[0, 2.42, "THAT FRIEND|WHO NEVER|LOOKS BACK"]]
+  flag: [[0, 2.46, "kart:3", "YOUR FRIEND", yellow], [5.3, 7.0, seat, "FREE SEAT", cyan]]
+  send: [[2.75, 5.2, "SEND IT TO THEM.|THEY KNOW WHY."]]
+  cta: 7.35
+  lines:
+    - [0.05, C, 24.26, 26.78, null, null, 1.04]
+    - [3.30, C, 28.39, 29.49]
+    - [5.35, C, 31.05, 31.81, "THEIR SEAT|IS FREE NOW", 6.9]
+    - [7.40, B, 17.21, 20.63]
+  music: [[0, a, 51.0, 53.55, 0.03], [3.62, a, 101.10, 108.9, 0.35]]
+  sfx: [[0, engine_mid], [0.35, jaws]]
+
+v5_venerdi:
+  tests: "A meme everybody has lived, with labels on the pictures; karts are only the stage"
+  duration: 11.0
+  segs: [[0, m_friday, 0, 1], [5.25, k_empty, 24.20, 1]]
+  title: [[0, 1.95, "FRIDAY|5:59 PM"]]
+  flag: [[0, 3.50, "kart:1", "ME", red], [2.0, 5.25, giant, "ONE LAST EMAIL", white]]
+  send: [[8.7, 11.0, "SEND THIS TO THE ONE|WHO WRITES THAT EMAIL"]]
+  cta: 7.25
+  lines:
+    - [0.03, D, 0.0, 2.47, null, null, 1.18]
+    - [2.15, D, 3.50, 4.85, "ONE QUICK THING|BEFORE YOU GO!", 3.5]
+    - [5.40, D, 5.80, 6.90, "YOU NEED A|BETTER HOBBY", 7.1]
+    - [7.35, B, 17.21, 20.63]
+  music: [[0, f, 6.0, 9.55, 0.03], [5.25, a, 101.10, 108.3, 0.35]]
+  sfx: [[0, engine_mid], [1.3, rumble], [3.55, squash]]
+
+v6_cercasi_pilota:
+  tests: "The invitation is the joke: a serious job advert, and what happened to the last four"
+  duration: 18.6
+  segs: [[0, k_empty, 23.00, 1], [2.85, k_pick, 0.30, 1], [5.45, k_red, 4.85, 1], [6.95, k_blue, 8.15, 1], [8.60, k_yellow, 12.30, 1], [10.10, k_green, 16.95, 1], [12.00, k_empty, 23.10, 1]]
+  title: [[0, 2.85, "WANTED|KART DRIVER"], [2.95, 5.45, "THE LAST 4|HAD PROBLEMS"], [12.1, 14.5, "EXPERIENCE|NOT NEEDED"]]
+  names: [2.95, 5.45]
+  plate_y: 420
+  plate: [[5.55, 6.95, "DRIVER 1:", "EATEN", red], [7.05, 8.60, "DRIVER 2:", "ABDUCTED", blue], [9.35, 10.10, "DRIVER 3:", "FLATTENED", yellow], [10.75, 12.0, "DRIVER 4:", "SO CLOSE", green]]
+  cta: 14.95
+  lines:
+    - [0.05, D, 7.60, 10.15]
+    - [2.90, D, 10.80, 14.15, null, null, 1.32]
+    - [5.60, D, 14.80, 15.85]
+    - [7.05, D, 16.50, 18.05]
+    - [8.75, D, 18.70, 19.80]
+    - [10.70, D, 20.30, 21.70]
+    - [12.25, D, 22.50, 24.75]
+    - [15.05, B, 17.21, 20.63]
+  music: [[0, f, 45.0, 60.0, 0.4], [14.95, a, 101.10, 104.9, 0.35]]
+  sfx: []
+
+v7_vince_senza_pilota:
+  tests: "Starts from the end: an empty kart has just won, and you stay to find out how"
+  duration: 17.6
+  segs: [[0, k_green, 20.15, 1], [2.55, k_empty, 23.00, 1], [4.10, k_pick, 0.60, 1], [5.70, m_bite, 1.05, 1], [7.35, k_blue, 8.15, 1], [9.00, k_yellow, 12.30, 1], [10.50, k_green, 16.95, 1], [12.35, k_empty, 24.45, 1]]
+  title: [[0, 4.10, "IT WON WITH|NO DRIVER"], [4.20, 5.70, "HOW?"]]
+  plate_y: 420
+  plate: [[6.45, 7.35, "RED GOT", "EATEN", red], [7.45, 9.00, "BLUE GOT", "ABDUCTED", blue], [9.75, 10.50, "YELLOW GOT", "FLATTENED", yellow], [11.10, 12.35, "GREEN WAS", "SO CLOSE", green]]
+  flag: [[1.2, 2.55, "kart:5", NOBODY, white], [12.5, 13.9, seat, "YOUR SEAT", cyan]]
+  cta: 14.05
+  lines:
+    - [0.05, E, 0.0, 4.50, null, null, 1.12]
+    - [4.15, E, 5.65, 7.20, null, null, 1.05]
+    - [6.05, D, 14.80, 15.85]
+    - [7.45, D, 16.50, 18.05]
+    - [9.15, D, 18.70, 19.80]
+    - [11.05, D, 20.30, 21.70]
+    - [12.70, B, 14.98, 16.07, "SO IT|NEEDS ONE", 13.95]
+    - [14.15, B, 17.21, 20.63]
+  music: [[0, a, 101.10, 105.2, 0.05], [4.10, a, 117.24, 124.11, 0.03], [12.35, a, 101.10, 106.6, 0.35]]
+  sfx: []
+
+v8_quattro_modi:
+  tests: "Another shape: four accidents at once in four boxes, and everybody gets a number to send"
+  duration: 12.2
+  segs: [[0, grid, 0, 1], [7.00, k_empty, 24.30, 1]]
+  grid: [[m_shark, 4.05, 5.15, "1", EATEN], [m_ufo, 7.75, 9.05, "2", ABDUCTED], [m_friday, 1.55, 3.55, "3", FLATTENED], [k_green, 14.70, 17.42, "4", "SO CLOSE"]]
+  title: [[0, 4.6, "WHICH ONE|IS YOU?"]]
+  send: [[4.75, 7.0, "SEND YOUR FRIEND|THEIR NUMBER"]]
+  cta: 8.55
+  lines:
+    - [0.03, E, 8.20, 11.0]
+    - [4.80, E, 12.50, 13.80]
+    - [7.10, E, 25.70, 26.60, "YOU'D LAST|LONGER?", 8.45]
+    - [8.65, B, 17.21, 20.63]
+  music: [[0, a, 132.0, 139.0, 0.1], [7.00, a, 101.10, 106.3, 0.35]]
+  sfx: [[0, engine_mid], [1.10, chomp], [1.30, pop], [2.0, squash], [2.72, anvil], [4.60, chomp], [5.50, squash], [6.22, anvil]]
+
+v9_quanti_kart:
+  tests: "A challenge to the eye: the fifth kart was always there, so you play it again to check"
+  duration: 18.8
+  segs: [[0, k_pick, 0.10, 1], [2.35, k_red, 4.55, 1], [4.05, k_blue, 8.00, 1], [5.45, k_yellow, 12.20, 1], [6.75, k_green, 16.90, 1], [8.30, k_pick, 0.45, 0], [9.15, k_red, 3.55, 0], [9.95, k_blue, 7.35, 0], [10.70, k_yellow, 13.75, 0], [11.45, k_green, 20.55, 1], [13.20, k_empty, 24.35, 1]]
+  title: [[0, 2.35, "HOW MANY|KARTS?"], [6.95, 8.25, "FOUR?"], [8.35, 11.45, "LOOK AGAIN"], [11.55, 13.2, "FIVE!"]]
+  ring: [[8.45, 9.15], [9.25, 9.95], [10.05, 10.70], [10.80, 11.45], [11.45, 12.4]]
+  flag: [[13.4, 14.9, seat, "NOBODY IN IT", white]]
+  cta: 15.10
+  lines:
+    - [0.03, E, 15.35, 17.45]
+    - [7.00, E, 18.55, 20.50]
+    - [9.80, E, 22.30, 24.40]
+    - [13.55, B, 14.98, 16.07, "SO IT|NEEDS ONE", 15.0]
+    - [15.20, B, 17.21, 20.63]
+  music: [[0, a, 117.24, 124.51, 0.03], [8.30, a, 60.0, 63.15, 0.05], [11.45, a, 101.10, 108.4, 0.35]]
+  sfx: [[8.45, tick], [9.25, tick], [10.05, tick], [10.80, tick]]

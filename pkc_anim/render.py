@@ -325,7 +325,7 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--frames", default=None, help="global frame range a:b (inclusive a, exclusive b)")
-    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear", "race1_part2", "race2_open", "race2_pick"))
+    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear", "race1_part2", "race2_open", "race2_pick", "race2_more"))
     ap.add_argument("--near", type=int, default=0, help="race1_clear: skip positions with a rendered one this near (twelfths of a frame)")
     ap.add_argument("--threads", type=int, default=0, help="Cycles threads (several processes at once: 1 each)")
     a = ap.parse_args()
@@ -347,9 +347,12 @@ def main():
         every, get, sub = list(F.PLANS), F.plan, "race2_open/"
         stage = Stage(a.samples, F.DRIVERS, F.PROPS)
         chevron_livery(stage.roots[F.MINE], F.CFG["livery"]["lineColor"], "#F4F4F0")
-    elif a.reel == "race2_pick":
-        from pkc_anim import race2_pick as F
-        every, get, sub = list(F.PLANS), F.plan, "race2_pick/"
+    elif a.reel in ("race2_pick", "race2_more"):
+        if a.reel == "race2_pick":
+            from pkc_anim import race2_pick as F
+        else:
+            from pkc_anim import race2_more as F
+        every, get, sub = list(F.PLANS), F.plan, a.reel + "/"
         stage = Stage(a.samples, F.DRIVERS, F.PROPS)
         from pkc_render.kart_factory import round_steering_wheel
         round_steering_wheel(stage.roots[F.WHITE])      # nobody's hands are on it
