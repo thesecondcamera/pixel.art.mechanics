@@ -132,6 +132,8 @@ class Stage:
                         cache[key] = ground_pose(self.sc, *key)
                     except (ZeroDivisionError, TypeError):    # off the mesh: keep the track height
                         cache[key] = (rows[i, 2], 0.0, 0.0)
+                    if abs(cache[key][0] - rows[i, 2]) > 2.0:       # under a gantry the ray stops on its roof
+                        cache[key] = (rows[i, 2], 0.0, 0.0)
                 g[i] = cache[key]
             if vis.sum() > 4 and len(plan.frames) > 1 and len(cache) > 4:
                 dt = float(plan.frames[1] - plan.frames[0]) / S.FPS
@@ -173,6 +175,8 @@ class Stage:
             if not o.hide_render:
                 x, y, z, rx, ry, rz, sc_ = v[i][:7]
                 o.location = (x, y, z); o.rotation_euler = (rx, ry, rz); o.scale = (sc_,) * 3
+                if name in P.get("object_scale", {}):                                # squash and stretch of a prop
+                    o.scale = tuple(sc_ * float(k) for k in P["object_scale"][name][i])
         for name, e in P.get("lights", {}).items():
             bpy.data.objects[name].data.energy = float(e[i])
         if plan.scene == "void":
@@ -321,7 +325,7 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--frames", default=None, help="global frame range a:b (inclusive a, exclusive b)")
-    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear"))
+    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear", "race1_part2", "race2_open", "race2_pick"))
     ap.add_argument("--near", type=int, default=0, help="race1_clear: skip positions with a rendered one this near (twelfths of a frame)")
     ap.add_argument("--threads", type=int, default=0, help="Cycles threads (several processes at once: 1 each)")
     a = ap.parse_args()
@@ -333,6 +337,22 @@ def main():
         from pkc_anim import race1 as F
         every, get, sub = list(F.PLANS), F.plan, "race1/"
         stage = Stage(a.samples, F.DRIVERS, F.PROPS)
+    elif a.reel == "race1_part2":
+        from pkc_anim import race1_part2 as F
+        every, get, sub = list(F.PLANS), F.plan, "race1_part2/"
+        stage = Stage(a.samples, F.DRIVERS, F.PROPS)
+    elif a.reel == "race2_open":
+        from pkc_anim import race2_open as F
+        from pkc_render.kart_factory import chevron_livery
+        every, get, sub = list(F.PLANS), F.plan, "race2_open/"
+        stage = Stage(a.samples, F.DRIVERS, F.PROPS)
+        chevron_livery(stage.roots[F.MINE], F.CFG["livery"]["lineColor"], "#F4F4F0")
+    elif a.reel == "race2_pick":
+        from pkc_anim import race2_pick as F
+        every, get, sub = list(F.PLANS), F.plan, "race2_pick/"
+        stage = Stage(a.samples, F.DRIVERS, F.PROPS)
+        from pkc_render.kart_factory import round_steering_wheel
+        round_steering_wheel(stage.roots[F.WHITE])      # nobody's hands are on it
     elif a.reel == "race1_clear":                      # the same shots at the positions the slower cut needs
         from pkc_anim import race1_clear as F
         every, sub = list(F.PLANS), "race1/"

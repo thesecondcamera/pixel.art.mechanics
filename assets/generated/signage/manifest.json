@@ -144,7 +144,7 @@
    1024,
    128
   ],
-  "design": "strip 'COMMENT YOUR COLOR'"
+  "design": "strip 'COMMENT KART'"
  },
  "logosint2": {
   "size": [
@@ -305,7 +305,7 @@
    1024,
    256
   ],
-  "design": "board COMMENT YOUR COLOR"
+  "design": "board COMMENT KART"
  },
  "logodigi": {
   "size": [
@@ -487,7 +487,7 @@
    1024,
    256
   ],
-  "design": "board COMMENT YOUR COLOR"
+  "design": "board COMMENT KART"
  },
  "logofina": {
   "size": [
@@ -641,7 +641,7 @@
    2048,
    256
   ],
-  "design": "strip 'COMMENT YOUR COLOR'"
+  "design": "strip 'COMMENT KART'"
  },
  "logocitro": {
   "size": [

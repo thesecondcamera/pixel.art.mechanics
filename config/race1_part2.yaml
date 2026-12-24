@@ -1,0 +1,170 @@
+# Reel "Race 1, part 2": 15 karts start, 12 go out, a duel, a photo finish. Times in seconds from the first frame.
+# Drivers are referred to by kart number only: usernames and spoken nicknames live in data/local/ (git-ignored).
+fps: 60
+duration: 68.9
+roster: data/local/roster_race1.json
+nicknames: data/local/nicknames_race1_part2.yaml
+friend: data/local/boost_race1_part2.yaml       # who commented the winner's code
+
+voice:
+  engine: gemini
+  gemini_voice: Orus
+  take: fl_race1_part2
+  profile: |-
+    AUDIO PROFILE: The live commentator of a retro arcade kart race. A charismatic man with a warm, slightly
+    gravelly voice and a playful swagger, half sports commentator, half stand-up comedian.
+    THE SCENE: The grand finale of a pixel-art kart race at Monza at golden hour. Fifteen karts are left and they are
+    being wiped out in more and more ridiculous ways right in front of him. He is having the best day of his life.
+    DIRECTOR'S NOTES:
+    - Live and spontaneous, reacting to what he sees; never read-aloud. Real breaths, real laughs, wide pitch range.
+    - Lively sports-commentary pace, but every word clear, punchy consonants; the jokes land because he plays them straight.
+    - Drivers' names are shouted loud and clear, like a football commentator naming a goal scorer.
+    - Read every word exactly as written. Accent: General American.
+  # cut: seconds of the group's take that are played, joined (cut by hand: the pauses inside lines are longer than those between)
+  lines:
+    - {id: a1, group: A, text: "Fifteen karts. ONE winner!", note: "Explosive opening, huge energy, no warm-up.", t: 0.03, cut: [[0, 2.18]], caption: "15 KARTS|1 WINNER"}
+    - {id: a2, group: A, text: "And the giant tire wants them ALL!", note: "Alarmed and delighted, quick.", t: 2.25, cut: [[3.87, 5.83]], caption: "THE GIANT TIRE|WANTS THEM ALL"}
+    - {id: a3, group: A, text: "Wait... the SHARK?!", note: "Total disbelief, voice cracking upwards.", t: 4.30, cut: [[7.44, 7.8], [7.96, 8.92]], caption: "WAIT...|THE SHARK?!"}
+    - {id: a4, group: A, text: "{n7}!", note: "Shouting a name, as it happens.", t: 5.72, cut: [[10.3, 10.89]]}
+    - {id: a5, group: A, text: "{n4}!", note: "Shouting a name, as it happens.", t: 6.33, cut: [[12.33, 13.15]]}
+    - {id: a6, group: A, text: "{n2}!", note: "Shouting a name, as it happens.", t: 7.13, cut: [[14.64, 15.31]]}
+    - {id: a7, group: A, text: "Flat tire.", note: "Deadpan, dry, quiet.", t: 7.86, cut: [[16.55, 17.25]]}
+    - {id: b1, group: A, text: "{n5} grabs {n15}...", note: "Rising suspense, quick.", t: 8.62, cut: [[18.67, 20.29]]}
+    - {id: b2, group: A, text: "...and throws them at the ALIENS!", note: "Incredulous shout.", t: 10.30, cut: [[21.55, 23.6]], caption: "THROWS THEM AT|THE ALIENS!"}
+    - {id: b3, group: A, text: "The aliens... throw BACK.", note: "Low, deadpan, ominous.", t: 12.42, cut: [[24.94, 25.89], [26.3, 27.27]], caption: "THE ALIENS|THROW BACK"}
+    - {id: c1, group: B, text: "{n31} hits the nitro!", note: "Excited, fast.", t: 14.75, cut: [[0.0, 1.34]], caption: "HITS|THE NITRO!"}
+    - {id: c2, group: B, text: "The kart goes...", note: "Excited, then a hint of doubt.", t: 16.15, cut: [[2.41, 3.76]], caption: "THE KART GOES..."}
+    - {id: c3, group: B, text: "{n31} stays.", note: "Flat deadpan, small and disappointed.", t: 17.50, cut: [[4.69, 5.94]], caption: "...THE DRIVER|STAYS"}
+    - {id: c4, group: B, text: "{n27}! Behind you!", note: "Urgent shouted warning.", t: 18.80, cut: [[7.27, 8.55]], caption: "BEHIND YOU!"}
+    - {id: d1, group: B, text: "Banana!", note: "Quick warning shout.", t: 21.05, cut: [[9.75, 10.44]], caption: "BANANA!", caption_scale: 3}
+    - {id: d2, group: B, text: "{n12}!", note: "Shouting a name, as it happens.", t: 21.76, cut: [[11.89, 12.47]]}
+    - {id: d3, group: B, text: "{n13}!", note: "Shouting a name, as it happens.", t: 22.35, cut: [[13.47, 14.1]]}
+    - {id: d4, group: B, text: "{n14}!", note: "Shouting a name, as it happens.", t: 23.00, cut: [[15.03, 15.87]]}
+    - {id: d5, group: B, text: "It's... beautiful.", note: "Hushed, moved to tears, like watching ballet.", t: 24.02, cut: [[17.09, 17.58], [18.63, 19.28]], caption: "IT'S...|BEAUTIFUL"}
+    - {id: d6, group: B, text: "Ten out of ten.", note: "Dry, satisfied, like a judge giving a score.", t: 25.75, cut: [[20.68, 21.36]]}
+    - {id: e1, group: B, text: "{n28} and {n1}, flat out!", note: "Fast, thrilled.", t: 26.75, cut: [[22.51, 23.99]], caption: "FLAT OUT!", caption_from: 27.6}
+    - {id: e2, group: B, text: "Remember the anvil?", note: "Casual aside to the viewer, a smile.", t: 28.24, cut: [[25.11, 25.97]], caption: "REMEMBER|THE ANVIL?"}
+    - {id: e3, group: B, text: "They didn't.", note: "Very dry punchline.", t: 29.95, cut: [[26.89, 27.45]], caption: "THEY DIDN'T"}
+    - {id: f1, group: C, text: "Three left! {n23}, {n22}...", note: "Big stakes, thrilled.", t: 30.95, cut: [[0.01, 0.66], [1.21, 1.93], [2.26, 2.95]]}
+    - {id: f2, group: C, text: "...and {n11}. Just driving normally.", note: "Sudden calm, puzzled, deadpan.", t: 33.02, cut: [[3.68, 5.17], [5.47, 6.82]], caption: "JUST DRIVING|NORMALLY", caption_from: 34.3}
+    - {id: g1, group: C, text: "{n22} in front!", note: "Frantic live commentary.", t: 35.90, cut: [[7.92, 8.8]]}
+    - {id: g2, group: C, text: "{n23} in front!", note: "Frantic live commentary, higher.", t: 36.83, cut: [[9.43, 10.28]]}
+    - {id: g3, group: C, text: "{n22} AGAIN!", note: "Frantic live commentary, higher still.", t: 37.73, cut: [[10.79, 11.7]]}
+    - {id: g4, group: C, text: "Last corner! NOTHING between them!", note: "At the top of his lungs.", t: 38.76, cut: [[12.67, 14.3]], caption: "LAST CORNER!"}
+    - {id: h1, group: C, text: "WAIT! {friend} commented {n23}'s code!", note: "Breaking news, breathless.", t: 40.62, cut: [[14.94, 15.29], [15.8, 17.44]]}
+    - {id: h2, group: C, text: "FRIEND BOOST!", note: "Huge arena shout.", t: 42.66, cut: [[18.45, 19.46]]}
+    - {id: h3, group: C, text: "But... where is it?", note: "Confused, quiet, looking around.", t: 44.00, cut: [[20.6, 20.87], [21.15, 22.12]], caption: "BUT...|WHERE IS IT?"}
+    - {id: h4, group: C, text: "Is that... {friend}?!", note: "Looking up, disbelief exploding on the name.", t: 45.40, cut: [[23.75, 24.2], [24.6, 25.38]], caption: "IS THAT...|{friend}?!"}
+    - {id: i1, group: D, text: "Side by side... to the line...", note: "Hushed, epic slow motion, holding his breath.", t: 48.45, cut: [[0.0, 1.02], [1.9, 2.88]], caption: "SIDE BY SIDE...|TO THE LINE..."}
+    - {id: i2, group: D, text: "{n23} WINS!", note: "The loudest, longest, most ecstatic shout of the race.", t: 51.10, cut: [[3.62, 5.8]]}
+    - {id: i3, group: D, text: "By a BUTT!", note: "Bursting out laughing while shouting.", t: 53.40, cut: [[6.47, 7.03], [7.29, 7.9], [8.27, 9.42]]}
+    - {id: m1, group: E, text: "Follow the page...", note: "Friendly and brisk, showing a viewer how it is done.", t: 55.72, cut: [[0.0, 1.00]]}
+    - {id: m2, group: E, text: "Tap the link in bio...", note: "Same flow, brisk.", t: 57.00, cut: [[2.10, 3.38]]}
+    - {id: m3, group: E, text: "And step into the museum!", note: "Inviting, a little grand.", t: 58.66, cut: [[4.70, 6.58]]}
+    - {id: m4, group: E, text: "The winner's name, engraved on the trophy!", note: "Proud, warm, clear.", t: 61.25, cut: [[8.04, 10.52]]}
+    - {id: j2, group: D, text: "And race two opens soon!", note: "Bright, exciting announcement, straight to the viewer.", t: 63.80, cut: [[14.96, 16.55]]}
+    - {id: k1, group: D, text: "And {n11}? Third.", note: "Amused, surprised.", t: 65.55, cut: [[17.11, 17.97], [18.53, 19.08]]}
+    - {id: k2, group: D, text: "Driving normally.", note: "Deadpan final punchline.", t: 67.02, cut: [[19.62, 19.9], [20.25, 21.1]]}
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -6.0
+  # [reel time, track from, track to, fade out]: one run until nobody knows where the boost is; the track's breakdown under
+  # the slow motion, its hit (101.10) on the finish; the track's own last hit (168.90) on the final standings
+  clips: [[0.0, 118.84, 162.95, 0.35], [45.40, 95.44, 107.60, 0.60], [55.60, 13.20, 23.10, 0.40], [65.45, 168.90, 173.0, 0.30]]
+
+events:                       # picture, graphics and sound read the same times
+  bite: 4.24
+  flop: 5.66
+  tyre_card: [5.96, 7.82]
+  grab: 9.45
+  throw: 10.95
+  hit_ufo: 11.62
+  spit: 13.42
+  back: 13.72
+  back_card: [13.92, 14.55]
+  nitro: 15.55
+  rammed: 19.95
+  ghost_card: [20.20, 20.92]
+  slip: [21.78, 22.37, 23.02]
+  tutu: 25.35
+  tutu_card: [25.62, 26.52]
+  clang: 29.20
+  clang2: 29.36
+  anvil_card: [29.66, 30.62]
+  swap: [36.05, 36.95, 37.85]
+  code_pop: 41.10
+  boost: 42.70
+  cut_face: 43.95
+  shade: 44.40
+  land: 46.86
+  cross: 51.05
+  photo: [53.38, 55.55]
+  tour: 55.55                 # the phone: follow, link in bio, the site's link, "visit the museum", the first case
+  tap_follow: 56.45
+  tap_link: 57.55
+  tap_row: 58.30
+  tap_museum: 59.30
+  tap_case: 60.92
+  soon: 63.75
+  standing: 65.45
+
+# [from, to, speed]: the action clock. Freezes (the cards) stop it; only impacts and the finish are slowed
+slow:
+  - [4.24, 4.64, 0.45]
+  - [5.66, 5.96, 0.5]
+  - [11.62, 11.92, 0.5]
+  - [13.72, 13.92, 0.4]
+  - [19.95, 20.20, 0.4]
+  - [25.35, 25.62, 0.4]
+  - [29.20, 29.66, 0.5]
+  - [46.86, 47.50, 0.40]
+  - [49.35, 51.25, 0.13]
+  - [51.25, 51.60, 0.45]
+
+shots:                        # name = plan in pkc_anim/race1_part2.py
+  - {name: p2_tyre,   t0: 0.00,  t1: 8.55,  desc: "The giant tyre is on the pack; the shark bites it; it flies off like a balloon and lands on three karts"}
+  - {name: p2_alien,  t0: 8.55,  t1: 14.70, desc: "Kart 5 throws a kart at the saucer; the saucer throws it back"}
+  - {name: p2_nitro,  t0: 14.70, t1: 18.75, desc: "So much nitro that the kart leaves without its driver"}
+  - {name: p2_ghost,  t0: 18.75, t1: 21.00, desc: "The empty kart finds another one"}
+  - {name: p2_ballet, t0: 21.00, t1: 26.70, desc: "Three karts slip on bananas, dance, and collide"}
+  - {name: p2_anvil,  t0: 26.70, t1: 30.90, desc: "The anvil of part 1 is still there"}
+  - {name: p2_three,  t0: 30.90, t1: 35.85, desc: "Karts 23 and 22 side by side; kart 11 drives normally"}
+  - {name: p2_duel,   t0: 35.85, t1: 38.72, desc: "The lead changes hands on every name"}
+  - {name: p2_corner, t0: 38.72, t1: 40.58, desc: "Both sideways through the last corner"}
+  - {name: p2_code,   t0: 40.58, t1: 45.25, desc: "The friend's comment, FRIEND BOOST, and nothing happens. A shadow grows"}
+  - {name: p2_sky,    t0: 45.25, t1: 46.70, desc: "The friend falls out of the sky"}
+  - {name: p2_land,   t0: 46.70, t1: 48.40, desc: "... and grabs the nose of kart 23"}
+  - {name: p2_line,   t0: 48.40, t1: 51.60, desc: "Slow motion, seen along the finish line: the friend's backside gets there first"}
+  - {name: p2_win,    t0: 51.60, t1: 53.40, desc: "Confetti; the photo finish after it is a still of p2_line"}
+  - {name: p2_museum, t0: 63.73, t1: 65.47, desc: "After the phone (pkc_trailer/phone_tour.py): the trophy with the winner's name; race 2; standings"}
+
+cards:                        # freeze-frame cards: rows [kart, when the name comes in], joke and when, until when, prop classes lit
+  tyre_card:  {rows: [[7, 5.96], [4, 6.33], [2, 7.13]], line: "FLAT TIRE", joke: 7.86, to: 8.55, props: [24]}
+  back_card:  {rows: [[5, 13.92], [15, 14.02]], line: "RETURN TO SENDER", joke: 14.20, to: 14.70, props: []}
+  ghost_card: {rows: [[31, 20.20], [27, 20.30]], line: "FORGOT SOMETHING?", joke: 20.48, to: 21.00, props: []}
+  tutu_card:  {rows: [[12, 25.62], [13, 25.69], [14, 25.76]], line: "10 / 10 / 10", joke: 25.85, to: 26.70, props: []}
+  anvil_card: {rows: [[28, 29.66], [1, 29.78]], line: "STILL THERE", joke: 30.05, to: 30.90, props: [24]}
+
+heroes:                       # whose big plate is up; 0 is the friend
+  - {t0: 8.55,  t1: 9.45,  karts: [5, 15]}
+  - {t0: 9.45,  t1: 11.6,  karts: [15]}
+  - {t0: 12.4,  t1: 13.92, karts: [5]}
+  - {t0: 14.70, t1: 16.3,  karts: [31]}
+  - {t0: 17.3,  t1: 18.75, karts: [31]}
+  - {t0: 18.75, t1: 20.20, karts: [27]}
+  - {t0: 21.00, t1: 22.2,  karts: [12]}
+  - {t0: 22.2,  t1: 22.95, karts: [13]}
+  - {t0: 22.95, t1: 23.9,  karts: [14]}
+  - {t0: 26.70, t1: 29.2,  karts: [28, 1]}
+  - {t0: 30.90, t1: 32.6,  karts: [23, 22]}
+  - {t0: 33.4,  t1: 35.85, karts: [11]}
+  - {t0: 35.85, t1: 40.58, karts: [23, 22]}
+  - {t0: 40.58, t1: 42.66, karts: [23]}
+  - {t0: 43.95, t1: 45.25, karts: [23]}
+  - {t0: 45.6,  t1: 48.40, karts: [0]}
+  - {t0: 48.40, t1: 49.6,  karts: [23, 22]}
+
+out_at: {7: 5.66, 4: 5.66, 2: 5.66, 15: 13.72, 5: 13.72, 31: 17.5, 27: 19.95, 12: 25.35, 13: 25.35, 14: 25.35, 28: 29.20, 1: 29.36}
+site: "PIXELARTMECHANICS.NETLIFY.APP"
+tour: data/local/web/film     # written by pkc_trailer/film_site.cjs

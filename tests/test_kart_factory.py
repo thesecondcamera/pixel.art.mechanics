@@ -66,10 +66,13 @@ def test_wheels_roll_forward(scene):
 def test_steering_keeps_column_tilt(scene):
     sc, (a, *_) = scene
     st = bpy.data.objects["KART.101.steer"]
+    axis = Vector(kf.template_info()["steer_axis"])
+    face = lambda: st.rotation_quaternion @ Vector((0, 0, 1))                 # noqa: E731  (the wheel's own axis: mesh Z)
+    kf.pose_wheels(a, 0.0); straight = st.rotation_quaternion.copy()
+    assert face().dot(axis.normalized()) == pytest.approx(1.0, abs=1e-3)      # square to the tilted column...
     kf.pose_wheels(a, 0.0, steer=math.radians(10))
-    angle, *axis = st.rotation_axis_angle
-    assert st.rotation_mode == "AXIS_ANGLE" and abs(angle) == pytest.approx(math.radians(60))
-    assert axis == pytest.approx(kf.template_info()["steer_axis"])            # turns about the tilted column
+    assert face().dot(axis.normalized()) == pytest.approx(1.0, abs=1e-3)      # ...and still so when it turns
+    assert straight.rotation_difference(st.rotation_quaternion).angle == pytest.approx(math.radians(60), abs=1e-3)
     assert bpy.data.objects["KART.101.wheel_FL"].rotation_euler.z == pytest.approx(math.radians(10))
     assert bpy.data.objects["KART.101.wheel_RL"].rotation_euler.z == 0
 
@@ -85,3 +88,13 @@ def test_tag_anchor_above_everything(scene):
     top = max((o.matrix_world @ Vector(c)).z for o in bpy.data.objects
               if o.name.startswith("KART.101.") and o.type == "MESH" for c in o.bound_box)
     assert bpy.data.objects["KART.101.tag_anchor"].matrix_world.translation.z > top
+
+
+def test_round_wheel_faces_the_seat_and_belongs_to_one_kart(scene):
+    sc, (a, b, *_) = scene
+    old = bpy.data.objects[f"{b.name}.steer"].data
+    kf.round_steering_wheel(a)
+    st = bpy.data.objects[f"{a.name}.steer"]
+    v = [x.co for x in st.data.vertices]
+    assert max(math.hypot(c.x, c.y) for c in v) == pytest.approx(0.167, abs=0.002) and max(c.z for c in v) > -min(c.z for c in v)
+    assert st.data is not old and bpy.data.objects[f"{b.name}.steer"].data is old

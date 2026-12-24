@@ -1,0 +1,146 @@
+# Reel "Race 2: entries open": the new rules, the website, the entry word. Times in seconds from the first frame.
+# No participant is named: every kart belongs to somebody the viewer knows ("your-boss"). No spoiler of race 1 either.
+fps: 60
+duration: 50.6
+
+# what the filmed kart looks like once restyled in the garage (values of the website)
+livery: {base: "#FF5FB2", line: chevron, lineColor: "#1A1A22", glow: "#10F0F0"}
+
+drivers:            # number: [name on the kart, colour]
+  1: [your-boss, blue]
+  2: [your-ex, red]
+  3: [your-bestie, yellow]
+  4: [your-name, white]         # as it is given
+  5: [your-name, pink]          # after the garage
+  6: [your-cousin, orange]
+  7: [your-barber, green]
+  8: [your-rival, purple]
+  9: [your-crush, pink]
+  10: [your-teacher, silver]
+  11: [your-neighbor, cyan]
+  12: [your-dentist, white]
+  13: [your-landlord, gold]
+  14: [your-gym-bro, red]
+  15: [your-roommate, green]
+  16: [your-coach, black]
+  17: [your-grandma, purple]
+  18: [your-brother, blue]
+  19: [your-sister, orange]
+  20: [your-it-guy, silver]
+  21: [your-plumber, gold]
+  22: [your-manager, cyan]
+
+events:
+  bang1: 1.75             # wheel to wheel in the drift
+  bang2: 2.30
+  takeoff: 2.62           # a kart jumps over the camera
+  touch: 3.78
+  open: 9.98               # the boxes of the grid light up
+  phone: 12.15
+  tap_follow: 12.58
+  tap_field: 13.02
+  type: 13.22
+  tap_post: 14.02
+  reply: 14.46
+  phone_out: 15.35
+  kart_drop: 15.58
+  kart_land: 16.10
+  dm: 17.80
+  dm_msg: 18.02
+  profile: 19.75
+  tap_link: 20.22
+  tap_row: 20.72
+  tap_garage: 21.52
+  tap_user: 22.02
+  tap_pin: 22.62
+  tap_get: 23.32
+  tap_paint: 24.80
+  tap_lines: 25.22
+  tap_chevron: 25.65
+  tap_lights: 26.12
+  tap_neon: 26.58
+  tap_save: 27.38
+  web_out: 27.85
+  ticket: 30.75
+  bubble: 32.15
+  boost: 34.45
+  bubble2: 38.22
+  kart2_drop: 39.22
+  kart2_land: 39.64
+  museum: 41.35
+  tap_case: 42.55
+  final: 45.15
+  click9: 47.35
+  look: 48.65
+
+# action time = output time + clock0, except in these windows: [from, to, speed], slow only at the instant of an impact
+clock0: -2.008
+slow:
+  - [34.45, 34.65, 0.4]
+  - [39.64, 39.80, 0.5]
+
+shots:
+  - {name: o_charge, t0: 0.00,  t1: 1.40,  desc: "Head-on, a hand above the tarmac: the pack storms past on both sides"}
+  - {name: o_drift,  t0: 1.40,  t1: 2.85,  desc: "Two karts sideways through the corner, wheel to wheel"}
+  - {name: o_leap,   t0: 2.85,  t1: 4.50,  desc: "A kart jumps over the camera, lands ahead and fires its nitro"}
+  - {name: o_open,   t0: 9.30,  t1: 12.15, desc: "The empty grid lights up, box by box"}
+  - {name: o_drop,   t0: 15.35, t1: 17.80, desc: "The kart falls into its box"}
+  - {name: o_live,   t0: 27.85, t1: 30.65, desc: "The restyled kart, on the track"}
+  - {name: o_code,   t0: 30.65, t1: 36.45, desc: "Friend code, the friend's comment, the boost through the pack"}
+  - {name: o_again,  t0: 36.45, t1: 41.35, desc: "A driver of race 1 without a kart comments KART again"}
+  - {name: o_final,  t0: 45.15, t1: 50.60, desc: "Everybody is on the grid. One box is empty"}
+
+# what happened in race 1: [from, word on screen, [race 1's shot, from, to] ...], frames of `render.py --reel race1`
+nods:
+  - [4.50, "SHARKS!", [r1_shark, 48.95, 49.35], [r1_shark, 49.98, 50.28]]
+  - [5.20, "ALIENS!", [r1_ufo, 44.95, 45.68]]
+  - [5.93, "GIANT|WHEELS!", [r1_tyre, 32.95, 34.02]]
+  - [7.00, "MECHANICAL|ARMS!", [r1_arm, 23.45, 24.45]]
+  - [8.00, "EXPLOSIONS!", [r1_dive, 2.44, 2.86], [r1_strike, 10.15, 10.51]]
+  - [8.78, "AND MORE!", [r1_anvil, 29.32, 29.69], [r1_anvil, 30.10, 30.23]]
+
+voice:              # takes: cache/vo_gemini/Orus/fl_race2_open/take_<group>.wav; cut = seconds kept of the take
+  engine: gemini
+  gemini_voice: Orus
+  take: fl_race2_open
+  lines:
+    - {id: n1, group: G1, t: 0.08, cut: [[0.0, 2.69]], text: "This is the weirdest race in the world..."}
+    - {id: n2, group: G1, t: 2.96, cut: [[2.87, 4.40]], text: "...but you will LOVE it!"}
+    - {id: s1, group: H1, t: 4.55, cut: [[0.0, 0.74]], tempo: 1.1, text: "Sharks!"}
+    - {id: s2, group: H1, t: 5.25, cut: [[2.55, 3.39]], tempo: 1.15, text: "Aliens!"}
+    - {id: s3, group: H1, t: 5.98, cut: [[4.73, 5.96]], tempo: 1.15, text: "Giant wheels!"}
+    - {id: s4, group: H1, t: 7.05, cut: [[7.06, 8.15]], tempo: 1.12, text: "Mechanical arms!"}
+    - {id: s5, group: H1, t: 8.03, cut: [[9.43, 10.84]], tempo: 1.1, text: "Explosions!"}
+    - {id: a5, group: A, t: 9.66,  cut: [[7.25, 7.45], [7.58, 8.72], [8.95, 9.60]], text: "Race two is OPEN!"}
+    - {id: k1, group: I1, t: 11.92, cut: [[0.18, 3.87]], text: "Comment the word kart down below to get your own, and race in a few days!", caption: "COMMENT \"KART\"|DOWN BELOW", until: 14.4, y: 460}
+    - {id: b2, group: B, t: 16.40, cut: [[2.81, 3.52]], text: "That's your kart.", caption: "THAT'S|YOUR KART"}
+    - {id: b3, group: B, t: 17.90, cut: [[5.38, 6.12], [6.71, 7.25]], text: "Check your DMs. There's your PIN.", caption: "CHECK YOUR DMS"}
+    - {id: b4, group: B, t: 19.88, cut: [[8.86, 9.51], [9.71, 10.43]], text: "Link in bio. Open your garage.", caption: "LINK IN BIO", until: 20.72}
+    - {id: b5, group: B, t: 21.94, cut: [[12.01, 12.54]], text: "Username."}
+    - {id: b7, group: B, t: 22.64, cut: [[13.26, 13.50]], text: "PIN."}
+    - {id: b6, group: B, t: 23.52, cut: [[15.18, 16.28]], text: "Now make it YOURS!"}
+    - {id: c1, group: C, t: 24.74, cut: [[0.0, 0.35]], text: "Paint."}
+    - {id: c2, group: C, t: 25.26, cut: [[1.49, 2.10]], text: "Lines."}
+    - {id: c3, group: C, t: 26.10, cut: [[3.27, 3.88]], text: "Lights."}
+    - {id: c4, group: F, t: 28.02, cut: [[0.0, 1.62], [1.75, 2.57]], text: "This account is yours for every race.", caption: "ONE ACCOUNT|FOR EVERY RACE"}
+    - {id: c5, group: C, t: 30.82, cut: [[7.91, 8.93]], text: "You also get a friend code.", caption: "YOU ALSO GET|A FRIEND CODE"}
+    - {id: c6, group: C, t: 31.96, cut: [[9.71, 11.55]], text: "A friend comments it under a race...", caption: "A FRIEND|COMMENTS IT", until: 34.45}
+    - {id: c7, group: C, t: 33.84, cut: [[12.14, 12.72], [12.86, 13.31]], text: "...and you get THIS!"}
+    - {id: d1, group: D, t: 36.58, cut: [[0.0, 2.63]], text: "Already raced? Comment KART again!", caption: "ALREADY RACED?|COMMENT KART AGAIN", caption_scale: 2}
+    - {id: d2, group: D, t: 39.86, cut: [[3.52, 3.98], [4.29, 4.75]], text: "Same PIN. Same code.", caption: "SAME PIN|SAME CODE", caption_scale: 3}
+    - {id: d3, group: D, t: 41.55, cut: [[5.59, 7.80], [8.24, 8.95]], text: "Win, and your name stays in the museum. Forever.", caption: "WIN: YOUR NAME|STAYS HERE FOREVER", y: 330}
+    - {id: d4, group: J1, t: 45.45, cut: [[0.0, 0.79], [1.11, 2.70]], text: "Race two. Comment the word kart!"}
+    - {id: d5, group: F, t: 48.52, cut: [[10.76, 11.07], [11.86, 12.47]], text: "So... who are you bringing?", caption: "WHO ARE YOU|BRINGING?", caption_scale: 2}
+captions:            # words of a line that is still being said after the cut: [from, to, text]
+  - [15.40, 16.38, "RACE IN|A FEW DAYS"]
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -6.0
+  # [reel time, track from, track to, fade out]: the run; the breakdown under the museum, its hit (101.10) on the full grid; the last hit
+  clips: [[0.0, 117.24, 158.75, 0.35], [41.35, 97.30, 106.10, 0.50]]
+
+heroes:             # name plates over the karts
+  - {t0: 27.95, t1: 30.65, karts: [5]}
+site: "PIXELARTMECHANICS.NETLIFY.APP"
+film: data/local/web/race2    # written by pkc_trailer/film_race2.cjs

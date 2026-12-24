@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- Two phone pages of the reel "Race 2: entries open", 360 px wide: body.reel = this reel with its comments, body.dm = the
+     direct message with the PIN. Further classes are the states; filmed by film_race2.cjs. Every name and number is invented. -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>
+@font-face{font-family:R;src:url(../data/local/web/RedHatText.woff2);font-weight:300 700}
+*{box-sizing:border-box;margin:0}body{width:360px;height:100vh;overflow:hidden;background:#0c1014;color:#f5f6f8;font:400 16px/21px R,"Noto Color Emoji",sans-serif;position:relative}
+b{font-weight:680}.av{border-radius:50%;background:#05070f;flex:none;display:block;object-fit:cover}.ring{padding:2px;background:conic-gradient(from 200deg,#ffd93b,#ff7a3b,#ff2f8e,#b13bff,#ffd93b)}
+.p{display:none}.reel .pr,.dm .pd{display:block}
+.vid{height:166px;overflow:hidden;position:relative}.vid>img{width:360px;margin-top:-190px;image-rendering:pixelated;display:block}.vid:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#0000,#000b)}
+.who{position:absolute;z-index:1;left:14px;bottom:26px;display:flex;align-items:center;gap:10px;font-size:17px}.fo{border:1.5px solid #fff;border-radius:9px;padding:6px 14px;font-weight:680;font-size:16px;margin-left:4px}.followed .fo{background:#fff3;border-color:#fff6}.fo u{text-decoration:none}.fo u+u,.followed .fo u:first-child{display:none}.followed .fo u+u{display:inline}
+.sheet{position:absolute;left:0;right:0;top:152px;bottom:0;background:#1d2329;border-radius:18px 18px 0 0;padding:8px 16px}.sheet:before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:#5a626a;margin:0 auto 8px}h3{text-align:center;font-size:16px;margin-bottom:10px}
+.c{display:flex;gap:11px;margin-bottom:12px}.c small{color:#9aa1a9;font-size:14px}.c .k{font-size:26px;line-height:30px;font-weight:700}.c.r{margin-left:40px}.mine,.r{display:none!important}.posted .mine,.replied .mine,.replied .r{display:flex!important}.posted .none,.replied .none{display:none}.none{color:#9aa1a9;text-align:center;padding:10px 0 20px}
+.f{position:absolute;left:12px;right:12px;top:142px;height:52px;border:2px solid #4a525a;border-radius:26px;display:flex;align-items:center;padding:0 7px 0 18px;color:#9aa1a9;font-size:17px}.typing .f{border-color:#10f0f0}.f span{flex:1}.typing .f span{color:#fff;font-weight:700;font-size:25px}.f i{display:none;font-style:normal;background:#4a5df9;color:#fff;border-radius:19px;padding:8px 18px;font-weight:680}.typing .f i{display:block}
+.posted .f,.replied .f{display:none}.posted .sheet,.replied .sheet{top:96px}.posted .who,.replied .who{display:none}
+.h{display:flex;align-items:center;gap:12px;height:64px;padding:0 14px;border-bottom:1px solid #232a30;font-size:17px}.h small{display:block;color:#9aa1a9;font-size:13px;line-height:15px}
+.m{position:absolute;left:14px;top:80px;width:300px;background:#272d33;border-radius:22px 22px 22px 6px;padding:15px 18px;font-size:17px;line-height:23px;display:none}.m b.n{font-size:24px;line-height:30px;font-family:monospace;letter-spacing:1px;color:#ffd93b}.m dl{margin:10px 0 0;display:grid;grid-template-columns:1fr;gap:8px}.m dt{color:#aab1b9;font-size:14px;line-height:16px}.m dd{margin:0;font-weight:680;font-size:20px}
+.sent .m{display:block}.dots{position:absolute;left:14px;top:80px;background:#272d33;border-radius:22px;padding:16px 20px;display:flex;gap:7px}.dots u{width:9px;height:9px;border-radius:50%;background:#aab1b9}.sent .dots{display:none}
+</style><body class="reel">
+<div class="p pr"><div class="vid"><img src="../data/local/web/reel.png"><div class="who"><img class="av ring" width="38" height="38" src="../data/local/web/logo.png"><b>pixel.art.mechanics</b><span class="fo" id="follow"><u>Follow</u><u>Following</u></span></div></div>
+<div class="sheet"><h3>Comments</h3><div class="none">Race 2 starts here.</div>
+<div class="c mine"><span class="av" style="width:36px;height:36px;background:#10f0f0"></span><div><b>your-name</b> <small>now</small><div class="k">KART</div></div></div>
+<div class="c r"><img class="av" width="32" height="32" src="../data/local/web/logo.png"><div><b>pixel.art.mechanics</b><div>🏁 @your-name <b>kart #004 is yours for Race 2!</b> Your PIN is coming by DM.</div></div></div>
+<div class="f" id="field"><span id="txt">Add a comment...</span><i id="post">Post</i></div></div></div>
+<div class="p pd"><div class="h"><img class="av ring" width="42" height="42" src="../data/local/web/logo.png"><div><b>pixel.art.mechanics</b><small>Active now</small></div></div>
+<div class="dots"><u></u><u></u><u></u></div>
+<div class="m">Hi @your-name! 🏁<br>Your kart now has its own garage.<dl><div><dt>Username</dt><dd>your-name</dd></div><div id="pin"><dt>PIN</dt><dd><b class="n">480 215</b></dd></div><div><dt>Friend code</dt><dd>PKC-••••••</dd></div></dl></div></div>
+</body></html>

@@ -43,11 +43,11 @@ SLOGANS = [
     ("RECRUITMENT", "KING", B["violet"], B["gold"], B["cream"]),
     ("THE PADDOCK", "IS GROWING", B["navy"], B["cyan"], B["orange"]),
     ("YOUR TEAM IS", "GETTING BIGGER", B["ink"], B["orange"], B["cyan"]),
-    ("COMMENT", "YOUR COLOR", B["navy"], B["cream"], B["pink"]),
+    ("COMMENT", "KART", B["navy"], B["cream"], B["pink"]),
     ("YOUR KART", "IS WAITING", B["ink"], B["gold"], B["red"]),
     ("ARE YOU", "A RACER?", B["red"], B["cream"], B["ink"]),
 ]
-STRIP_TEXTS = ["PIXEL KART CHAMPIONSHIP", "COMMENT YOUR COLOR", "LIKE  FOLLOW  RACE", "@PIXEL.ART.MECHANICS",
+STRIP_TEXTS = ["PIXEL KART CHAMPIONSHIP", "COMMENT KART", "LIKE  FOLLOW  RACE", "@PIXEL.ART.MECHANICS",
                "THE PADDOCK IS GROWING", "MOST WANTED DRIVER"]
 
 # Textures that are generic (no brand) and stay as they are

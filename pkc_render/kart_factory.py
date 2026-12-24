@@ -18,7 +18,7 @@ import math
 import os
 
 import bpy
-from mathutils import Matrix
+from mathutils import Matrix, Quaternion
 import yaml
 
 from pkc_render.decal_text import render_decal
@@ -143,6 +143,65 @@ def make_kart(scene, participant_id, username: str, color_key: str, number: int 
     return root
 
 
+def chevron_livery(root, line_hex: str, helmet_hex: str | None = None):
+    """The website's "chevron" lines on one kart: the same mask as `lineMask` in the site's src/kart.js, whose axes are
+    (x, up, back) = Blender's (x, z, shift - y)."""
+    pid = root.name; body = bpy.data.objects[f"{pid}.body"]
+    slot = next(s for s in body.material_slots if s.material and s.material.name.startswith("PKC_KartPaint"))
+    m = slot.material.copy(); m.name = f"PKC_KartPaint.{pid}"; slot.link = "OBJECT"; slot.material = m
+    nt = m.node_tree; b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"); src = b.inputs["Base Color"].links[0].from_socket
+    tc = nt.nodes.new("ShaderNodeTexCoord"); p = nt.nodes.new("ShaderNodeSeparateXYZ"); n = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], p.inputs[0]); nt.links.new(tc.outputs["Normal"], n.inputs[0])
+
+    def f(op, a, b_=0.0, c=0.0):
+        k = nt.nodes.new("ShaderNodeMath"); k.operation = op
+        for i, v in enumerate((a, b_, c)):
+            if isinstance(v, (int, float)):
+                k.inputs[i].default_value = v
+            else:
+                nt.links.new(v, k.inputs[i])
+        return k.outputs[0]
+    x, y, z = p.outputs; back = f("SUBTRACT", 0.0, y)
+    side = f("GREATER_THAN", f("ABSOLUTE", n.outputs[0]), 0.62); face = f("GREATER_THAN", f("ABSOLUTE", n.outputs[1]), 0.75)
+    pick = lambda w, a, b_: f("ADD", f("MULTIPLY", w, a), f("MULTIPLY", f("SUBTRACT", 1.0, w), b_))          # noqa: E731
+    u = f("ABSOLUTE", pick(side, z, x)); v = pick(side, back, pick(face, z, back))
+    k = f("FRACT", f("ADD", f("MULTIPLY", f("SUBTRACT", v, f("MULTIPLY", u, 1.1)), 3.6), 40.0))
+    mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"
+    nt.links.new(f("LESS_THAN", k, 0.40), mix.inputs["Factor"]); cols = [i for i in mix.inputs if i.type == "RGBA"]
+    nt.links.new(src, cols[0]); cols[1].default_value = (*srgb_to_linear(line_hex), 1.0)
+    nt.links.new(next(o for o in mix.outputs if o.type == "RGBA"), b.inputs["Base Color"])
+    if helmet_hex:
+        bpy.data.objects[f"{pid}.helmet"]["pkc_color"] = srgb_to_linear(helmet_hex)
+
+
+def round_steering_wheel(root, radius: float = 0.150, tube: float = 0.017):
+    """A round wheel in place of the model's, whose two loose grips read as horns when no hands are on them. For a kart
+    without a driver. Same pivot, column and turning (local Z = column, towards the nose)."""
+    pid = root.name; st = bpy.data.objects[f"{pid}.steer"]
+    paint = next(s.material for s in bpy.data.objects[f"{pid}.body"].material_slots if s.material and s.material.name.startswith("PKC_KartPaint"))
+    me = bpy.data.meshes.new(f"{pid}.round_wheel"); V, F, mat = [], [], []; n, k = 32, 8
+
+    def ring(r, t, m):
+        o = len(V)
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            V.extend(((r + t * math.cos(2 * math.pi * j / k)) * math.cos(a), (r + t * math.cos(2 * math.pi * j / k)) * math.sin(a), t * math.sin(2 * math.pi * j / k)) for j in range(k))
+        for i in range(n):
+            for j in range(k):
+                F.append((o + i * k + j, o + (i + 1) % n * k + j, o + (i + 1) % n * k + (j + 1) % k, o + i * k + (j + 1) % k)); mat.append(m)
+
+    def box(x0, x1, y0, y1, z0, z1, a, m):
+        o = len(V); c, s = math.cos(a), math.sin(a)
+        V.extend((x * c - y * s, x * s + y * c, z) for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)))
+        F.extend(tuple(o + q for q in f) for f in ((3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))); mat.extend([m] * 6)
+    ring(radius, tube, 0)
+    for a in (0.0, math.pi, -math.pi / 2):                       # left, right, down
+        box(0.0, radius, -0.014, 0.014, -0.007, 0.007, a, 0)
+    box(-0.036, 0.036, -0.036, 0.036, -0.014, 0.012, math.pi / 4, 1); box(-0.018, 0.018, -0.018, 0.018, 0.0, 0.07, 0.0, 0)      # hub, column
+    me.from_pydata(V, [], F); me.materials.append(st.data.materials[0]); me.materials.append(paint); me.polygons.foreach_set("material_index", mat); me.update()
+    st.data = me
+
+
 def place(root, location, yaw: float, pitch: float = 0.0, roll: float = 0.0):
     """yaw: radians about Z, 0 = kart facing +Y. pitch/roll go on the chassis."""
     root.location = location
@@ -160,8 +219,8 @@ def pose_wheels(root, distance: float, steer: float = 0.0):
     """distance: metres rolled (forward > 0) -> each wheel turns by -distance / its radius about X
     (a forward-rolling wheel turns negatively about +X when the kart faces +Y).
     steer: front-wheel angle in radians, > 0 = left. The steering wheel turns ~6x the road-wheel angle
-    about the steering column (template json steer_axis; it used to be set as an Euler angle on a
-    quaternion-mode object, so it never turned)."""
+    about the steering column (template json steer_axis), starting from the tilt it has in the template: setting
+    the turn alone loses that tilt, and the wheel lies flat and swings across the column."""
     pid = root.name
     for w in ("wheel_FL", "wheel_FR", "wheel_RL", "wheel_RR"):
         o = bpy.data.objects.get(f"{pid}.{w}")
@@ -171,5 +230,7 @@ def pose_wheels(root, distance: float, steer: float = 0.0):
     st = bpy.data.objects.get(f"{pid}.steer")
     if st is not None:                                 # turns about its (tilted) steering column
         info = template_info()
-        st.rotation_mode = "AXIS_ANGLE"
-        st.rotation_axis_angle = (info["steer_sign"] * steer * 6.0, *info["steer_axis"])
+        if "pkc_rest" not in st:
+            st["pkc_rest"] = list(st.rotation_quaternion)
+        st.rotation_mode = "QUATERNION"
+        st.rotation_quaternion = Quaternion(info["steer_axis"], info["steer_sign"] * steer * 6.0) @ Quaternion(st["pkc_rest"])

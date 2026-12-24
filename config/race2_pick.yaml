@@ -1,0 +1,71 @@
+# Reel "Pick a kart": a stranger picks one of four karts, all four are wiped out, and the one nobody picked wins without a
+# driver. It needs one: that is the invitation to race 2. Times in seconds from the first frame. No participant is named.
+fps: 60
+duration: 30.0
+
+drivers:            # number: [name on the kart, colour]
+  1: [red, red]
+  2: [blue, blue]
+  3: [yellow, yellow]
+  4: [green, green]
+  5: [your-name, white]         # behind the four from the first frame, without a driver
+
+events:
+  count: 0.95              # 3, 2, 1
+  fin: 3.95                # the shark
+  chomp: 5.15
+  lift: 7.95               # the saucer
+  sucked: 9.05
+  zip: 9.75
+  hit: 12.62               # the giant wheel
+  cut: 16.10               # from behind green to beyond the finish line
+  clang: 17.42
+  notice: 19.35
+  cross: 21.30
+  seat: 24.62
+  cta: 26.20
+
+# action time = output time, slower only in these windows: [from, to, speed]
+slow:
+  - [5.05, 5.75, 0.55]
+  - [12.56, 12.90, 0.4]
+
+shots:
+  - {name: k_pick,   t0: 0.00,  t1: 3.25,  desc: "Four karts abreast come at the camera; a white one, empty, follows"}
+  - {name: k_red,    t0: 3.25,  t1: 7.05,  desc: "Red leads. A fin comes through the tarmac"}
+  - {name: k_blue,   t0: 7.05,  t1: 10.60, desc: "Blue goes up with a saucer"}
+  - {name: k_yellow, t0: 10.60, t1: 14.50, desc: "A wheel five metres high catches yellow"}
+  - {name: k_green,  t0: 14.50, t1: 22.85, desc: "Green is about to win. An anvil. The white kart rolls past and over the line"}
+  - {name: k_empty,  t0: 22.85, t1: 30.00, desc: "Round the white kart: nobody in it, and a name on the wing: yours"}
+
+out:                # kart: [crossed off, what happened to it, that plate from, to]
+  1: [5.45, "EATEN", 6.12, 7.05]
+  2: [9.10, "ABDUCTED", 9.72, 10.60]
+  3: [12.70, "FLATTENED", 13.72, 14.50]
+  4: [17.48, "SO CLOSE", 17.95, 19.50]
+
+voice:              # takes: cache/vo_gemini/Orus/fl_race2_pick/take_<group>.wav; cut = seconds kept of the take
+  engine: gemini
+  gemini_voice: Orus
+  take: fl_race2_pick
+  lines:
+    - {id: a1, group: A, t: 0.03,  cut: [[0.02, 0.95]], text: "Pick a kart. Quick!"}
+    - {id: a2, group: A, t: 1.02,  cut: [[4.54, 7.03]], tempo: 1.15, text: "Only one makes it to the finish.", caption: "ONLY ONE MAKES IT"}
+    - {id: a3, group: A, t: 3.38,  cut: [[9.67, 11.37]], text: "Red takes the lead! Red is...", caption: "RED TAKES|THE LEAD!", until: 5.10}
+    - {id: a4, group: A, t: 5.85,  cut: [[13.17, 13.76]], text: "...lunch.", caption: "...LUNCH.", until: 7.05}
+    - {id: a5, group: A, t: 7.15,  cut: [[16.70, 17.78]], text: "Blue looks good! Blue...", caption: "BLUE LOOKS|GOOD!", until: 7.96}
+    - {id: a6, group: A, t: 9.25,  cut: [[19.63, 20.66]], text: "...has left the planet.", caption: "...LEFT|THE PLANET", until: 10.60}
+    - {id: a7, group: A, t: 10.72, cut: [[22.91, 24.68]], text: "Yellow? Look behind you! Yellow!", caption: "YELLOW?|BEHIND YOU!", until: 12.60}
+    - {id: a8, group: A, t: 13.18, cut: [[26.67, 27.86]], text: "Yellow is a sticker now.", caption: "NOW IT'S|A STICKER", until: 14.50}
+    - {id: b1, group: B, t: 14.62, cut: [[0.0, 2.60]], text: "So green wins! Green is going to WIN this!", caption: "SO GREEN|WINS!!!", until: 17.38}
+    - {id: b2, group: B, t: 18.02, cut: [[3.82, 5.34]], text: "Oh, come ON!", caption: "OH,|COME ON!", until: 19.40}
+    - {id: b3, group: B, t: 19.72, cut: [[7.56, 8.70]], text: "Wait. Who is THAT?", caption: "WAIT. WHO|IS THAT?", until: 21.25}
+    - {id: b4, group: B, t: 21.50, cut: [[9.72, 11.06]], text: "Nobody picked white!", caption: "NOBODY|PICKED IT!", until: 22.85}
+    - {id: b5, group: B, t: 22.95, cut: [[12.01, 13.87]], text: "It doesn't even have a driver!", caption: "THERE'S NO|DRIVER!", until: 24.95}
+    - {id: b6, group: B, t: 25.10, cut: [[14.98, 16.07]], text: "So it needs one.", caption: "SO IT|NEEDS ONE", until: 26.15}
+    - {id: b7, group: B, t: 26.25, cut: [[17.21, 20.63]], text: "Comment the word kart down below, and race in a few days!"}
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -6.0
+  clips: [[0.0, 117.24, 134.66, 0.03], [21.30, 101.10, 110.20, 0.35]]     # [reel time, track from, track to, fade out]
