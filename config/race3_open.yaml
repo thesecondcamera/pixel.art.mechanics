@@ -1,0 +1,132 @@
+# Reel "Race 3: entries open": what is new on the website (the driving game, points for the race, the championship).
+# Times in seconds from the first frame. No participant's name is spoken: karts belong to people the viewer knows ("your-boss").
+fps: 60
+duration: 41.3
+
+voice:
+  engine: gemini
+  gemini_voice: Orus
+  take: fl_race3_open
+  profile: |-
+    AUDIO PROFILE: The host of a retro arcade kart championship. A charismatic man with a warm, slightly gravelly voice
+    and a playful swagger, half sports commentator, half friendly game tutorial.
+    THE SCENE: Golden hour at a pixel-art Monza. He shows ONE viewer something new they can play, and he can't wait for them to try.
+    DIRECTOR'S NOTES:
+    - Live and spontaneous, never read-aloud: real smiles, varied pitch. He is explaining, so every word is clear.
+    - Lively pace, no dragging, no pauses inside a sentence; punchy consonants.
+    - Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: a1, group: A, text: "You drive HERE...", note: "A quick teasing hook, pointing, stress on HERE.", t: 0.05}
+    - {id: a2, group: A, text: "...and it counts HERE!", note: "Explosive payoff, pointing at something huge, stress on HERE.", t: 1.45}
+    - {id: a3, group: A, text: "Race three is OPEN!", note: "Big arena announcer, triumphant.", t: 3.05, tempo: 1.08}
+    - {id: k1, piece: take_I1, group: "-", text: "Comment the word kart down below to get your own, and race in a few days!", t: 4.85, keep: [[0.18, 3.87]], caption: "COMMENT \"KART\"|DOWN BELOW", until: 7.0, y: 472}   # the owner's wording, take of race 2
+    - {id: b3, group: B, text: "Go to our website. Tap Play.", note: "Friendly game tutorial, snappy.", t: 8.60, tempo: 1.1, caption: "LINK IN BIO|TAP \"PLAY\"", y: 330}
+    - {id: b4, group: B, text: "Your username. That's all.", note: "Snappy, easy, reassuring.", t: 10.30, tempo: 1.1, caption: "YOUR USERNAME|THAT'S ALL", y: 200}
+    - {id: b5, group: B, text: "Turn your phone!", note: "Playful order, quick.", t: 11.75, tempo: 1.1}
+    - {id: c1, group: C, text: "One lap, against the clock.", note: "Low, tense, like before a race start.", t: 12.40, tempo: 1.1, caption: "ONE LAP|AGAINST THE CLOCK"}
+    - {id: c3, group: C, text: "Hold drift in the corners... and you get a BOOST!", note: "Rising, exploding on BOOST.", t: 15.82, tempo: 1.1, keep: [[0.90, 3.82]], caption: "HOLD DRIFT|GET A BOOST!"}
+    - {id: c4, group: C, text: "Your best lap goes on the board.", note: "Proud, then a cheeky smirk.", t: 18.60, tempo: 1.1, keep: [[0, 1.55]]}
+    - {id: d1, group: D, text: "Before the race, laps become points.", note: "Clear, curious, opening a new chapter.", t: 20.10, tempo: 1.1, caption: "LAPS BECOME|POINTS", y: 200}
+    - {id: d2, group: D, text: "No lap? Zero.", note: "Deadpan, dry.", t: 22.45, tempo: 1.1}
+    - {id: d3, group: D, text: "The slowest lap gets one.", note: "Kind, slightly amused.", t: 24.05, tempo: 1.1}
+    - {id: d5, group: D, text: "And the fastest gets the MOST!", note: "Peak of the count, thrilled.", t: 26.25, tempo: 1.1}
+    - {id: d6, group: D, text: "More points, more advantage in the race!", note: "Shouted over roaring engines, live commentary.", t: 28.20, tempo: 1.1, caption: "MORE POINTS|MORE ADVANTAGE"}
+    - {id: e1, group: E, text: "A friend comments your code? Two MORE points!", note: "Delighted, stress on MORE.", t: 30.40, tempo: 1.1, caption: "A FRIEND|COMMENTS YOUR CODE", until: 32.2}
+    - {id: e2, group: E, text: "Also new: the drivers' championship!", note: "Grand arena announcer.", t: 33.40, tempo: 1.1}
+    - {id: e3, group: E, text: "The first twelve of every race score.", note: "Sports presenter, clear numbers.", t: 35.90, tempo: 1.1, keep: [[0, 1.8]], caption: "TOP 12 SCORE|EVERY RACE", y: 196}
+    - {id: f3, group: F, text: "Race three. Comment the word KART...", note: "Big, inviting, building.", t: 37.95, tempo: 1.1}
+    - {id: f4, group: F, text: "...and go set your lap!", note: "A dare with a grin, energetic.", t: 40.10, tempo: 1.05, caption: "NOW GO|SET YOUR LAP"}
+
+captions:            # words that are only written: [from, to, text]
+  - [7.05, 8.50, "RACE IN|A FEW DAYS"]
+  - [32.35, 33.28, "SEND THEM|THIS REEL"]
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -6.0
+  clips: [[0.0, 117.24, 158.75, 0.35]]          # reel time, track from, track to, fade out
+
+events:
+  here: 2.25               # "HERE!": the nitro of the hook
+  open: 3.20               # the boxes of the grid light up
+  phone: 4.85
+  tap_follow: 5.15
+  tap_field: 5.60
+  type: 5.80
+  tap_post: 6.60
+  reply: 7.05
+  phone_out: 8.50
+  web: 8.50
+  tap_play: 9.95
+  tap_user: 10.30
+  tap_start: 11.50
+  turn: 11.70              # the phone is turned on its side
+  game: 12.25
+  go: 14.35                # lights out
+  corner: 15.10            # cut to the corners of the lap
+  finish: 18.45            # cut to the last metres
+  line: 18.75
+  tap_best: 19.80
+  board: 19.90
+  row: 22.30
+  count0: 23.45            # when each driver's points appear
+  count1: 25.05
+  count2: 25.95
+  count3: 27.55
+  launch: 28.30
+  ticket: 30.40
+  bubble: 30.80
+  boost: 32.10
+  champ: 33.30
+  tap_champ: 34.55
+  final: 37.80
+  click9: 39.75
+  look: 40.20
+
+# action time = output time + clock0, except in these windows: [from, to, speed], slow only at the instant of an impact
+clock0: 0.0
+slow:
+  - [32.10, 32.30, 0.4]
+
+shots:
+  - {name: r_hook,   t0: 0.00,  t1: 3.00,  desc: "Head-on: the drifting kart comes through two others and fires its nitro at the lens"}
+  - {name: o_open,   t0: 3.00,  t1: 4.85,  desc: "The empty grid lights up, box by box"}
+  - {name: r_row,    t0: 22.30, t1: 28.10, desc: "Four karts side by side; the lens goes from who has no lap to the fastest"}
+  - {name: r_launch, t0: 28.10, t1: 30.30, desc: "They leave: the more points, the faster; the one without a lap stays there"}
+  - {name: o_code,   t0: 30.30, t1: 33.30, desc: "Friend code, the friend's comment, the boost through the pack"}
+  - {name: o_final,  t0: 37.80, t1: 41.30, desc: "Everybody is on the grid. One box is empty"}
+
+# the example of the points: kart, best lap on the board, points
+points: [[2, "NO LAP", 0], [1, "1:41.380", 1], [3, "1:35.612", 2], [5, "1:32.057", 3]]
+
+# the filmed lap: the tick at which a drift gives its boost, and when that has to happen in the reel ("BOOST!")
+tape: {boost: 3560, boost_at: 17.74}
+
+heroes: []
+site: "PIXELARTMECHANICS.PAGES.DEV"
+film: data/local/web/race3      # written by pkc_trailer/film_race3.cjs
+
+# looks of the invented karts, in the options of the website's garage (what is missing is the site's default)
+drivers:
+  1: [your-boss, blue, {line: twin, helmet: "#FFD93B"}]
+  2: [your-ex, red, {shape: checker, shapeColor: "#1A1A22", cover: rear}]
+  3: [your-bestie, yellow, {line: diagonal, lineColor: "#1A1A22", helmet: "#1A1A22"}]
+  4: [your-name, white, {}]
+  5: [your-name, pink, {line: chevron, lineColor: "#1A1A22", helmet: "#F4F4F0", helmetColor: "#1A1A22"}]
+  6: [your-cousin, orange, {line: center}]
+  7: [your-barber, green, {shape: triangles}]
+  8: [your-rival, purple, {line: split, lineColor: "#2FE0F0"}]
+  9: [your-crush, pink, {shape: dots, shapeColor: "#F4F4F0"}]
+  10: [your-teacher, silver, {line: edges, lineColor: "#E8333A"}]
+  11: [your-neighbor, cyan, {line: twin, lineColor: "#1A1A22"}]
+  12: [your-dentist, white, {shape: hexagons, shapeColor: "#2F6BFF"}]
+  13: [your-landlord, gold, {line: chevron, lineColor: "#1A1A22"}]
+  14: [your-gym-bro, red, {line: twin}]
+  15: [your-roommate, green, {line: diagonal, lineColor: "#FFD93B"}]
+  16: [your-coach, black, {line: twin, lineColor: "#FF8A1F"}]
+  17: [your-grandma, purple, {shape: diamonds, shapeColor: "#FFD93B"}]
+  18: [your-brother, blue, {shape: zigzag, shapeColor: "#F4F4F0"}]
+  19: [your-sister, orange, {shape: pixels}]
+  20: [your-it-guy, silver, {shape: pixels, shapeColor: "#2FCB5A"}]
+  21: [your-plumber, gold, {line: center, lineColor: "#E8333A"}]
+  22: [your-manager, cyan, {shape: checker, cover: front}]

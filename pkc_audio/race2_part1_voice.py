@@ -21,10 +21,12 @@ from pkc_audio import vo_check, vo_gemini  # noqa: E402
 
 with open(os.path.join(ROOT, "config/race2_part1.yaml")) as _f:
     CFG = yaml.safe_load(_f)
-with open(os.path.join(ROOT, CFG["nicknames"])) as _f:
-    NICK = {f"n{k}": v for k, v in yaml.safe_load(_f).items()}
+NICK = {}
+if os.path.exists(_p := os.path.join(ROOT, CFG["nicknames"])):         # git-ignored; other reels only borrow the method
+    with open(_p) as _f:
+        NICK = {f"n{k}": v for k, v in yaml.safe_load(_f).items()}
 V = CFG["voice"]
-LINES = [{**ln, "text": ln["text"].format(**NICK)} for ln in V["lines"]]
+LINES = [{**ln, "text": ln["text"].format(**NICK) if NICK else ln["text"]} for ln in V["lines"]]
 DIR = os.path.join(ROOT, "cache/vo_gemini", V["gemini_voice"], V["take"])
 
 

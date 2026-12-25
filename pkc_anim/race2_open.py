@@ -43,6 +43,13 @@ PROPS = {"neon": ("underglow",),
          "driver8": ("part", OLD, "driver"), "helmet8": ("part", OLD, "helmet"), **{f"pad{k}": ("pad",) for k in range(SLOTS)}}
 
 
+def configure(cfg):
+    """Run these plans on the script of another reel that has the same shots and events (pkc_anim/race3_open.py)."""
+    global CFG, EV, DRIVERS, SHOT, CLOCK
+    CFG, EV, DRIVERS = cfg, cfg["events"], cfg["drivers"]
+    SHOT, CLOCK = {s["name"]: s for s in cfg["shots"]}, [tuple(x) for x in cfg["slow"]]; _CACHE.clear()
+
+
 def act(t):
     """Output time -> action time."""
     t = np.asarray(t, float); out = t + CFG["clock0"]
