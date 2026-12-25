@@ -336,10 +336,10 @@ def hit_plan():
     karts, O, S, sc, T = tank(u, run, 0.0, 1.0, turret=np.pi + .16 * np.sin(5.5 * u) * (1 - ease(u_of(u, .4, uf - .1))), recoil=kick(u, uf))
     for pid, ds, lat in ((HERO, .5, .15), (23, -.9, -1.7), (20, -1.1, 1.85)):
         road[pid] = drive(u, pid, s0 - 8.2 + ds + v * u, lat + weave(u, pid, .25, 1.1) * (1 - ease(u_of(u, uf - .3, uh))))
-    karts[23] = _thrown(u, 23, road[23], uh, at, (-2.4, 8.0, 7.4), (3.0, 7.0, 2.0)); karts[20] = _thrown(u, 20, road[20], uh, at, (2.4, 8.5, 8.2), (4.0, -13.0, -2.0), lag=.03)
+    karts[23] = _thrown(u, 23, road[23], uh, at, (.7, 9.0, 6.6), (3.0, 7.0, 2.0)); karts[20] = _thrown(u, 20, road[20], uh, at, (.9, 9.5, 7.4), (4.0, -13.0, -2.0), lag=.03)
     i = int(np.argmin(np.abs(u - uh))); t = after(u, uh); p = road[HERO][i, :3] + (heading_at(s0) * FLY["v"])[None] * t[:, None]; r = rows_at(u, HERO, p, np.full(m, road[HERO][i, 3]), run, air=FLY["up"] * t - 4.9 * t * t, pitch=.55 * (1 - np.exp(-t / .2)), roll=.35 * np.sin(5 * t), buzz=False); karts[HERO] = splice(road[HERO], r, u > uh)
-    w = ease(np.clip((u - uh) / .7, 0, 1)); c = tp_arr(run + 2.9, 1.95 - .3 * w, 3.75 + .1 * w); tgt = tp_arr(run - 7.5 + .5 * w, -.1, .7 + 1.0 * w)
-    return make("f_hit", f, ta, karts, look(c, tgt, 24.0), [(uf, .025, .14), (uh, .055, .2)], preset=moon(s0, 160, 22.0, 4.6, 1.25), fill=1.5, objects={**deco(m, "back"), **O}, shape=S, object_scale=sc, hide_parts=no_wheels(m), helmet_yaw={q: .6 * np.sin(8 * u + q) for q in (23, 20)})
+    w = ease(np.clip((u - uh) / .7, 0, 1)); c = tp_arr(run + 2.9, 1.95 - .3 * w, 3.75 + .1 * w); tgt = tp_arr(run - 7.5 + .5 * w, -.1, .7 + 1.0 * w); near = ease(u_of(u, uh, uh + .16)) * (1 - ease(u_of(u, uh + .26, uh + .70)))      # the lens closes in for the freeze
+    return make("f_hit", f, ta, karts, look(c, tgt, 24.0 + 13.0 * near), [(uf, .025, .14), (uh, .055, .2)], preset=moon(s0, 160, 22.0, 4.6, 1.25), fill=1.5, objects={**deco(m, "back"), **O}, shape=S, object_scale=sc, hide_parts=no_wheels(m), helmet_yaw={q: .6 * np.sin(8 * u + q) for q in (23, 20)})
 
 
 def moon_plan():

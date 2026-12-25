@@ -58,7 +58,7 @@ voice:
     - {id: d6, group: D, text: "{n23}! {n20}! Both OUT!", note: "Shouting names, as it happens.", t: 49.05, tempo: 1.1}
     - {id: d7, group: D, text: "But {n37}... {n37} is FLYING!", note: "Whispered awe, then exploding on FLYING.", t: 51.48, caption: "{n37} IS|FLYING!"}
     - {id: d8, group: D, text: "Over the TANK! Into the LEAD!", note: "The peak of the race, screaming like a last-minute goal.", t: 54.80, parts: [[0, 0.88]], caption: "OVER|THE TANK!"}
-    - {id: d8b, piece: d8, group: "-", text: "Into the LEAD!", t: 56.45, parts: [[1.50, 2.50]], caption: "INTO|THE LEAD!"}
+    - {id: d8b, piece: d8, group: "-", text: "Into the LEAD!", t: 56.45, parts: [[1.50, 2.50]]}
     - {id: e1, group: E, text: "From LAST... to FIRST! {n37} WINS!", note: "Roaring arena announcer, triumphant.", t: 58.25, parts: [[0, 0.77], [0.97, 3.32]]}
     - {id: e2, group: E, text: "And the tank? Second and third.", note: "Amused, quick, dry.", t: 61.45, tempo: 1.1, parts: [[0, 0.77], [1.00, 2.20]], caption: "2ND AND 3RD:|THE TANK"}
     - {id: x2, group: FAN, text: "THAT'S MY FRIEND!", note: "Bursting with pride, voice breaking with joy, yelling to everybody.", t: 63.35}

@@ -190,11 +190,11 @@ class Reel(R1.Reel):
                 self.tags(im, fr, [p for p in self.drivers if p not in star and p not in self.cfg["untagged"] and not self.out(p, t)], boxes, self.cfg["tags"][shot])
         self.strip(im, t); self.hook(im, t); self.place(im, t); self.shots(im, t); self.podium(im, t); self.shout(im, t, fr); self.who(im, t, fr); self.send(im, t)
         self.stamp(im, t, ev["land"] + .15, end["f_land"], ["LAST TO 1ST!"], 400, GREEN, 2)
-        self.stamp(im, t, ev["near"][0], end["f_left"], ["MISSED!"], 400, GREEN, 4); self.stamp(im, t, ev["near"][1], end["f_hair"], ["BY A HAIR!"], 400, GREEN, 3); self.stamp(im, t, ev["near"][2], end["f_under"], ["UNDER IT!"], 400, GREEN, 3)
+        self.stamp(im, t, ev["near"][0] + .12, end["f_left"], ["MISSED!"], 430, GREEN, 4); self.stamp(im, t, ev["near"][1] + .10, end["f_hair"], ["BY A HAIR!"], 430, GREEN, 3); self.stamp(im, t, ev["near"][2], end["f_under"], ["UNDER IT!"], 430, GREEN, 3)
         for t0, dur, col in (*((x, .05, (255, 220, 150)) for x in ev["fire"]), *((x, .12, WHITE) for x in ev["boom"][:2] + ev["boom"][-1:]), (ev["launch"], .14, CYAN), *((x, .04, WHITE) for x in ev["passes"]), (ev["land"], .10, WHITE), (ev["cross"], .12, WHITE)):
             if 0 <= t - t0 < dur:
                 dither_mix(im, col, 1 - (t - t0) / dur)
-        if not ev["send"][0] <= t < ev["send"][1]:
+        if not ev["send"][0] <= t < ev["send"][1] and not ev["boom"][-1] <= t < end["f_hit"]:
             self.draw_captions(im, t)
         return im
 
