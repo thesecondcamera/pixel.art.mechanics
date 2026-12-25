@@ -322,7 +322,7 @@ def think_plan():
 
 def dive_plan():
     """Down he comes, straight at the camera on the road and over it."""
-    f, ta, u = shot_frames("s_dive"); m = len(u); s0 = 4100.0; T = u[-1]; x = u / T; s = s0 + 66.0 * x ** 1.25; h = 36.0 * (1 - x) ** 1.35 + 1.9
+    f, ta, u = shot_frames("s_dive"); m = len(u); s0 = 4100.0; T = u[-1]; x = u / T; s = s0 + 30.0 + 36.0 * x ** 1.25; h = 27.0 * (1 - x) ** 1.35 + 1.9
     pitch = np.arctan2(np.gradient(h, u), np.gradient(s, u)); F = on_track(s, 1.0 - 1.2 * x, h, pitch, .45 * np.sin(5.2 * x) * (1 - x)); O, S, sc = santa_team(F, u, 3.2, right=(.42, .35, 1.75 - .53), head=(0, .15))
     who = [(p, 8.0 * i + 4.0, 2.2 * (-1) ** i) for i, p in enumerate((13, 14, 6, 44, 20, 38, 3))]; karts = pack(u, s0 + 58.0 + 15.0 * u, who, .3, .7)
     c = tp_arr(s0 + 80.0 + 3.0 * x, .9, .55 + .2 * x); tgt = blend(F.at((0, 3, 0)), tp_arr(s0 + 50.0, 0, 3.0), .25 + .45 * x)
@@ -351,8 +351,8 @@ def steal_plan():
     for pid, gap, lat in ((13, 12.0, 1.9), (3, 17.0, -1.8), (20, 21.0, .8), (6, 27.0, 2.4), (17, 31.0, -2.4), (32, -9.0, 1.9), (27, -15.0, -.6)):
         karts[pid] = drive(u, pid, run - gap, lat + weave(u, pid, .3, .6)); helm[pid] = 0 * u
     O, S, sc = santa_team(F, u, 2.5, left=hand, head=(.75 + .25 * np.sin(3 * u), .22), fill=fill, bump=bump); e = ease(u_of(u, 0, u[-1]))
-    c = tp_arr(run + 2.6 - 2.3 * e, -5.4 + .5 * np.sin(1.1 * u), 1.75 + .8 * e); tgt = tp_arr(run + .35 - .3 * e, -.45, 2.45)
-    return make("s_steal", f, ta, karts, look(c, tgt, 23.5), [(t + .72, .006, .07) for t in T], vis=vis, preset=moon(s0, 120, 26.0, 4.2, 1.2), objects={**deco(m, "back"), **O}, shape=S, object_scale=sc, kart_scale=scale, helmet_yaw=helm)
+    c = tp_arr(run + 2.6 - 2.3 * e, -5.4 + .5 * np.sin(1.1 * u), 1.75 + .8 * e); tgt = tp_arr(run + .35 - .3 * e, -.45, 2.82)
+    return make("s_steal", f, ta, karts, look(c, tgt, 21.5), [(t + .72, .006, .07) for t in T], vis=vis, preset=moon(s0, 120, 26.0, 4.2, 1.2), objects={**deco(m, "back"), **O}, shape=S, object_scale=sc, kart_scale=scale, helmet_yaw=helm)
 
 
 def away_plan():
@@ -373,7 +373,7 @@ def boost_plan():
     w = ease(u_of(u, ub + .7, uj + .05), "in"); gap = 1.75 * (1 - w) + .60 * w; buzz = .05 * np.sin(2 * np.pi * 13 * u) * u_of(u, ub, ub + .3); on = u_of(u, ub, ub + .15)
     karts = {GUNNER: drive(u, GUNNER, run, -gap + buzz, air=.05 * on), DRIVER: drive(u, DRIVER, run + .25, gap - buzz, air=.05 * on), **pack(u, run, ((9, 9.0, 2.2), (24, 12.0, -2.0), (10, 16.0, .3), (47, 20.0, 2.0), (35, 24.0, -1.6)))}
     e = ease(u_of(u, 0, u[-1])); c = tp_arr(run + 4.9 - .5 * e, .9 * np.cos(1.5 * u), .60 + .55 * e); tgt = tp_arr(run - .6, 0.0, .66)
-    p = make("t_boost", f, ta, karts, look(c, tgt, 25.0), [(ub, .018, .2), (uj, .03, .15)], preset=moon(s0, 150, 26.0), fill=2.4, objects=deco(m, "back"), beam_light=np.column_stack([tp_arr(run - .9, 0.0, .9), 260.0 * on]),
+    p = make("t_boost", f, ta, karts, look(c, tgt, 18.5 + 6.0 * w), [(ub, .018, .2), (uj, .03, .15)], preset=moon(s0, 150, 26.0), fill=2.4, objects=deco(m, "back"), beam_light=np.column_stack([tp_arr(run - .9, 0.0, .9), 260.0 * on]),
              helmet_yaw={GUNNER: -.9 * hump((u - ub - .35) / .8), DRIVER: .9 * hump((u - ub - .35) / .8)})
     return p
 
@@ -446,8 +446,8 @@ def fire3_plan():
     for pid, (push, up, spin, rest, lag) in {26: ((5.0, -1.0), 7.8, (3.0, 7.0, 2.0), np.pi, 0), 18: ((5.0, -1.5), 7.0, (4.0, -7.0, -2.0), np.pi, .03), 30: ((3.0, -3.0), 9.4, (-9.0, 13.0, 1.0), np.pi, .02)}.items():
         karts[pid] = _thrown(u, pid, road[pid], uh, at, push, up, spin, rest, lag)
     O["bauble"] = _shot(u, T, at + [0, 0, .3], uf, uh); q = ease(np.clip((u - uh) / .7, 0, 1)); hold = np.minimum(run, s0 + v * uh) + (v * .75) * np.clip(u - uh, 0, None)
-    c = tp_arr(hold + 4.6 + .2 * q, -4.4 + .4 * q, 1.75 - .55 * q); tgt = tp_arr(hold - 3.0 - .6 * q, .5, 1.25 + .55 * q)
-    return make("t_fire3", f, ta, karts, look(c, tgt, 22.5), [(uf, .03, .14), (uh, .035, .2)], preset=moon(s0, 140, 24.0, 4.6, 1.15), objects={**deco(m, "back"), **O}, shape=S, object_scale=sc, hide_parts=no_wheels(m), helmet_yaw={q_: .5 * np.sin(9 * u + q_) for q_ in road})
+    pan = ease(u_of(u, .1, uf)); c = tp_arr(hold + 4.6 - 1.7 * pan, -4.3 - .3 * pan, 1.75 - .4 * q); tgt = tp_arr(hold - 2.6 - 5.4 * pan, .3, 1.25 + .5 * q)
+    return make("t_fire3", f, ta, karts, look(c, tgt, 25.0), [(uf, .03, .14), (uh, .035, .2)], preset=moon(s0, 140, 24.0, 4.6, 1.15), objects={**deco(m, "back"), **O}, shape=S, object_scale=sc, hide_parts=no_wheels(m), helmet_yaw={q_: .5 * np.sin(9 * u + q_) for q_ in road})
 
 
 # ============================================================================================ five ways to stop racing
@@ -460,7 +460,7 @@ def off1_plan():
     tree = p + h * (D + .55); sw = .17 * np.sin(13 * tau) * np.exp(-tau / .45) * (u > uh); star = np.array([0, 0, 0])                                                         # noqa: F841
     T = obj(m, tree * [1, 1, 0] + [0, 0, z0 - .1], (sw * h[1] * -1, sw * h[0], .4), 1.0)
     e = ease(u_of(u, 0, uh)); w = ease(np.clip(tau / .5, 0, 1), "out"); c = line(tree, h, -(7.2 - 2.4 * e + .5 * w), r, -5.2 + .3 * w, 1.0 + .2 * w); tgt = blend(k5[:, :3] + [0, 0, .9], xyz(m, tree + [0, 0, 1.8]), .30 * e + .35 * w)
-    return make("o_tree", f, ta, {5: k5, **others}, look(c, tgt, 24.0), [(uh, .05, .16)], preset=("night", 28.0, math.degrees(math.atan2(-h[1], -h[0])) + 40, 2.6, .9), objects={"bigtree": T}, points={"tree_top": xyz(m, tree + [0, 0, 5.2])},
+    return make("o_tree", f, ta, {5: k5, **others}, look(c, tgt, 24.0), [(uh, .05, .16)], preset=("night", 28.0, math.degrees(math.atan2(-h[1], -h[0])) + 40, 2.4, .9), fill=.5, objects={"bigtree": T}, points={"tree_top": xyz(m, tree + [0, 0, 5.2])},
                 helmet_yaw={5: 1.6 * np.sin(20 * tau) * np.exp(-tau / .4)})
 
 
@@ -493,7 +493,7 @@ def off2_plan():
     k = splice(k, tumbling(u, 43, tau, k[i, :3], k[i, 3], h * 7.5 + r * .8 + [0, 0, 5.4], (0.6, 13.0, .5), p[2], np.pi), u > uh)
     others = {pid: drive(u, pid, 4728.0 + v * u + d0 - gap, l_ + weave(u, pid, .1)) for pid, gap, l_ in ((27, 5.0, .6), (36, 11.0, 1.2), (50, 16.0, .2))}; q = np.array([d0 + v * uh + 5.5])
     e = ease(u_of(u, 0, uh)); w = ease(np.clip(tau / .8, 0, 1)); base = p + h * q[0] + r * lat; c = line(base, h, 3.8 + .8 * w, r, -2.6 - .5 * e, .62 + 0 * u); tgt = blend(k[:, :3] + [0, 0, .7], xyz(m, base + [0, 0, .9]), .25 + .3 * w)
-    return make("o_gravel", f, ta, {43: k, **others}, look(c, tgt, 36.0 - 11.0 * e), [(uh, .03, .12), (uh + 1.05, .02, .1)], preset=("night", 28.0, math.degrees(math.atan2(-h[1], -h[0])) - 40, 3.4, 1.05), objects=deco(m, "trap"))
+    return make("o_gravel", f, ta, {43: k, **others}, look(c, tgt, 36.0 - 11.0 * e), [(uh, .03, .12), (uh + 1.05, .02, .1)], preset=("night", 28.0, math.degrees(math.atan2(-h[1], -h[0])) - 40, 3.6, 1.15), fill=.25, objects=deco(m, "trap"))
 
 
 def push_plan():
@@ -521,7 +521,7 @@ def spin_plan():
 def rex_plan():
     """Footsteps, then all of it: out of the dark behind the karts, with a hat, and it roars."""
     f, ta, u = shot_frames("r_enter"); m = len(u); s0 = 4110.0; vr = 9.0; ur = au("r_enter", "roar"); go = np.where(u < ur, vr * u, vr * ur + vr * .35 * (u - ur)); sR = s0 + go; ph = .62 + go / STRIDE
-    a = ease(u_of(u, ur - .22, ur + .10)); O, S, mouth, feet, HR = rex(u, sR, -.2, ph, 1.0 + .7 * np.sin(1.5 * u) * (1 - a) - .45 * a, .15 + .95 * a + .06 * np.sin(2 * np.pi * 11 * u) * a)
+    a = ease(u_of(u, ur - .22, ur + .10)); O, S, mouth, feet, HR = rex(u, sR, -.2, ph, 1.7 + .25 * np.sin(1.5 * u) * (1 - a) + .30 * a, .15 + .95 * a + .06 * np.sin(2 * np.pi * 11 * u) * a)
     karts = {pid: drive(u, pid, s0 + 8.0 + ds + 13.0 * u, lat + weave(u, pid, .35, 1.0)) for pid, ds, lat in ((19, 1.0, .8), (39, 4.0, -1.7), (41, 6.5, 2.4), (29, 10.0, .2), (25, 13.0, -2.4), (17, 15.5, 1.6))}
     e = ease(u_of(u, 0, u[-1])); w = ease(u_of(u, ur - .3, ur + .3)); c = tp_arr(s0 + 25.0 + 8.4 * u - 4.0 * w, -1.7 + .5 * e, 1.0 + .9 * w); tgt = blend(tp_arr(sR + 3.0, 0.0, 4.2 + 2.0 * e), mouth, .55 * w)
     steps = [(t, .016 + .010 * k, .12) for k, t in enumerate(((.5 - .62 + j * .5) * STRIDE / vr for j in range(1, 5))) if t > 0]
@@ -557,9 +557,9 @@ def jaw1_plan():
     toss = u_of(u, ub + .62, ug); pitch = 1.0 + 3.75 * down - .9 * up * (1 - ease(u_of(u, ug + .1, ug + .4))); jaw = np.where(u < ub, ease(u_of(u, 0, ub * .6)), .34) + .75 * hump(np.clip((u - ub - .60) / (ug - ub - .60), 0, 1)) ** .5 * (u > ub + .6); shake = .16 * np.sin(2 * np.pi * 4.5 * u) * u_of(u, ub + .1, ub + .2) * (1 - u_of(u, ub + .45, ub + .6))
     O, S, mouth, feet, HR = rex(u, s0 + 0 * u, -.6, .06 + 0 * u, pitch, jaw, turn=shake); i = int(np.argmin(np.abs(u - ub))); q = mouth[i]; H, r = heading_at(s0), -track_frame(s0)[2][0]; along, side = float((q - tp(s0)) @ H), float((q - tp(s0)) @ r)
     pid = JAWS[0]; road = drive(u, pid, s0 + along - .2 + 11.0 * np.minimum(u - ub, 0), side + 0 * u, air=0 * u); k = _prey(u, pid, road, mouth, HR, ub); k[:, 4] += 2.6 * hump(toss); k[:, 5] += 2 * np.pi * toss * (u > ub + .62)
-    sc = 1 - .9 * ease(u_of(u, ug - .06, ug + .08)); karts = {pid: k, JAWS[1]: drive(u, JAWS[1], s0 - 14.0 + 0 * u - 2 * (1 - np.exp(-u)), 2.6 + 0 * u), 17: drive(u, 17, s0 + 6.0 + 14.0 * u, 2.4 + 0 * u), 27: drive(u, 27, s0 + 7.0 + 15.0 * u, -3.4 + 0 * u)}
+    sc = 1 - .9 * ease(u_of(u, ug - .06, ug + .08)); karts = {pid: k, JAWS[1]: drive(u, JAWS[1], s0 - 14.0 + 0 * u - 2 * (1 - np.exp(-u)), 2.6 + 0 * u), 17: drive(u, 17, s0 + 6.0 + 14.0 * u, 2.4 + 0 * u)}
     e = ease(u_of(u, ub, ub + .7)); c = tp_arr(s0 + along + 5.2 + 4.2 * e, -5.2 + .3 * e, 1.0 + .7 * e); tgt = blend(xyz(m, tp(s0 + along - .8, -.3, 1.35)), mouth - [0, 0, 1.7], e)
-    return make("r_jaw1", f, ta, karts, look(c, tgt, 22.0), [(ub, .05, .18), (ug, .015, .15)], vis={pid: u < ug + .06}, preset=moon(s0, 200, 24.0, 4.8, 1.2), objects={**deco(m, "back"), **O}, shape=S, kart_scale={pid: np.stack([sc * (1 + .3 * (u > ub))] * 3, 1)},
+    return make("r_jaw1", f, ta, karts, look(c, tgt, 22.0), [(ub, .05, .18), (ug, .015, .15)], vis={pid: u < ug + .06}, fill=2.0, preset=moon(s0, 200, 24.0, 4.8, 1.2), objects={**deco(m, "back"), **O}, shape=S, kart_scale={pid: np.stack([sc * (1 + .3 * (u > ub))] * 3, 1)},
                 helmet_yaw={pid: 1.4 * np.sin(17 * u), JAWS[1]: 0 * u}, points={"mouth": mouth, "foot_l": feet["l"], "foot_r": feet["r"]})
 
 
@@ -570,7 +570,7 @@ def jaw2_plan():
     i = int(np.argmin(np.abs(u - ub))); q = mouth[i]; H, r = heading_at(s0), -track_frame(s0)[2][0]; along, side = float((q - tp(s0)) @ H), float((q - tp(s0)) @ r); pid = JAWS[1]
     road = drive(u, pid, s0 + along - .2 + 11.0 * np.minimum(u - ub, 0), side + 0 * u); karts = {pid: _prey(u, pid, road, mouth, HR, ub, cross=-1.0), 34: drive(u, 34, s0 + 9.0 + 15.0 * u, -2.7 + 0 * u), 10: drive(u, 10, s0 + 12.0 + 15.0 * u, 2.4 + 0 * u)}
     e = ease(u_of(u, ub + .05, ub + .6)); c = tp_arr(s0 + along + 3.2 + 7.8 * e + 5.6 * walk, 5.2 - 3.0 * e, .95 + .5 * e); tgt = blend(xyz(m, tp(s0 + along - .6, .2, 1.3)), mouth - [0, 0, 1.1], e)
-    return make("r_jaw2", f, ta, karts, look(c, tgt, 23.0 + 2.0 * e), [(ub, .05, .18)] + [(ub + .55 + (k + .44) * STRIDE / 7.0, .022, .14) for k in np.arange(0, 2, .5)], preset=moon(s0, 160, 24.0, 4.8, 1.2), objects={**deco(m, "back"), **O}, points={"mouth": mouth, "foot_l": feet["l"], "foot_r": feet["r"]}, shape=S,
+    return make("r_jaw2", f, ta, karts, look(c, tgt, 23.0 + 2.0 * e), [(ub, .05, .18)] + [(ub + .55 + (k + .44) * STRIDE / 7.0, .022, .14) for k in np.arange(0, 2, .5)], fill=2.0, preset=moon(s0, 160, 24.0, 4.8, 1.2), objects={**deco(m, "back"), **O}, points={"mouth": mouth, "foot_l": feet["l"], "foot_r": feet["r"]}, shape=S,
                 kart_scale={pid: np.stack([1 + .3 * (u > ub)] * 3, 1)}, helmet_yaw={pid: 1.4 * np.sin(17 * u)})
 
 
@@ -607,7 +607,7 @@ def _glitter(p, rng, rate, t0, t1, at=(0, -1.4, -.2), spread=.5, back=.25):
     o, out = p.props["objects"]["sleigh"], []
     for i in np.flatnonzero((p.t >= t0) & (p.t <= t1)):
         F = Frame(o[i:i + 1, :3], rot(*o[i:i + 1, 3:6].T)); j = max(min(i, len(p.t) - 2), 0); v = (o[j + 1, :3] - o[j, :3]) / max(p.t[j + 1] - p.t[j], 1e-6)
-        out.append(fx.spawn(rng, rng.poisson(rate / FPS), F.at(at)[0], v * back, p.t[i], (.7, 1.6), (.05, .09, .02, .04), "gold", drag=.8, grav=.6, alpha=1.0, spread=spread, vspread=(.7, .7, .5)))
+        out.append(fx.spawn(rng, rng.poisson(rate / FPS), F.at(at)[0], v * back, p.t[i], (.7, 1.6), (.022, .045, .012, .025), "gold", drag=.8, grav=.6, alpha=1.0, spread=spread, vspread=(.7, .7, .5)))
     return out
 
 
@@ -627,7 +627,7 @@ def particles(p, ev=None):
         for pid in (3, 6):
             out += _smoke(p, pid, rng, t0, end, 12)
     elif n in ("s_sky", "s_think", "s_dive", "s_away"):
-        out += _glitter(p, rng, {"s_sky": 90, "s_think": 30, "s_dive": 200, "s_away": 240}[n], t0, end)
+        out += _glitter(p, rng, {"s_sky": 90, "s_think": 30, "s_dive": 160, "s_away": 300}[n], t0, end)
         if n == "s_away":
             out += _smoke(p, 32, rng, t0, end, 8)
     elif n == "s_steal":
@@ -644,7 +644,7 @@ def particles(p, ev=None):
             out += [_burst(rng, c + heading_at(4150.0) * .8, v, t, m, "spark", (3, 10), **SPARK), _burst(rng, c, v, t, 22, "gold", (2, 7), **CHIP)] + _ring(rng, O["hull"][i, :3] + [0, 0, .15], t, 14, 5.0, (.2, .35, .6, 1.2), (*v[:2] * .9, .6))
     elif n in ("t_fire1", "t_fire2", "t_fire3"):
         k = int(n[-1]) - 1; f, h = A("fire", k), A("boom", k); i = at(f); c = O["cannon"][i]; F = Frame(c[None, :3], rot(*c[None, 3:6].T)); q = F.at((0, 2.9, .30))[0]; d = F.R[0][:, 1]; v = heading_at(4200.0) * 13.0
-        out += [_burst(rng, q, v + d * 6, f, 40, "flame", (1, 5), (.20, .42, .06, .14), (.15, .35), drag=3.0, alpha=1.0), _burst(rng, q, v * .8 + d * 4, f, 26, "smoke", (1, 4), (.2, .35, .7, 1.3), (.5, 1.1), drag=2.4, alpha=.9), _burst(rng, q, v + d * 8, f, 50, "spark", (2, 8), **SPARK)]
+        out += [_burst(rng, q, v + d * 6, f, 40, "flame", (1, 5), (.20, .42, .06, .14), (.15, .35), drag=3.0, alpha=1.0), _burst(rng, q, v * .8 + d * 4, f, 13, "smoke", (1, 4), (.2, .35, .7, 1.3), (.5, 1.1), drag=2.4, alpha=.9), _burst(rng, q, v + d * 8, f, 50, "spark", (2, 8), **SPARK)]
         pid0 = SHOTS_FIRED[k][0]; j = at(h); q = np.mean([p.karts[x][j, :3] for x in SHOTS_FIRED[k]], 0) + [0, 0, .5]; out += explosion(rng, q, v * .55, h, 1.25) + [_burst(rng, q, v * .6, h, 40, "boost", (3, 9), **CHIP), _burst(rng, q, v * .6, h, 40, "gold", (3, 9), **CHIP)]
         for pid in SHOTS_FIRED[k]:
             out.append(_trail(p, pid, (0, -.4, .3), rng, 60, "smoke", h, end, size=(.12, .2, .5, .9), life=(.4, .9), drag=1.4, grav=-.3, alpha=.8, back=.4))
@@ -688,8 +688,8 @@ def particles(p, ev=None):
             mo = feet["mouth"]
         if n == "r_enter":
             r_ = A("roar"); H = heading_at(4110.0)
-            for i in np.flatnonzero((p.t > r_) & (p.t < r_ + .9)):
-                out.append(fx.spawn(rng, 2, mo[i], H * 9 + [0, 0, -1.0], p.t[i], (.4, .9), (.15, .3, .9, 1.7), "smoke", drag=1.4, alpha=.6, spread=.4, vspread=(1.8, 1.8, 1.4)))
+            for i in np.flatnonzero((p.t > r_) & (p.t < r_ + .9)):                                                                       # a wet roar
+                out.append(fx.spawn(rng, 3, mo[i], H * 11 + [0, 0, -1.0], p.t[i], (.4, .9), (.05, .09, .03, .06), "snow", drag=.9, grav=4.0, alpha=1.0, spread=.5, vspread=(3.0, 3.0, 2.0)))
         elif n == "r_stomp":
             t = A("stomp"); q = np.mean([p.karts[k][at(t), :3] for k in STOMP], 0); out += _ring(rng, q + [0, 0, .1], t, 26, 9.0, r0=2.0) + [_burst(rng, q + [0, 0, .2], [0, 0, 1], t, 130, "spark", (4, 13), **SPARK), _burst(rng, q + [0, 0, .2], [0, 0, 2], t, 50, "gold", (3, 9), **CHIP)]
             for k in STOMP:

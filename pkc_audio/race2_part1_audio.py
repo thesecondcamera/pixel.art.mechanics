@@ -110,7 +110,7 @@ def build_sfx(cfg):
     put(t1("g_fight") - .3, sfx.whoosh(.6, True, -11)); put(t0("s_sky"), jingle(t1("s_sky") - t0("s_sky"), -17)); put(t0("s_down"), jingle(1.2, -23)); bed(t0("s_down"), t1("s_down"), (150, 163, 171), -25); put(t0("s_think"), jingle(2.0, -21))
     for k in range(3):
         put(ev["bubble"] - .30 + .10 * k, sfx.pop(-15 + 2 * k))
-    put(ev["bubble"], sfx.pop(-5)); put(ev["bubble"] + .55, sfx.shimmer(.9, -13)); put(ev["bubble"] + .80, sfx.beep(1320, .10, -16)); put(ev["bubble"] + .92, sfx.beep(1760, .16, -15))
+    put(ev["bubble"], sfx.pop(-5)); put(ev["bubble"] + .60, sfx.shimmer(.9, -13)); put(ev["bubble"] + 1.10, sfx.beep(1320, .10, -16)); put(ev["bubble"] + 1.22, sfx.beep(1760, .16, -15))
     put(t0("s_dive"), jingle(1.4, -13, 10)); put(t0("s_dive"), slide_whistle(1.2, False, -13)); put(t1("s_dive") - .75, sfx.whoosh(.95, True, -5)); bed(t0("s_steal"), t1("s_steal"), (126, 133, 141), -20); put(t0("s_steal"), jingle(5.1, -21))
     for k, t in enumerate(ev["grab"]):
         put(t - .06, sfx.whoosh(.25, True, -12)); put(t, sfx.pop(-6)); put(t, slide_whistle(.34, True, -17)); put(t + .72, sfx.thump(.25, -7)); put(t + .72, bell(1047 * 2 ** (k * 2 / 12), .6, -11))

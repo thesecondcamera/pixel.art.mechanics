@@ -27,7 +27,7 @@ voice:
     - {id: b1, group: A, text: "Up in the sky, Santa looks down.", note: "Suddenly soft, a fairy-tale storyteller.", t: 8.55, tempo: 1.14, caption: "SANTA|LOOKS DOWN"}
     - {id: b2, group: A, text: "Fifty tiny karts? He thinks they're TOYS!", note: "Storyteller, then a burst of delighted disbelief on TOYS.", t: 11.12}
     - {id: b3, group: A, text: "Oh no. He's coming DOWN!", note: "Alarmed, rising fast.", t: 13.95, caption: "HE'S COMING|DOWN!"}
-    - {id: b4, group: B, text: "{n14}!", note: "Shouting a name, as it happens.", t: 16.12, tempo: 1.3, parts: [[0, 0.98]]}
+    - {id: b4, group: B, text: "{n14}!", note: "Shouting a name, as it happens.", t: 16.0, tempo: 1.15, parts: [[0, 0.98]]}
     - {id: b5, group: B, text: "{n44}!", note: "Shouting a name, as it happens.", t: 16.94}
     - {id: b6, group: B, text: "{n38}!", note: "Shouting a name, as it happens.", t: 17.74}
     - {id: b7, group: B, text: "{n40}!", note: "Shouting a name, as it happens.", t: 18.54}
@@ -42,15 +42,15 @@ voice:
     - {id: c6, group: C, text: "{n47}, AGAIN!", note: "Shouting a name, laughing on AGAIN.", t: 34.34, tempo: 1.25, parts: [[0.2, 0.92], [1.28, 2.62]]}
     - {id: c7, group: C, text: "{n49}!", note: "Shouting a name, as it happens.", t: 33.14}
     - {id: c8, group: C, text: "{n42}!", note: "Shouting a name, as it happens.", t: 33.7}
-    - {id: c9, group: D, text: "{n46}!", note: "Shouting a name, as it happens.", t: 36.16}
-    - {id: c10, group: D, text: "{n21}!", note: "Shouting a name, as it happens.", t: 36.72}
-    - {id: c11, group: D, text: "{n16}!", note: "Shouting a name, as it happens.", t: 37.30}
-    - {id: c12, group: D, text: "{n26}!", note: "Shouting a name, as it happens.", t: 39.16}
-    - {id: c13, group: D, text: "{n18}!", note: "Shouting a name, as it happens.", t: 39.70}
+    - {id: c9, group: D, text: "{n46}!", note: "Shouting a name, as it happens.", t: 36.16, tempo: 1.2}
+    - {id: c10, group: D, text: "{n21}!", note: "Shouting a name, as it happens.", t: 36.72, tempo: 1.2}
+    - {id: c11, group: D, text: "{n16}!", note: "Shouting a name, as it happens.", t: 37.30, tempo: 1.2}
+    - {id: c12, group: D, text: "{n26}!", note: "Shouting a name, as it happens.", t: 39.16, tempo: 1.2}
+    - {id: c13, group: D, text: "{n18}!", note: "Shouting a name, as it happens.", t: 39.70, tempo: 1.2}
     - {id: c14, group: D, text: "{n30}!", note: "Shouting a name, as it happens.", t: 40.20}
     - {id: c15, group: D, text: "Three shots. Ten karts.", note: "Deadpan, impressed, like reading a statistic.", t: 40.62, tempo: 1.3, parts: [[0, 0.83], [1.38, 2.07]]}
     - {id: d1, group: E, text: "{n5} forgot to turn!", note: "Quick live commentary, amused.", t: 42.05, tempo: 1.15, caption: "FORGOT|TO TURN"}
-    - {id: d2, group: E, text: "Wait. Why is {n4} stopping?", note: "Confused, quick.", t: 44.12, tempo: 1.12, caption: "WHY STOP|NOW?"}
+    - {id: d2, group: E, text: "Wait. Why is {n4} stopping?", note: "Confused, quick.", t: 44.15, parts: [[0, 0.28], [0.72, 3.1]], caption: "WHY STOP|NOW?"}
     - {id: d3, group: E, text: "Oh. Too much Christmas dinner.", note: "Realising, very dry deadpan.", t: 46.98, tempo: 1.1, caption: "TOO MUCH|CHRISTMAS DINNER"}
     - {id: d4, group: E, text: "Send this to someone who ate too much!", note: "Laughing, straight to the viewer.", t: 49.22, tempo: 1.12}
     - {id: d5, group: E, text: "{n43}, into the gravel!", note: "Quick live commentary.", t: 51.20, caption: "INTO THE|GRAVEL!"}
@@ -61,7 +61,7 @@ voice:
     - {id: e3, group: F, text: "{n19}!", note: "Shouting a name, as it happens.", t: 61.12}
     - {id: e4, group: F, text: "{n39}!", note: "Shouting a name, as it happens.", t: 61.74}
     - {id: e5, group: F, text: "{n41}!", note: "Shouting a name, as it happens.", t: 62.32}
-    - {id: e6, group: F, text: "One foot. Three karts.", note: "Deadpan, flat.", t: 62.92, tempo: 1.32}
+    - {id: e6, group: F, text: "One foot. Three karts.", note: "Deadpan, flat.", t: 62.96, parts: [[0, 0.52], [1.17, 1.86]]}
     - {id: e7, group: F, text: "It's hungry! {n29}!", note: "Panic, then shouting the name.", t: 64.44, caption: "IT'S HUNGRY!"}
     - {id: e8, group: F, text: "And {n25}, for dessert.", note: "Very dry punchline, like a waiter.", t: 67.02, caption: "FOR DESSERT"}
     - {id: f1, group: G, text: "Twenty-five left! Who wins part two?", note: "Big stakes, straight to the viewer.", t: 68.72, tempo: 1.12}
@@ -83,13 +83,13 @@ events:                       # picture, graphics and sound read the same times
   toy_kart: 6
   gone: 23.05
   tank: 28.85
-  send: [47.90, 50.55]
+  send: [48.45, 50.55]
   eyes: 56.45
   trex: 58.98
   cta: 71.60
   go: 4.30
   bang: 7.10
-  bubble: 12.95
+  bubble: 12.58
   grab: [16.10, 16.90, 17.70, 18.50, 19.30]
   santa_card: [16.10, 16.10]
   boosts: 24.90
@@ -162,6 +162,7 @@ cards:                        # freeze cards: rows [kart, when the name comes in
   stomp_card: {rows: [[19, 61.10], [39, 61.70], [41, 62.20]], line: "1 FOOT, 3 KARTS", joke: 62.60, to: 63.70, props: [24]}
 
 tags: {g_fly: 15.0, g_pov: 13.0, g_fight: 14.0, g_end: 17.0}       # shots where everybody in the picture has a small name plate, as far as this many metres
+low_plate: 392                 # y of the tank driver's name plate, below the hull
 untagged: [8, 28]             # names left to the standings only
 
 heroes:                       # whose big plate is up

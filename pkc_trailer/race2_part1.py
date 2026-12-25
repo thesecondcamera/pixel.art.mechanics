@@ -110,6 +110,16 @@ class Reel(P1.Reel):
                 for d in range(3):
                     fill(im, x + 1 + d, 97 + d, 1, 1, RED); fill(im, x + 3 - d, 97 + d, 1, 1, RED)
 
+    def kept(self, ob, fr, karts, props):
+        return np.isin(ob, karts) | (np.isin(ob, props) & (fr.depth < 11.0))           # the foot, not the trees behind it
+
+    def card(self, im, t, fr):
+        """While he is still collecting, only the last three names, so that the list never hides him; then all five."""
+        keep = self.cards
+        self.cards = [(a, b, c, rows if b > a or t >= joke else [r for r in rows if r[1] <= t][-3:], line, joke, props) for a, b, c, rows, line, joke, props in keep]
+        on = super().card(im, t, fr); self.cards = keep
+        return on
+
     # --------------------------------------------------------------------------------------- moments
     def hook(self, im, t):
         ev = self.ev
@@ -127,7 +137,7 @@ class Reel(P1.Reel):
             for dy in (-1, 0, 1):
                 for dx in (-1, 0, 1):
                     e |= np.roll(np.roll(k, dy, 0), dx, 1)
-            o[e & ~k] = (*INK, 255); q = Image.fromarray(o, "RGBA"); s = min(92 / q.width, 74 / q.height); self._toy = q.resize((int(q.width * s), int(q.height * s)), Image.NEAREST) if s < 1 else q
+            o[e & ~k] = (*INK, 255); q = Image.fromarray(o, "RGBA"); s = min(108 / q.width, 84 / q.height); self._toy = q.resize((int(q.width * s), int(q.height * s)), Image.NEAREST) if s < 1 else q
         return self._toy
 
     def thought(self, im, t, fr):
@@ -135,7 +145,7 @@ class Reel(P1.Reel):
         u = t - self.ev["bubble"]; a = fr.anchors.get("santa")
         if u < 0 or a is None:
             return
-        k = min(ease_out(u / .16), 1.0); cx, cy, rx, ry = 165, 176, 146 * k, 52 * k; yy, xx = np.mgrid[0:H, 0:W]; m = np.zeros((H, W), bool); wob = 1.5 * math.sin(5 * t)
+        k = min(ease_out(u / .16), 1.0); cx, cy, rx, ry = 165, 172, 148 * k, 56 * k; yy, xx = np.mgrid[0:H, 0:W]; m = np.zeros((H, W), bool); wob = 1.5 * math.sin(5 * t)
         for i in range(13):
             g = 2 * np.pi * i / 13; m |= (xx - cx - rx * .80 * math.cos(g)) ** 2 + (yy - cy - ry * .62 * math.sin(g) - wob * math.sin(3 * g)) ** 2 < (30 * k) ** 2
         m |= ((xx - cx) / max(rx * .88, 1)) ** 2 + ((yy - cy) / max(ry * .85, 1)) ** 2 < 1
@@ -147,17 +157,17 @@ class Reel(P1.Reel):
         x = np.asarray(im).copy(); x[e, :3] = INK; x[m, :3] = WHITE; x[m & ~np.roll(m, -5, 0), :3] = (200, 206, 240); im.paste(Image.fromarray(x, "RGBA"))
         if u < .16:
             return
-        q = self.toy(); hop = int(4 * abs(math.sin(7 * t))); x0, y0 = 96, cy + 34; paste(im, q, x0, y0 - hop, "mb"); g = u - .55
+        q = self.toy(); hop = int(4 * abs(math.sin(7 * t))); x0, y0 = 100, cy + 40; paste(im, q, x0, y0 - hop, "mb"); g = u - .85
         if g > 0:                                                                            # the ribbon and its bow
             j = int((1 - ease_out(g / .12)) * 30); hh = q.height; fill(im, x0 - 4, y0 - hop - hh + 2, 8, hh - 4, RED); fill(im, x0 - 2, y0 - hop - hh + 2, 2, hh - 4, (255, 130, 130)); by = y0 - hop - hh - 2 - j
             for sg in (-1, 1):
                 for i in range(15):
                     h_ = 3 + int(5 * math.sin(math.pi * min(i / 11, 1))) if i < 12 else 2; fill(im, x0 + sg * (i + 2) - (sg < 0), by - h_, 1, 2 * h_, RED); fill(im, x0 + sg * (i + 2) - (sg < 0), by - h_, 1, 2, (255, 130, 130))
             fill(im, x0 - 4, by - 5, 8, 10, (190, 24, 40))
-        if u > .30:
-            paste(im, ps("TOYS!", RED, 2), 226, 131, "mt")
-        if u > .80:
-            z = int((1 - ease_out((u - .8) / .12)) * 20); paste(im, sprite(KID, KID_COL, 3), 248, 205 + z - int(5 * abs(math.sin(9 * t))), "mb")
+        if u > .60:
+            paste(im, ps("TOYS!", RED, 3), 226, 124, "mt")
+        if u > 1.10:
+            z = int((1 - ease_out((u - 1.1) / .12)) * 20); paste(im, sprite(KID, KID_COL, 3), 248, 205 + z - int(5 * abs(math.sin(9 * t))), "mb")
             for i in range(9):                                                               # a heart
                 w_ = (4, 8, 9, 9, 8, 6, 4, 2, 0)[i]; yh = 168 + 2 * i - int(3 * math.sin(6 * t)); fill(im, 190 - w_, yh, 2 * w_, 2, RED)
                 if i == 0:
@@ -187,7 +197,7 @@ class Reel(P1.Reel):
         """The moment to pass on."""
         a, b = self.ev["send"]
         if a <= t < b:
-            j = int((1 - ease_out((t - a) / .12)) * 60); y = 112 - j; ov.panel(im, 11, y, 308, 82, fill=WHITE, border=INK, alpha=1.0)
+            j = int((1 - ease_out((t - a) / .12)) * 60); y = 402 + j; ov.panel(im, 11, y, 308, 82, fill=WHITE, border=INK, alpha=1.0)
             paste(im, ps("SEND THIS TO SOMEONE", INK), 165, y + 9, "mt"); paste(im, ps("WHO ATE", RED, 2), 165, y + 25, "mt"); paste(im, ps("TOO MUCH", RED, 2), 165, y + 50, "mt")
             x, z = 280 + int(3 * math.sin(8 * t)), y + 62 - int(3 * abs(math.sin(8 * t)))                                # a paper plane
             for i in range(20):
@@ -245,6 +255,11 @@ class Reel(P1.Reel):
             self.eyes(im, t)
         if shot == "s_away":
             self.twinkle(im, t, fr)
+        if shot == "t_merge" and t >= ev["tank"] and (a := fr.anchors.get(f"kart:{F.DRIVER}")):       # the lower name below, clear of the gun
+            fr.anchors = {**fr.anchors, f"kart:{F.DRIVER}": [a[0], F.CFG["low_plate"], *a[2:]]}
+        for k, name in enumerate(("r_jaw1", "r_jaw2")):                       # above the head, not over the mouth
+            if shot == name and t > ev["bite"][k] + .4 and (a := fr.anchors.get(f"kart:{F.JAWS[k]}")):
+                fr.anchors = {**fr.anchors, f"kart:{F.JAWS[k]}": [a[0], a[1] - 46, *a[2:]]}
         if not self.card(im, t, fr):
             boxes = self.heroes(im, t, fr); star = {p for h in self.cfg["heroes"] if h["t0"] <= t < h["t1"] for p in h["karts"]}
             if shot in self.cfg["tags"]:
@@ -259,13 +274,14 @@ class Reel(P1.Reel):
         if shot == "o_poop":
             self.send(im, t)
         self.stamp(im, t, ev["tank"], F.SHOT["t_merge"]["t1"], ["TANK MODE!"])
-        self.stamp(im, t, ev["trex"], F.SHOT["r_enter"]["t1"], ["T-REX!"], 116, k=5)
+        self.stamp(im, t, ev["trex"], F.SHOT["r_enter"]["t1"], ["T-REX!"], 400, k=5)
         self.stamp(im, t, F.SHOT["g_end"]["t0"], ev["standing"], ["25 LEFT"], 116, GREEN, 4)
         for t0, dur, col in ((ev["go"], .06, (190, 255, 190)), (ev["bang"], .08, WHITE), (ev["boosts"], .14, CYAN), (ev["clank"][0], .05, WHITE), (ev["clank"][1], .06, WHITE), (ev["clank"][2], .10, WHITE), *((x, .05, (255, 220, 150)) for x in ev["fire"]), *((x, .12, WHITE) for x in ev["boom"]),
                              (ev["tree"], .10, WHITE), (ev["dig"], .06, WHITE), (ev["shove"][1], .08, WHITE), (ev["stomp"], .12, WHITE), *((x, .10, WHITE) for x in ev["bite"]), *((x, .04, GOLD) for x in ev["grab"])):
             if 0 <= t - t0 < dur:
                 dither_mix(im, col, 1 - (t - t0) / dur)
-        self.draw_captions(im, t)
+        if not ev["send"][0] <= t < ev["send"][1] and not (shot == "r_enter" and t >= ev["trex"]):
+            self.draw_captions(im, t)
         return im
 
 

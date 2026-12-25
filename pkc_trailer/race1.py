@@ -207,12 +207,16 @@ class Reel:
                 fill(im, x, 95, 8, 7, self.col(pid))
 
     # ------------------------------------------------------------------------------- freeze cards
+    def kept(self, ob, fr, karts, props):
+        """The pixels of a freeze card that keep their colours."""
+        return np.isin(ob, karts + props)
+
     def card(self, im, t, fr):
         for a, frozen_to, b, rows, line, joke, props in self.cards:
             if not a <= t < b:
                 continue
             if t < frozen_to:                                     # everything but the stars goes flat navy
-                ob = np.load(fr.base + "_p.npz")["obj"]; m = np.isin(ob, [1000 + p for p, _ in rows] + props)
+                m = self.kept(np.load(fr.base + "_p.npz")["obj"], fr, [1000 + p for p, _ in rows], props)
                 x = np.asarray(im).copy()
                 lum = x[..., :3].astype(int) @ np.array([3, 6, 1]) // 10
                 duo = np.where(lum[..., None] > 150, np.array([52, 48, 108]), np.where(lum[..., None] > 85, np.array([30, 30, 76]), np.array(NAVY)))
