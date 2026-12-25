@@ -505,8 +505,8 @@ BUILDERS = {"pad": pad, "underglow": underglow, "banana": banana, "wrench": wren
 
 def build(spec, col):
     """spec: {object name: (builder, *args)} -> objects, hidden until a plan shows them."""
-    from pkc_render import xmas_props
-    builders = {**BUILDERS, **xmas_props.BUILDERS}; out = {}
+    from pkc_render import fan_props, xmas_props
+    builders = {**BUILDERS, **xmas_props.BUILDERS, **fan_props.BUILDERS}; out = {}
     for name, (kind, *args) in spec.items():
         o = builders[kind](name, col, *args)
         o.hide_render = True

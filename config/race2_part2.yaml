@@ -1,0 +1,188 @@
+# Reel "Race 2, part 2": 25 karts, a tank, and the driver in last place. Times in seconds from the first frame.
+# Drivers are referred to by kart number only: usernames, looks, nicknames and the fan live in data/local/ (git-ignored).
+fps: 60
+duration: 70.6
+grid: data/local/race2_part1_grid.json
+nicknames: data/local/nicknames_race2_part2.yaml
+friend: data/local/friend_race2_part2.yaml
+
+voice:
+  engine: gemini
+  gemini_voice: Orus
+  take: fl_race2_part2
+  profile: |-
+    AUDIO PROFILE: The live commentator of a retro arcade kart race. A charismatic man with a warm, slightly
+    gravelly voice and a playful swagger, half sports commentator, half stand-up comedian.
+    THE SCENE: Christmas night at a pixel-art Monza. Two brothers have turned their karts into a tank, and the
+    driver in last place is about to have the night of a lifetime. He is having the best Christmas of his life.
+    DIRECTOR'S NOTES:
+    - Live and spontaneous, reacting to what he sees; never read-aloud. Real breaths, real laughs, wide pitch range.
+    - Lively sports-commentary pace, but every word clear, punchy consonants; the jokes land because he plays them straight.
+    - Drivers' names are shouted loud and clear, like a football commentator naming a goal scorer.
+    - Read every word exactly as written. Accent: General American.
+  fan:
+    gemini_voice: Fenrir
+    profile: |-
+      AUDIO PROFILE: A huge, friendly bear of a man in the grandstand of a kart race, a big deep chest voice, the loudest
+      and most loyal friend anybody ever had.
+      THE SCENE: Christmas night, a packed grandstand. His friend is in last place and scared. He jumps up and yells across the track.
+      DIRECTOR'S NOTES: Shouting at the top of his lungs from far away, hoarse, joyful, desperate to be heard. Accent: General American.
+  lines:
+    - {id: a1, group: A, text: "A kart race... with a TANK in it!", note: "Explosive opening, incredulous, huge energy, no warm-up.", t: 0.04, tempo: 1.08}
+    - {id: a2, group: A, text: "{n32}!", note: "Shouting a name, as it happens.", t: 2.35}
+    - {id: a3, group: A, text: "{n31}!", note: "Shouting a name, as it happens.", t: 2.95}
+    - {id: a4, group: A, text: "{n7}! The LEADER!", note: "Shouting a name, then shocked.", t: 3.55}
+    - {id: a5, group: A, text: "{n9}!", note: "Shouting a name, as it happens.", t: 6.25}
+    - {id: a6, group: A, text: "{n15}!", note: "Shouting a name, as it happens.", t: 6.90}
+    - {id: a7, group: A, text: "Two shots. FIVE karts.", note: "Deadpan, impressed, like reading a statistic.", t: 7.62, tempo: 1.2, parts: [[0, 0.83], [1.18, 2.40]]}
+    - {id: b1, group: B, text: "And in dead last... {n37}. Terrified.", note: "Suddenly low and sympathetic, very dry on the last word.", t: 9.34, tempo: 1.06, parts: [[0, 0.98], [1.32, 2.0]], caption: "IN DEAD LAST"}
+    - {id: b2a, piece: b2, group: "-", text: "Terrified.", t: 10.98, parts: [[0, 0.70]], caption: "TERRIFIED"}     # the recorder cut the pause a word late
+    - {id: b2, group: B, text: "Wait. Who is THAT?", note: "Confused, squinting at the stands, quick.", t: 11.86, parts: [[0.92, 1.18], [1.50, 2.68]]}
+    - {id: x1, group: FAN, text: "{n37}! Go WIN this thing!", note: "Yelling the name long and loud, then a rallying shout.", t: 13.35}
+    - {id: b3, group: B, text: "It's {friend}! With a friend boost!", note: "Recognising a hero, thrilled.", t: 16.10, tempo: 1.2}
+    - {id: b4, group: B, text: "Oh, {n37} is AWAKE now!", note: "Delighted, rising, engines igniting.", t: 18.85, tempo: 1.12}
+    - {id: c1, group: C, text: "One! Two! Three! FOUR!", note: "Counting overtakes, faster and more excited each time.", t: 21.10, parts: [[0, 0.42]]}
+    - {id: c1b, piece: c1, group: "-", text: "Two!", t: 21.80, parts: [[1.02, 1.45]]}
+    - {id: c1c, piece: c1, group: "-", text: "Three!", t: 22.50, parts: [[2.05, 2.62]]}
+    - {id: c1d, piece: c1, group: "-", text: "FOUR!", t: 23.20, parts: [[3.20, 4.0]]}
+    - {id: c2, group: C, text: "And in the middle, it's WAR!", note: "Big, relishing it.", t: 24.10, tempo: 1.1, parts: [[0, 0.42], [0.66, 2.05]], caption: "IN THE MIDDLE|IT'S WAR!"}
+    - {id: c3, group: C, text: "{n22} passes {n34}! {n10} passes {n17}!", note: "Fast live commentary, names loud and clear.", t: 25.85, tempo: 1.14, parts: [[0, 2.45], [2.68, 4.1]]}
+    - {id: c4, group: C, text: "{n37}, on TWO WHEELS!", note: "Total disbelief.", t: 29.30, caption: "ON TWO|WHEELS!"}
+    - {id: c5, group: C, text: "And now on the WALL?!", note: "Voice cracking upwards, laughing.", t: 31.90, parts: [[0, 0.18], [0.52, 1.75]], caption: "NOW ON|THE WALL?!"}
+    - {id: c6, group: C, text: "{n6} dives inside! {n45}! {n3}!", note: "Fast live commentary, names loud and clear.", t: 34.95, tempo: 1.05, parts: [[0, 1.74], [1.94, 2.52], [2.80, 3.48]]}
+    - {id: d1, group: D, text: "Third place. And in front... the tank.", note: "Suddenly hushed, dread, slow on the last word.", t: 38.20, parts: [[0, 0.98], [1.25, 1.92], [2.35, 3.12]], caption: "AND IN FRONT|THE TANK"}
+    - {id: d2, group: D, text: "Missed!", note: "Relief, sharp, shouted.", t: 41.75, parts: [[0.46, 0.94]]}
+    - {id: d3, group: D, text: "By a HAIR!", note: "Even more tense, shouted.", t: 43.45}
+    - {id: d4, group: D, text: "UNDER the wheels!", note: "Laughing with disbelief, shouted.", t: 45.50}
+    - {id: d5, group: D, text: "Shot number four...", note: "Dread, low, quick.", t: 47.15, parts: [[0, 0.24], [1.12, 2.12]], caption: "SHOT|NUMBER 4..."}
+    - {id: d6, group: D, text: "{n23}! {n20}! Both OUT!", note: "Shouting names, as it happens.", t: 49.05, tempo: 1.1}
+    - {id: d7, group: D, text: "But {n37}... {n37} is FLYING!", note: "Whispered awe, then exploding on FLYING.", t: 51.48, caption: "{n37} IS|FLYING!"}
+    - {id: d8, group: D, text: "Over the TANK! Into the LEAD!", note: "The peak of the race, screaming like a last-minute goal.", t: 54.80, parts: [[0, 0.88]], caption: "OVER|THE TANK!"}
+    - {id: d8b, piece: d8, group: "-", text: "Into the LEAD!", t: 56.45, parts: [[1.50, 2.50]], caption: "INTO|THE LEAD!"}
+    - {id: e1, group: E, text: "From LAST... to FIRST! {n37} WINS!", note: "Roaring arena announcer, triumphant.", t: 58.25, parts: [[0, 0.77], [0.97, 3.32]]}
+    - {id: e2, group: E, text: "And the tank? Second and third.", note: "Amused, quick, dry.", t: 61.45, tempo: 1.1, parts: [[0, 0.77], [1.00, 2.20]], caption: "2ND AND 3RD:|THE TANK"}
+    - {id: x2, group: FAN, text: "THAT'S MY FRIEND!", note: "Bursting with pride, voice breaking with joy, yelling to everybody.", t: 63.35}
+    - {id: e3, group: E, text: "Send this to your LOUDEST friend!", note: "Laughing, straight to the viewer.", t: 64.90, tempo: 1.12, parts: [[0, 0.39], [0.64, 2.82]]}
+    - {id: e4, group: E, text: "Comment KART, and race in the next one!", note: "Warm, inviting, a clear call to action, big smile.", t: 67.70}
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -7.0
+  clips: [[0.0, 118.84, 128.14, 0.12], [18.00, 50.0, 73.95, 0.15], [55.95, 92.55, 100.0, 0.10], [60.40, 154.80, 165.2, 0.3]]
+  # between them pkc_audio/race2_part2_audio.py: a trembling low note, the tank's ticking, Silent Night over the flight
+  silent: [51.10, 55.80]
+
+events:                       # picture, graphics and sound read the same times
+  tank: 0.10
+  fire: [1.55, 5.45, 41.10, 42.75, 44.75, 48.00]
+  boom: [1.82, 5.75, 41.85, 43.55, 45.65, 48.30]
+  fire1_card: [2.32, 3.95]
+  fire2_card: [6.22, 7.60]
+  spot: 12.55                 # he gets up
+  shout: 13.35
+  shout2: 14.70
+  heard: 16.45
+  boosts: 17.60
+  launch: 18.80
+  passes: [21.10, 21.80, 22.50, 23.20]
+  war: [26.75, 28.30]
+  tilt: [29.60, 31.35]
+  between: 30.45
+  wall: [32.15, 34.45]
+  dive: [36.00, 37.30]
+  through: 38.55
+  near: [41.50, 43.15, 45.15]
+  fire6_card: [48.82, 50.20]
+  over: 54.60
+  land: 56.20
+  click: 57.35
+  cross: 60.40
+  cross_tank: 61.45
+  proud: 63.35
+  send: [64.70, 66.95]
+  standing: 66.95
+  cta: 67.70
+
+# [from, to, speed]: the action clock. Freezes (the cards) stop it; only impacts and near misses are slowed
+slow:
+  - [1.82, 2.32, 0.40]
+  - [5.75, 6.22, 0.40]
+  - [30.10, 30.75, 0.50]
+  - [41.42, 41.80, 0.30]
+  - [43.02, 43.52, 0.25]
+  - [45.02, 45.62, 0.25]
+  - [48.30, 48.82, 0.40]
+  - [51.10, 55.40, 0.42]
+  - [56.20, 56.45, 0.45]
+  - [60.40, 60.90, 0.40]
+
+shots:                        # name = plan in pkc_anim/race2_part2.py
+  - {name: h_gun,   t0: 0.00,  t1: 4.95,  desc: "The tank ahead turns its gun on the viewer; three karts"}
+  - {name: h_two,   t0: 4.95,  t1: 9.25,  desc: "From above: two more"}
+  - {name: w_last,  t0: 9.25,  t1: 11.40, desc: "Kart 37, last, shaking"}
+  - {name: w_bear,  t0: 11.40, t1: 16.05, desc: "Somebody gets up in the stands"}
+  - {name: w_boost, t0: 16.05, t1: 20.40, desc: "Kart 37 hears it. The boost"}
+  - {name: c_four,  t0: 20.40, t1: 24.00, desc: "Four karts, left and right"}
+  - {name: c_war,   t0: 24.00, t1: 29.20, desc: "The others: two passes"}
+  - {name: c_two,   t0: 29.20, t1: 31.85, desc: "On two wheels between two karts"}
+  - {name: c_wall,  t0: 31.85, t1: 34.90, desc: "Along the snow bank, past six"}
+  - {name: c_curve, t0: 34.90, t1: 38.05, desc: "Sideways through the last corner"}
+  - {name: f_face,  t0: 38.05, t1: 40.85, desc: "Nothing in front but the tank"}
+  - {name: f_left,  t0: 40.85, t1: 42.45, desc: "First shot: past the wheels"}
+  - {name: f_hair,  t0: 42.45, t1: 44.45, desc: "Second: past the helmet"}
+  - {name: f_under, t0: 44.45, t1: 47.10, desc: "Third: under the wheels"}
+  - {name: f_hit,   t0: 47.10, t1: 51.10, desc: "Fourth: three karts in the air"}
+  - {name: f_moon,  t0: 51.10, t1: 55.80, desc: "Over the tank, across the moon"}
+  - {name: f_land,  t0: 55.80, t1: 58.10, desc: "Down in front of it"}
+  - {name: f_line,  t0: 58.10, t1: 63.05, desc: "The line"}
+  - {name: b_end,   t0: 63.05, t1: 70.60, desc: "The loudest friend; then the standings"}
+
+cards:                        # freeze cards: rows [kart, when the name comes in], joke and when, until when
+  fire1_card: {rows: [[32, 2.35], [31, 2.95], [7, 3.55]], line: "THE LEADER!", joke: 4.05, to: 4.95, props: []}
+  fire2_card: {rows: [[9, 6.25], [15, 6.90]], line: "2 SHOTS, 5 KARTS", joke: 7.62, to: 9.25, props: []}
+  fire6_card: {rows: [[23, 49.05], [20, 49.60]], line: "BOTH OUT!", joke: 50.40, to: 51.10, props: []}
+
+tags: {h_gun: 0.1, c_four: 26.0, c_two: 12.0, c_wall: 22.0, c_curve: 18.0, f_line: 26.0}      # shots where everybody in the picture has a small name plate, as far as this many metres
+untagged: [8, 28]             # names left to the standings only
+
+heroes:                       # whose big plate is up
+  - {t0: 9.35,  t1: 11.40, karts: [37]}
+  - {t0: 16.05, t1: 17.55, karts: [37]}
+  - {t0: 20.40, t1: 24.00, karts: [37]}
+  - {t0: 24.00, t1: 27.60, karts: [22, 34]}
+  - {t0: 27.60, t1: 29.20, karts: [10, 17]}
+  - {t0: 29.20, t1: 31.85, karts: [37]}
+  - {t0: 31.85, t1: 34.90, karts: [37]}
+  - {t0: 34.90, t1: 36.90, karts: [6, 45, 3]}
+  - {t0: 36.90, t1: 38.05, karts: [37]}
+  - {t0: 38.05, t1: 39.30, karts: [23, 20]}
+  - {t0: 39.30, t1: 40.85, karts: [2, 1]}
+  - {t0: 51.10, t1: 55.80, karts: [37]}
+  - {t0: 56.45, t1: 58.10, karts: [37]}
+  - {t0: 58.10, t1: 61.40, karts: [37]}
+  - {t0: 61.40, t1: 63.05, karts: [2, 1]}
+
+position:                     # the place of kart 37, from when
+  - [9.35, 20]
+  - [21.10, 19]
+  - [21.80, 18]
+  - [22.50, 17]
+  - [23.20, 16]
+  - [30.45, 14]
+  - [32.50, 13]
+  - [32.80, 12]
+  - [33.10, 11]
+  - [33.40, 10]
+  - [33.70, 9]
+  - [34.00, 8]
+  - [36.90, 7]
+  - [37.10, 6]
+  - [37.30, 5]
+  - [38.55, 3]
+  - [56.20, 1]
+
+place_off: [[10.90, 20.40], [24.00, 29.20], [34.90, 36.90], [48.80, 51.10]]      # shots where the place would cover something, or is not about him
+
+order: [6, 3, 45, 17, 10, 22, 8, 34, 28, 36, 27, 12, 13, 35, 11]      # places 4 to 18, drawn by lot
+
+out_at: {32: 1.82, 31: 1.82, 7: 1.82, 9: 5.75, 15: 5.75, 23: 48.30, 20: 48.30}

@@ -336,9 +336,10 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--frames", default=None, help="global frame range a:b (inclusive a, exclusive b)")
-    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear", "race1_part2", "race2_open", "race2_pick", "race2_more", "race2_part1"))
+    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear", "race1_part2", "race2_open", "race2_pick", "race2_more", "race2_part1", "race2_part2"))
     ap.add_argument("--near", type=int, default=0, help="race1_clear: skip positions with a rendered one this near (twelfths of a frame)")
     ap.add_argument("--threads", type=int, default=0, help="Cycles threads (several processes at once: 1 each)")
+    ap.add_argument("--prefilter", default="ACCURATE", choices=("ACCURATE", "FAST"), help="denoiser guides: FAST takes a third off every frame, the pixel-art result looks the same")
     a = ap.parse_args()
     if a.reel == "formation":
         from pkc_anim import formation as F
@@ -352,9 +353,12 @@ def main():
         from pkc_anim import race1_part2 as F
         every, get, sub = list(F.PLANS), F.plan, "race1_part2/"
         stage = Stage(a.samples, F.DRIVERS, F.PROPS)
-    elif a.reel == "race2_part1":
-        from pkc_anim import race2_part1 as F
-        every, get, sub = list(F.PLANS), F.plan, "race2_part1/"
+    elif a.reel in ("race2_part1", "race2_part2"):
+        if a.reel == "race2_part1":
+            from pkc_anim import race2_part1 as F
+        else:
+            from pkc_anim import race2_part2 as F
+        every, get, sub = list(F.PLANS), F.plan, a.reel + "/"
         stage = Stage(a.samples, F.DRIVERS, F.PROPS)
     elif a.reel == "race2_open":
         from pkc_anim import race2_open as F
@@ -380,6 +384,7 @@ def main():
     else:
         every, get, sub = S.all_plans(), S.plan, ""
         stage = Stage(a.samples)
+    stage.sc.cycles.denoising_prefilter = a.prefilter
     if a.threads:
         stage.sc.render.threads_mode = "FIXED"; stage.sc.render.threads = a.threads
     names = every if a.shots == ["all"] else a.shots
