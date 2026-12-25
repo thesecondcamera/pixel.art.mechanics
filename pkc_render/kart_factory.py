@@ -21,6 +21,7 @@ import bpy
 from mathutils import Matrix, Quaternion
 import yaml
 
+from pkc_look import garage
 from pkc_render.decal_text import render_decal
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,7 +40,7 @@ def palette():
     if _palette is None:
         with open(PALETTE) as f:
             _palette = yaml.safe_load(f)["kart_colors"]
-    return _palette
+    return {**_palette, **garage.ENTRIES}
 
 
 def template_info():
@@ -84,13 +85,13 @@ def _collection(scene, name):
     return col
 
 
-def decal_material(pid: str, username: str, region: str, aspect: float) -> bpy.types.Material:
+def decal_material(pid: str, username: str, region: str, aspect: float, outline_px: int = 1) -> bpy.types.Material:
     """One material + image per kart and region. Images are cached on disk by content hash."""
     os.makedirs(DECAL_DIR, exist_ok=True)
-    key = hashlib.sha1(f"{username}|{region}|{aspect:.3f}|v{DECAL_VERSION}".encode()).hexdigest()[:10]
+    key = hashlib.sha1(f"{username}|{region}|{aspect:.3f}|v{DECAL_VERSION}{'' if outline_px == 1 else f'|o{outline_px}'}".encode()).hexdigest()[:10]
     path = os.path.join(DECAL_DIR, f"{pid}_{region}_{key}.png")
     if not os.path.exists(path):
-        render_decal(username, aspect).save(path)
+        render_decal(username, aspect, outline_px=outline_px).save(path)
     img = bpy.data.images.load(path, check_existing=True)
     img.alpha_mode = "STRAIGHT"
     img.colorspace_settings.name = "sRGB"
@@ -132,14 +133,17 @@ def make_kart(scene, participant_id, username: str, color_key: str, number: int 
             o["pkc_color"] = lin; o["pkc_metallic"] = met
         parts[part] = o
 
-    body = parts["body"]
+    body = parts["body"]; look = pal.get("look"); busy = look and (look["line"], look["shape"]) != ("none", "none")
     for region, aspect in (("wing", info["decal_wing_aspect"]), ("rear", info["decal_rear_aspect"])):
         idx = next(i for i, m in enumerate(body.data.materials) if m and m.name.startswith(f"PKC_Decal_TEMPLATE_{region}"))
         slot = body.material_slots[idx]
         slot.link = "OBJECT"
-        slot.material = decal_material(pid, username, region, aspect)
+        slot.material = decal_material(pid, username, region, aspect, 2 if busy else 1)
     for w in ("wheel_FL", "wheel_FR", "wheel_RL", "wheel_RR"):
         parts[w].rotation_mode = "XYZ"               # R = Rz(steer) . Rx(spin)
+    if look:                                  # painted in the website's garage
+        from pkc_render.garage_paint import paint
+        paint(root, pal["look"])
     return root
 
 

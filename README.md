@@ -15,6 +15,7 @@ Next: the championship engine (M6: points, engagement, episodes).
 - [docs/05_TRAILER_STORYBOARD.md](docs/05_TRAILER_STORYBOARD.md): trailer shots, voice, graphics, animatic
 - [docs/06_PADDOCK_APP.md](docs/06_PADDOCK_APP.md): registration app (rules, referrals, Instagram API, data)
 - [docs/07_FORMATION_LAP.md](docs/07_FORMATION_LAP.md): pre-race reel (idea, files, commands, what still has to be built)
+- [docs/13_GARAGE_KARTS.md](docs/13_GARAGE_KARTS.md): karts painted on the website, in the videos
 - [docs/GUIDA_APP_REGISTRAZIONE.md](docs/GUIDA_APP_REGISTRAZIONE.md): owner guide to the registration app (Italian)
 
 ## Registration app (Paddock)

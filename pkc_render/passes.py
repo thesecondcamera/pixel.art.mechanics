@@ -16,7 +16,7 @@ import json
 import os
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 KART_BASE = 1000
 CLASS_INDEX = {
@@ -62,6 +62,11 @@ def tag_kart(root):
     return idx
 
 
+def _ground(root):
+    loc, rot, _ = bpy.data.objects[f"{root.name}.chassis"].matrix_world.decompose()
+    return Matrix.LocRotScale(loc, rot, None).inverted()
+
+
 def frame_meta(scene, cam, sun, kart_roots=(), look_overrides=None):
     """Camera frame corner directions (world), sun direction, index maps."""
     scene.view_layers[0].update()
@@ -78,6 +83,8 @@ def frame_meta(scene, cam, sun, kart_roots=(), look_overrides=None):
         "sun": {"to_sun": list(to_sun), "energy": sun.data.energy},
         "class_index": {str(v): k for k, v in CLASS_INDEX.items()},
         "karts": {str(KART_BASE + int(r["pkc_participant_id"])): r["pkc_color_key"] for r in kart_roots},
+        # world -> kart, for the light under the karts of the garage
+        "kart_ground": {str(KART_BASE + int(r["pkc_participant_id"])): [list(v) for v in _ground(r)] for r in kart_roots},
         "usernames": {str(KART_BASE + int(r["pkc_participant_id"])): r["pkc_username"] for r in kart_roots},
         "frame": scene.frame_current,
         **({"look_overrides": look_overrides} if look_overrides else {}),

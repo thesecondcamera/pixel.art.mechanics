@@ -20,7 +20,8 @@ import yaml
 from scipy.ndimage import gaussian_filter
 from scipy.spatial import cKDTree
 
-from pkc_look.color import (bayer, hex_to_srgb, hue_shifted_ramp, linear_to_oklab, oklab_to_srgb,
+from pkc_look import garage
+from pkc_look.color import (bayer, hex_to_srgb, hue_shifted_ramp, linear_to_oklab, oklab_to_linear, oklab_to_srgb,
                             srgb_to_linear, srgb_to_oklab)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,8 +35,13 @@ def load_look(path=os.path.join(ROOT, "config/look.yaml"), kart_palette=os.path.
     with open(path) as f:
         look = yaml.safe_load(f)
     with open(kart_palette) as f:
-        look["kart_colors"] = yaml.safe_load(f)["kart_colors"]
+        look["kart_colors"] = {**yaml.safe_load(f)["kart_colors"], **garage.ENTRIES}
     return look
+
+
+def forget_palettes():
+    """After pkc_look.garage.use(): the next load_look() sees the karts of the garage."""
+    load_look.cache_clear(); palette_for.cache_clear(); _PAL_CACHE.clear()
 
 
 class Palette:
@@ -46,8 +52,13 @@ class Palette:
         ramps = dict(look["ramps"])
         kr = look["kart_ramp"]
         for key, c in look["kart_colors"].items():
-            ramps[f"kart_{key}"] = hue_shifted_ramp(c["hex"], steps=kr["steps"], shadow_hue=kr["shadow_hue"],
-                                                    light_hue=kr["light_hue"], **c.get("ramp", {}))
+            opt = dict(steps=kr["steps"], shadow_hue=kr["shadow_hue"], light_hue=kr["light_hue"])
+            ramps[f"kart_{key}"] = hue_shifted_ramp(c["hex"], **opt, **c.get("ramp", {}))
+            for i, h in enumerate(c.get("extra", ())):         # the other colours of a kart painted in the garage
+                ramps[f"kart_{key}+{i}"] = hue_shifted_ramp(h, **opt)
+            glow = c.get("look", {}).get("glow", "none")
+            if glow != "none":
+                ramps[f"glow_{key}"] = hue_shifted_ramp(glow, **opt)
         self.ramps = ramps
         hexes, self.index = [], {}
         for name, ramp in ramps.items():
@@ -63,14 +74,19 @@ class Palette:
     def ramp_idx(self, name):
         return np.array([self.index[h] for h in self.ramps[name]])
 
+    def kart_ramps(self, key):
+        return [f"kart_{key}"] + [f"kart_{key}+{i}" for i in range(len(self.look["kart_colors"][key].get("extra", ())))]
+
     def group(self, name):
-        """name: a group from look.yaml, or 'kart:<colour>' / 'decal:<colour>'."""
+        """name: a group from look.yaml, or 'kart:<colour>' / 'decal:<colour>' / 'glow:<colour>' (road lit by a kart)."""
         if name not in self._groups:
             g = self.look["groups"]
             if name.startswith("kart:"):
-                ramps = [f"kart_{name[5:]}"] + g["kart_parts"]
+                ramps = self.kart_ramps(name[5:]) + g["kart_parts"]
             elif name.startswith("decal:"):
-                ramps = [f"kart_{name[6:]}"] + g["decal"]
+                ramps = self.kart_ramps(name[6:]) + g["decal"]
+            elif name.startswith("glow:"):
+                ramps = [f"glow_{name[5:]}"] + g["road"]
             else:
                 ramps = g[name]
             idx = np.unique(np.concatenate([self.ramp_idx(r) for r in ramps]))
@@ -149,6 +165,18 @@ def neighbours(a, fill):
     """4-neighbour shifted copies of a 2D array (up, down, left, right), edges padded with `fill`."""
     p = np.pad(a, 1, mode="constant", constant_values=fill)
     return p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]
+
+
+def glow_weight(pose, dirs, depth, meta, g):
+    """0..1 per pixel: the soft rectangle of light of the website's karts, on whatever lies at the level of the wheels.
+    pose: world -> kart matrix (4x4)."""
+    M = np.asarray(pose, dtype=np.float32); fwd = np.sum(list(meta["camera"]["frame_dirs"].values()), axis=0); fwd = fwd / np.linalg.norm(fwd)
+    ray = depth / np.maximum(dirs @ fwd, 1e-3)                  # Cycles' depth is the distance from the camera plane
+    p = np.asarray(meta["camera"]["location"], dtype=np.float32) + dirs * np.minimum(ray, 1e4)[..., None]
+    q = p @ M[:3, :3].T + M[:3, 3]
+    hx, hy = g["half_size_m"]; ix, iy = g["inner"]
+    d = np.hypot(np.maximum(np.abs(q[..., 0] / hx) - ix, 0) / (1 - ix), np.maximum(np.abs(q[..., 1] / hy) - iy, 0) / (1 - iy))
+    return np.clip(1 - d, 0, 1) ** 2 * (np.abs(q[..., 2]) < g["height_m"])
 
 
 # --------------------------------------------------------------------------------------------- main
@@ -246,6 +274,21 @@ def stylise(beauty, depth, obj, mat, glossy, meta, look=None, prev=None, return_
         for n in neighbours(depth, 1e10):
             far |= n > depth * (1 + ol["env_relative_jump"])
         lab[..., 0] -= np.where(env & far, ol["env_darken"], 0.0)
+
+    # 3b. the light a garage kart throws on the road around it
+    for idx, colr in kart_colour.items():
+        glow = look["kart_colors"][colr].get("look", {}).get("glow", "none")
+        pose = meta.get("kart_ground", {}).get(str(idx))
+        if glow == "none" or pose is None:
+            continue
+        gw = look["glow"]
+        w = glow_weight(pose, dirs, depth, meta, gw) * ~(kart | sky)
+        sel = w > gw["floor"]
+        if not sel.any():
+            continue
+        # light adds up: the grain and the shadows of the road stay visible through it
+        lab[sel] = linear_to_oklab(np.clip(oklab_to_linear(lab[sel]), 0, 1) + srgb_to_linear(hex_to_srgb(glow)) * (w[sel] * gw["strength"])[:, None])
+        gid_names.append(f"glow:{colr}"); gid[sel] = len(gid_names) - 1
 
     # 4. palette mapping per surface group, ordered dither between neighbouring palette colours
     dz = look["dither"]

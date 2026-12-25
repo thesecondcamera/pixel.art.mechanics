@@ -77,6 +77,14 @@ glint:
   hot_fraction: 0.003        # brightest of all -> near-white
   min_glossy: 1.0            # never glint below this glossy-direct luminance (linear)
 
+glow:
+  # light under the karts painted in the website's garage: the soft rectangle of its src/kart.js, laid on the ground
+  half_size_m: [1.30, 1.75]  # wider than there: on the track the kart is seen from low down and hides most of it
+  inner: [0.10, 0.25]        # share of the half size that is fully lit
+  strength: 0.70
+  floor: 0.03                # below this the road keeps its own palette
+  height_m: 0.12             # only what lies this close to the plane of the wheels: a kart in the air lights nothing
+
 tone:
   # per surface group: OKLab L offset and chroma multiplier, after the global grade
   road: {dL: -0.07, sat: 1.0, contrast: 1.15}

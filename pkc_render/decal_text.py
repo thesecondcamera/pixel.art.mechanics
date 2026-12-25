@@ -70,9 +70,10 @@ def layout(username: str, aspect: float):
     return best
 
 
-def render_decal(username: str, aspect: float, min_out_w: int = 1024) -> Image.Image:
+def render_decal(username: str, aspect: float, min_out_w: int = 1024, outline_px: int = 1) -> Image.Image:
     """RGBA decal for a surface of the given aspect (width/height). Returns an image whose aspect
-    matches the surface to within one design pixel, upscaled by an integer factor >= min_out_w wide."""
+    matches the surface to within one design pixel, upscaled by an integer factor >= min_out_w wide.
+    outline_px: 2 on a painted livery, where the letters need more black around them."""
     _, kind, lines, bw, bh, cap = layout(username, aspect)
     cw, ch = canvas(username, aspect)          # design px, respecting the aspect and the MAX_CAP clamp
     im = Image.new("L", (cw, ch), 0)
@@ -83,7 +84,7 @@ def render_decal(username: str, aspect: float, min_out_w: int = 1024) -> Image.I
         d.text(((cw - lw) // 2, y), ln, font=font(), fill=255)
         y += GLYPH + LINE_GAP
     glyph = np.array(im) > 0
-    outline = ndi.binary_dilation(glyph, structure=np.ones((3, 3), bool))
+    outline = ndi.binary_dilation(glyph, structure=np.ones((3, 3), bool), iterations=outline_px)
     shadow = np.zeros_like(outline); shadow[1:, 1:] = outline[:-1, :-1]; shadow &= ~outline
     rgba = np.zeros((ch, cw, 4), np.uint8)
     rgba[shadow] = (0, 0, 0, 150)
