@@ -416,8 +416,8 @@ def finish(name, col, half=5.7):
 
 
 def _ring(bm, R, r, M, seg=40, sides=8):
-    n = len(bm.verts); torus(bm, R, r, seg=seg, sides=sides, axis="Y"); bm.verts.ensure_lookup_table()
-    bmesh.ops.transform(bm, matrix=M, verts=bm.verts[n:])
+    old = set(bm.verts); torus(bm, R, r, seg=seg, sides=sides, axis="Y")          # not verts[n:]: freed slots are reused, the order is not the age
+    bmesh.ops.transform(bm, matrix=M, verts=[v for v in bm.verts if v not in old])
 
 
 def piston(name, col, what):
@@ -505,9 +505,10 @@ BUILDERS = {"pad": pad, "underglow": underglow, "banana": banana, "wrench": wren
 
 def build(spec, col):
     """spec: {object name: (builder, *args)} -> objects, hidden until a plan shows them."""
-    out = {}
+    from pkc_render import xmas_props
+    builders = {**BUILDERS, **xmas_props.BUILDERS}; out = {}
     for name, (kind, *args) in spec.items():
-        o = BUILDERS[kind](name, col, *args)
+        o = builders[kind](name, col, *args)
         o.hide_render = True
         out[name] = o
     return out

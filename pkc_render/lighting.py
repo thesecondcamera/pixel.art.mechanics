@@ -23,6 +23,14 @@ def golden_hour(scene, elevation_deg=8.0, azimuth_deg=200.0, sun_strength=7.0, s
     return sun
 
 
+def moonlight(scene, elevation_deg=28.0, azimuth_deg=200.0, strength=2.6, ambient=0.55, colour=(0.62, 0.76, 1.0), sky=(0.16, 0.22, 0.62)):
+    """A bright moon and an even blue sky: night that can still be read on a phone. Angles as in golden_hour."""
+    sun = golden_hour(scene, elevation_deg, azimuth_deg, strength, 0.0, colour); sun.data.angle = math.radians(2.5)
+    nt = scene.world.node_tree; nt.nodes.clear(); bg = nt.nodes.new("ShaderNodeBackground"); out = nt.nodes.new("ShaderNodeOutputWorld")
+    bg.inputs["Color"].default_value = (*sky, 1.0); bg.inputs["Strength"].default_value = ambient; nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+    return sun
+
+
 def cycles_preset(scene, w=360, h=640, samples=32, supersample=1):
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"

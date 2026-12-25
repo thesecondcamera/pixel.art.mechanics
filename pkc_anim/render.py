@@ -33,7 +33,7 @@ sys.path.insert(0, ROOT)
 from pkc_anim import shots as S  # noqa: E402
 from pkc_anim.motion import zero_phase  # noqa: E402
 from pkc_render.kart_factory import make_kart, place, pose_wheels  # noqa: E402
-from pkc_render.lighting import cycles_preset, golden_hour  # noqa: E402
+from pkc_render.lighting import cycles_preset, golden_hour, moonlight  # noqa: E402
 from pkc_render.lookdev import PRESETS  # noqa: E402
 from pkc_render.passes import frame_meta, render_with_passes, setup_passes, tag_kart  # noqa: E402
 from pkc_render.test_kart import ground_pose  # noqa: E402
@@ -75,6 +75,8 @@ class Stage:
         self.glow = slot_glow(fx); self.glow.hide_render = True
         li = bpy.data.lights.new("FX_BEAM", "POINT"); li.color = (0.35, 1.0, 0.95); li.shadow_soft_size = 0.6
         self.beam = bpy.data.objects.new("FX_BEAM", li); fx.objects.link(self.beam); self.beam.hide_render = True
+        li = bpy.data.lights.new("FX_FILL", "SPOT"); li.color = (1.0, 0.90, 0.80); li.shadow_soft_size = 0.8; li.spot_size = 0.95; li.spot_blend = 1.0
+        self.fill = bpy.data.objects.new("FX_FILL", li); fx.objects.link(self.fill); self.fill.hide_render = True
         self.void = None
         self.objects = {}
         if props:
@@ -102,8 +104,11 @@ class Stage:
     def set_preset(self, name):
         """A named lookdev preset, or an explicit (elevation, azimuth, sun strength, sky strength)."""
         if name != self.preset:
-            el, az, ss, sk = PRESETS[name] if isinstance(name, str) else name
-            self.sun = golden_hour(self.sc, elevation_deg=el, azimuth_deg=az, sun_strength=ss, sky_strength=sk)
+            if name[0] == "night":
+                self.sun = moonlight(self.sc, *name[1:])
+            else:
+                el, az, ss, sk = PRESETS[name] if isinstance(name, str) else name
+                self.sun = golden_hour(self.sc, elevation_deg=el, azimuth_deg=az, sun_strength=ss, sky_strength=sk)
             self.preset = name
 
     def ground(self, plan, roots):
@@ -175,6 +180,9 @@ class Stage:
             if not o.hide_render:
                 x, y, z, rx, ry, rz, sc_ = v[i][:7]
                 o.location = (x, y, z); o.rotation_euler = (rx, ry, rz); o.scale = (sc_,) * 3
+                if name in P.get("shape", {}):                                       # a mesh that moves: an animal, a tank track
+                    from pkc_render.xmas_props import reshape
+                    reshape(o, P["shape"][name][i])
                 if name in P.get("object_scale", {}):                                # squash and stretch of a prop
                     o.scale = tuple(sc_ * float(k) for k in P["object_scale"][name][i])
         for name, e in P.get("lights", {}).items():
@@ -217,6 +225,9 @@ class Stage:
             loc, tgt = M @ Vector(cl[i]), M @ Vector(ll[i])
             roll = -(M.to_euler("ZXY").y)
         q = (tgt - loc).to_track_quat("-Z", "Y")
+        if plan.scene != "void":                        # a soft lamp above the camera, so that faces read against the moon
+            g = float(P["fill_light"][i]) if P.get("fill_light") is not None else 0.0; at = loc + Vector((0, 0, 1.3)); away = tgt - at
+            self.fill.hide_render = g <= 0.0; self.fill.location = at; self.fill.rotation_euler = away.to_track_quat("-Z", "Y").to_euler(); self.fill.data.energy = g * 4 * np.pi * away.length_squared
         p, yw, rl = plan.cam_rot[i]
         q = q @ Euler((p, yw, rl + roll), "XYZ").to_quaternion()
         cam.location = loc
@@ -325,7 +336,7 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--frames", default=None, help="global frame range a:b (inclusive a, exclusive b)")
-    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear", "race1_part2", "race2_open", "race2_pick", "race2_more"))
+    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear", "race1_part2", "race2_open", "race2_pick", "race2_more", "race2_part1"))
     ap.add_argument("--near", type=int, default=0, help="race1_clear: skip positions with a rendered one this near (twelfths of a frame)")
     ap.add_argument("--threads", type=int, default=0, help="Cycles threads (several processes at once: 1 each)")
     a = ap.parse_args()
@@ -340,6 +351,10 @@ def main():
     elif a.reel == "race1_part2":
         from pkc_anim import race1_part2 as F
         every, get, sub = list(F.PLANS), F.plan, "race1_part2/"
+        stage = Stage(a.samples, F.DRIVERS, F.PROPS)
+    elif a.reel == "race2_part1":
+        from pkc_anim import race2_part1 as F
+        every, get, sub = list(F.PLANS), F.plan, "race2_part1/"
         stage = Stage(a.samples, F.DRIVERS, F.PROPS)
     elif a.reel == "race2_open":
         from pkc_anim import race2_open as F

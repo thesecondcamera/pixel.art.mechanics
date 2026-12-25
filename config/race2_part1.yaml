@@ -1,0 +1,180 @@
+# Reel "Race 2, part 1": Christmas night, 50 karts start, 25 go out. Times in seconds from the first frame.
+# Drivers are referred to by kart number only: usernames, looks and spoken nicknames live in data/local/ (git-ignored).
+fps: 60
+duration: 74.6
+grid: data/local/race2_part1_grid.json          # the grid with the garage looks (pkc_look/garage.py)
+nicknames: data/local/nicknames_race2_part1.yaml
+
+voice:
+  engine: gemini
+  gemini_voice: Orus
+  take: fl_race2_part1
+  profile: |-
+    AUDIO PROFILE: The live commentator of a retro arcade kart race. A charismatic man with a warm, slightly
+    gravelly voice and a playful swagger, half sports commentator, half stand-up comedian.
+    THE SCENE: Christmas night at a pixel-art Monza. Fifty karts race under the stars and get wiped out in more and
+    more ridiculous ways right in front of him. He is having the best Christmas of his life.
+    DIRECTOR'S NOTES:
+    - Live and spontaneous, reacting to what he sees; never read-aloud. Real breaths, real laughs, wide pitch range.
+    - Lively sports-commentary pace, but every word clear, punchy consonants; the jokes land because he plays them straight.
+    - Drivers' names are shouted loud and clear, like a football commentator naming a goal scorer.
+    - Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: a1, group: A, text: "Fifty pilots. ONE winner.", note: "Explosive opening, huge energy, no warm-up.", t: 0.05, parts: [[0, 1.28], [1.72, 2.45]]}
+    - {id: a2, group: A, text: "And it might be YOU!", note: "Pointing straight at the viewer, a grin.", t: 2.38, tempo: 1.26}
+    - {id: a3, group: A, text: "GO GO GO!", note: "Race start, shouted, fast.", t: 4.36}
+    - {id: a4, group: A, text: "It's Christmas night, and NOBODY is being nice!", note: "Delighted by the violence, quick.", t: 5.75, tempo: 1.1, caption: "NOBODY IS|BEING NICE!"}
+    - {id: b1, group: A, text: "Up in the sky, Santa looks down.", note: "Suddenly soft, a fairy-tale storyteller.", t: 8.55, tempo: 1.14, caption: "SANTA|LOOKS DOWN"}
+    - {id: b2, group: A, text: "Fifty tiny karts? He thinks they're TOYS!", note: "Storyteller, then a burst of delighted disbelief on TOYS.", t: 11.12}
+    - {id: b3, group: A, text: "Oh no. He's coming DOWN!", note: "Alarmed, rising fast.", t: 13.95, caption: "HE'S COMING|DOWN!"}
+    - {id: b4, group: B, text: "{n14}!", note: "Shouting a name, as it happens.", t: 16.12, tempo: 1.3, parts: [[0, 0.98]]}
+    - {id: b5, group: B, text: "{n44}!", note: "Shouting a name, as it happens.", t: 16.94}
+    - {id: b6, group: B, text: "{n38}!", note: "Shouting a name, as it happens.", t: 17.74}
+    - {id: b7, group: B, text: "{n40}!", note: "Shouting a name, as it happens.", t: 18.54}
+    - {id: b8, group: B, text: "{n33}!", note: "Shouting a name, as it happens.", t: 19.32}
+    - {id: b9, group: B, text: "All in the sack!", note: "Laughing, incredulous.", t: 20.08, parts: [[0, 1.18]]}
+    - {id: b10, group: B, text: "Five karts gone. Five very lucky kids.", note: "Warm, then a dry deadpan punchline.", t: 21.30, tempo: 1.24, caption: "FIVE VERY|LUCKY KIDS"}
+    - {id: c1, group: C, text: "{n1} and {n2}! One friend boost EACH!", note: "Breaking news, thrilled.", t: 23.85}
+    - {id: c2, group: C, text: "Brothers, MERGE!", note: "Heroic arena shout, like a robot cartoon.", t: 26.62, parts: [[0, 0.64], [0.90, 1.88]], caption: "BROTHERS,|MERGE!"}
+    - {id: c3, group: C, text: "They made a TANK?!", note: "Total disbelief, voice cracking upwards.", t: 28.9, parts: [[0.54, 1.84]]}
+    - {id: c4, group: C, text: "{n2} drives. {n1} shoots.", note: "Low, ominous, delighted.", t: 30.24, tempo: 1.15, parts: [[0, 0.98], [1.32, 2.36]], caption: "{n2} DRIVES|{n1} SHOOTS"}
+    - {id: c5, group: C, text: "{n24}!", note: "Shouting a name, as it happens.", t: 32.5}
+    - {id: c6, group: C, text: "{n47}, AGAIN!", note: "Shouting a name, laughing on AGAIN.", t: 34.34, tempo: 1.25, parts: [[0.2, 0.92], [1.28, 2.62]]}
+    - {id: c7, group: C, text: "{n49}!", note: "Shouting a name, as it happens.", t: 33.14}
+    - {id: c8, group: C, text: "{n42}!", note: "Shouting a name, as it happens.", t: 33.7}
+    - {id: c9, group: D, text: "{n46}!", note: "Shouting a name, as it happens.", t: 36.16}
+    - {id: c10, group: D, text: "{n21}!", note: "Shouting a name, as it happens.", t: 36.72}
+    - {id: c11, group: D, text: "{n16}!", note: "Shouting a name, as it happens.", t: 37.30}
+    - {id: c12, group: D, text: "{n26}!", note: "Shouting a name, as it happens.", t: 39.16}
+    - {id: c13, group: D, text: "{n18}!", note: "Shouting a name, as it happens.", t: 39.70}
+    - {id: c14, group: D, text: "{n30}!", note: "Shouting a name, as it happens.", t: 40.20}
+    - {id: c15, group: D, text: "Three shots. Ten karts.", note: "Deadpan, impressed, like reading a statistic.", t: 40.62, tempo: 1.3, parts: [[0, 0.83], [1.38, 2.07]]}
+    - {id: d1, group: E, text: "{n5} forgot to turn!", note: "Quick live commentary, amused.", t: 42.05, tempo: 1.15, caption: "FORGOT|TO TURN"}
+    - {id: d2, group: E, text: "Wait. Why is {n4} stopping?", note: "Confused, quick.", t: 44.12, tempo: 1.12, caption: "WHY STOP|NOW?"}
+    - {id: d3, group: E, text: "Oh. Too much Christmas dinner.", note: "Realising, very dry deadpan.", t: 46.98, tempo: 1.1, caption: "TOO MUCH|CHRISTMAS DINNER"}
+    - {id: d4, group: E, text: "Send this to someone who ate too much!", note: "Laughing, straight to the viewer.", t: 49.22, tempo: 1.12}
+    - {id: d5, group: E, text: "{n43}, into the gravel!", note: "Quick live commentary.", t: 51.20, caption: "INTO THE|GRAVEL!"}
+    - {id: d6, group: E, text: "{n36} pushes {n50} OUT!", note: "Shocked, thrilled.", t: 53.05, caption: "PUSHED|OUT!"}
+    - {id: d7, group: E, text: "{n48}, gone!", note: "Quick live commentary.", t: 55.15, caption: "GONE!"}
+    - {id: e1, group: F, text: "And speaking of dinosaurs...", note: "Hushed, slowly worried.", t: 57.02, tempo: 1.1, caption: "SPEAKING OF|DINOSAURS..."}
+    - {id: e2, group: F, text: "T-REX!", note: "The loudest scream of the reel, thrilled panic.", t: 58.98}
+    - {id: e3, group: F, text: "{n19}!", note: "Shouting a name, as it happens.", t: 61.12}
+    - {id: e4, group: F, text: "{n39}!", note: "Shouting a name, as it happens.", t: 61.74}
+    - {id: e5, group: F, text: "{n41}!", note: "Shouting a name, as it happens.", t: 62.32}
+    - {id: e6, group: F, text: "One foot. Three karts.", note: "Deadpan, flat.", t: 62.92, tempo: 1.32}
+    - {id: e7, group: F, text: "It's hungry! {n29}!", note: "Panic, then shouting the name.", t: 64.44, caption: "IT'S HUNGRY!"}
+    - {id: e8, group: F, text: "And {n25}, for dessert.", note: "Very dry punchline, like a waiter.", t: 67.02, caption: "FOR DESSERT"}
+    - {id: f1, group: G, text: "Twenty-five left! Who wins part two?", note: "Big stakes, straight to the viewer.", t: 68.72, tempo: 1.12}
+    - {id: f2, group: G, text: "Comment KART, and in the next race, it's YOU!", note: "Warm, inviting, a clear call to action, huge smile on YOU.", t: 71.40, tempo: 1.14}
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -7.0
+  clips: [[0.0, 118.84, 127.42, 0.12], [23.60, 118.84, 140.76, 0.05], [50.55, 145.79, 152.24, 0.08], [58.75, 13.20, 29.05, 0.35]]
+  # between them pkc_audio/race2_part1_audio.py plays two old carols (public domain) on a music box: the visit from the sky, the door
+  carol: [8.55, 23.60]
+  silent: [47.75, 50.55]
+
+events:                       # picture, graphics and sound read the same times
+  one: 1.32                   # the second line of the hook
+  you: 2.50
+  lights: [2.80, 3.08, 3.36, 3.64, 3.92]
+  toy_frame: 8.30             # where the kart of the thought bubble is cut out of the picture
+  toy_kart: 6
+  gone: 23.05
+  tank: 28.85
+  send: [47.90, 50.55]
+  eyes: 56.45
+  trex: 58.98
+  cta: 71.60
+  go: 4.30
+  bang: 7.10
+  bubble: 12.95
+  grab: [16.10, 16.90, 17.70, 18.50, 19.30]
+  santa_card: [16.10, 16.10]
+  boosts: 24.90
+  merge: 26.75
+  clank: [27.35, 27.85, 28.75]
+  fire: [32.05, 35.75, 38.75]
+  boom: [32.35, 36.00, 39.00]
+  fire1_card: [33.00, 35.05]
+  fire2_card: [36.55, 38.00]
+  fire3_card: [39.55, 41.30]
+  tree: 43.00
+  tree_card: [43.00, 43.00]
+  stopped: 45.50
+  runs: 46.30
+  door: 47.30
+  slam: 47.62
+  dig: 51.55
+  shove: [53.50, 54.15]
+  lose: 55.55
+  roar: 58.75
+  stomp: 60.85
+  stomp_card: [61.55, 63.40]
+  bite: [64.35, 67.20]
+  gulp: 65.75
+  standing: 71.00
+
+# [from, to, speed]: the action clock. Freezes (the cards) stop it; only impacts are slowed
+slow:
+  - [4.30, 4.55, 0.6]
+  - [32.35, 33.00, 0.38]
+  - [36.00, 36.55, 0.40]
+  - [39.00, 39.55, 0.40]
+  - [43.00, 43.35, 0.45]
+  - [54.15, 54.60, 0.42]
+  - [60.85, 61.25, 0.35]
+  - [64.35, 64.60, 0.45]
+  - [67.20, 67.45, 0.45]
+
+shots:                        # name = plan in pkc_anim/race2_part1.py
+  - {name: g_fly,    t0: 0.00,  t1: 2.55,  desc: "Down the grid between fifty drivers; a sleigh crosses the moon"}
+  - {name: g_pov,    t0: 2.55,  t1: 5.75,  desc: "The viewer's own seat; lights out"}
+  - {name: g_fight,  t0: 5.75,  t1: 8.55,  desc: "Wheel to wheel, one kart on two wheels"}
+  - {name: s_sky,    t0: 8.55,  t1: 11.10, desc: "The sleigh in front of the moon; Santa looks down"}
+  - {name: s_down,   t0: 11.10, t1: 12.30, desc: "What he sees: tiny karts"}
+  - {name: s_think,  t0: 12.30, t1: 14.30, desc: "The thought bubble: toys"}
+  - {name: s_dive,   t0: 14.30, t1: 15.60, desc: "The dive over the camera"}
+  - {name: s_steal,  t0: 15.60, t1: 20.75, desc: "Five karts into the sack"}
+  - {name: s_away,   t0: 20.75, t1: 23.60, desc: "Away among the stars"}
+  - {name: t_boost,  t0: 23.60, t1: 26.80, desc: "The brothers, a boost each"}
+  - {name: t_merge,  t0: 26.80, t1: 31.30, desc: "Two karts become a tank"}
+  - {name: t_fire1,  t0: 31.30, t1: 35.15, desc: "First shot, four karts"}
+  - {name: t_fire2,  t0: 35.15, t1: 38.10, desc: "Second shot, three karts"}
+  - {name: t_fire3,  t0: 38.10, t1: 41.60, desc: "Third shot, backwards, three karts"}
+  - {name: o_tree,   t0: 41.60, t1: 44.10, desc: "Off the road into a Christmas tree"}
+  - {name: o_poop,   t0: 44.10, t1: 50.55, desc: "An emergency stop"}
+  - {name: o_gravel, t0: 50.55, t1: 52.75, desc: "Sideways into the gravel and over"}
+  - {name: o_push,   t0: 52.75, t1: 55.05, desc: "Pushed out"}
+  - {name: o_spin,   t0: 55.05, t1: 57.00, desc: "Spun into the dark"}
+  - {name: r_enter,  t0: 57.00, t1: 60.00, desc: "The T-Rex comes out of the dark and roars"}
+  - {name: r_stomp,  t0: 60.00, t1: 63.70, desc: "One foot, three karts"}
+  - {name: r_jaw1,   t0: 63.70, t1: 66.50, desc: "The first bite"}
+  - {name: r_jaw2,   t0: 66.50, t1: 69.40, desc: "The second, to take away"}
+  - {name: g_end,    t0: 69.40, t1: 74.60, desc: "Twenty-five are left"}
+
+cards:                        # freeze cards: rows [kart, when the name comes in], joke and when, until when. live: the action goes on behind the names
+  santa_card: {rows: [[14, 16.10], [44, 16.90], [38, 17.70], [40, 18.50], [33, 19.30]], line: "ALL IN THE SACK!", joke: 19.95, to: 20.75, live: true, props: []}
+  fire1_card: {rows: [[24, 32.50], [49, 33.14], [42, 33.70], [47, 34.34]], line: "AGAIN?!", joke: 34.75, to: 35.15, props: []}
+  fire2_card: {rows: [[46, 36.20], [21, 36.75], [16, 37.30]], line: "SHOT 2", joke: 37.65, to: 38.10, props: []}
+  fire3_card: {rows: [[26, 39.20], [18, 39.70], [30, 40.20]], line: "3 SHOTS, 10 KARTS", joke: 40.50, to: 41.60, props: []}
+  stomp_card: {rows: [[19, 61.10], [39, 61.70], [41, 62.20]], line: "1 FOOT, 3 KARTS", joke: 62.60, to: 63.70, props: [24]}
+
+tags: {g_fly: 15.0, g_pov: 13.0, g_fight: 14.0, g_end: 17.0}       # shots where everybody in the picture has a small name plate, as far as this many metres
+untagged: [8, 28]             # names left to the standings only
+
+heroes:                       # whose big plate is up
+  - {t0: 5.90,  t1: 8.55,  karts: [3, 6]}
+  - {t0: 23.60, t1: 26.80, karts: [1, 2]}
+  - {t0: 29.10, t1: 31.30, karts: [1, 2]}
+  - {t0: 41.60, t1: 44.10, karts: [5]}
+  - {t0: 44.10, t1: 46.30, karts: [4]}
+  - {t0: 50.55, t1: 52.75, karts: [43]}
+  - {t0: 52.75, t1: 55.05, karts: [50, 36]}
+  - {t0: 55.05, t1: 57.00, karts: [48]}
+  - {t0: 63.70, t1: 66.50, karts: [29]}
+  - {t0: 66.50, t1: 69.40, karts: [25]}
+
+out_at: {14: 16.44, 44: 17.24, 38: 18.04, 40: 18.84, 33: 19.64, 24: 32.35, 47: 32.35, 49: 32.35, 42: 32.35, 46: 36.00, 21: 36.00, 16: 36.00, 26: 39.00, 18: 39.00, 30: 39.00,
+         5: 43.00, 4: 47.62, 43: 51.55, 50: 54.15, 48: 56.05, 19: 60.85, 39: 60.85, 41: 60.85, 29: 64.35, 25: 67.20}
