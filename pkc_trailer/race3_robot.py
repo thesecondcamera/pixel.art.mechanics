@@ -77,7 +77,10 @@ class Reel(P1.Reel):
         for i, x in enumerate(L):
             on = x["pops"]; end = min(max(x["t1"], on[-1] + .7), on[-1] + 1.3, L[i + 1]["pops"][0] if i + 1 < len(L) else 1e9, self.ev["standing"])
             if on[0] <= t < end:
-                lines = x["caption"].split("|"); y = 172 if t < F.SHOT["g_grid"]["t1"] else 498 - 21 * len(lines)
+                lines = x["caption"].split("|")
+                if len(lines) == 4:                               # two pages, or it hides the robot
+                    lines, on = (lines[2:], on[2:]) if t >= on[2] else (lines[:2], on[:2])
+                y = 172 if t < F.SHOT["g_grid"]["t1"] else 498 - 21 * len(lines)
                 for k, (s, a) in enumerate(zip(lines, on)):
                     if t >= a:
                         paste(im, fit_text(s, GOLD if k == len(lines) - 1 else WHITE, 312, styles=(("ps2p", 2), ("silkb", 2), ("ps2p", 1))), CX, y + 21 * k + int((1 - ease_out((t - a) / .10)) * 7), "mt")
@@ -94,7 +97,11 @@ class Reel(P1.Reel):
             z = max(a[2], 1.0); fr.anchors = {**fr.anchors, f"kart:{F.HERO}": [a[0], a[1] - 900.0 / z, a[2], *a[3:]]}
         boxes = self.heroes(im, t, fr); star = {p for h in self.cfg["heroes"] if h["t0"] <= t < h["t1"] for p in h["karts"]}
         if shot in self.cfg["tags"]:
-            self.tags(im, fr, [p for p in self.drivers if p not in star and p != F.HERO and p not in self.cfg["untagged"] and not self.out(p, t)], boxes, self.cfg["tags"][shot])
+            far = self.cfg["tags"][shot]
+            for i, p in enumerate(self.cfg["tags_first"].get(shot, ())):                    # as if they were the nearest
+                if (q := fr.anchors.get(f"kart:{p}")) and q[2] < far:
+                    fr.anchors = {**fr.anchors, f"kart:{p}": [q[0], q[1], .61 + .001 * i, *q[3:]]}
+            self.tags(im, fr, [p for p in self.drivers if p not in star and p != F.HERO and p not in self.cfg["untagged"] and not self.out(p, t)], boxes, far)
         self.strip(im, t); self.fastest(im, t); self.friends_in(im, t); self.count(im, t, shot)
         st = lambda a, b, s, col=RED, k=4, y=116: self.stamp(im, t, a, b, s, y, col, k)                      # noqa: E731
         st(0.0, 1.45, ["59 KARTS", "1 ROBOT"], RED); st(ev["go"], ev["go"] + .8, ["GO!"], GREEN, 6); st(ev["roar"], S["y_roar"]["t1"], ["ROBOT!"], RED, 5); st(S["t_tank"]["t0"] + .85, S["t_tank"]["t1"] + .25, ["TANK MODE"], (40, 70, 210), 3); st(ev["break"], ev["break"] + 1.1, ["TRACK", "BROKEN!"], ORANGE, 4); st(ev["hat"] + .1, S["c_rope"]["t1"], ["A ROPE?!"], (168, 98, 46), 4)
@@ -117,7 +124,7 @@ def main():
         sheet.save(a.stills[1])
         return
     fps = 60 // a.preview if a.preview else 60; k, n = (int(x) for x in a.part.split("/")); N = int(round(F.CFG["duration"] * fps)); out = a.out or os.path.join(OUT, ("preview" if a.preview else "race3_robot") + (f"_{k}" if n > 1 else "") + ".mp4")
-    encode(reel, out, os.path.join(OUT, "audio/mix.wav") if n == 1 else None, fps, bool(a.preview), N * k // n, N * (k + 1) // n); print("[race3_robot] wrote", out)
+    encode(reel, out, os.path.join(OUT, "audio/mix.wav") if n == 1 else None, fps, bool(a.preview), N * k // n, N * (k + 1) // n, crf=22); print("[race3_robot] wrote", out)
 
 
 if __name__ == "__main__":

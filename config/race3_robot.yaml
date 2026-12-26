@@ -41,7 +41,7 @@ voice:
     - {id: f2, group: F, text: "There is LAVA down there! {n55}! {n16}! {n28}!", note: "Panic, then shouted names as they fall.", t: 45.5, caption: "THERE IS LAVA|DOWN THERE!", pops: [46.0, 46.56]}
     - {id: f3, group: F, text: "The road is tilting! {n1}! {n6}! {n33}! {n52}!", note: "Desperate, faster and faster.", t: 49.85, caption: "THE ROAD IS|TILTING!", pops: [50.36, 50.8]}
     - {id: f4, group: F, text: "Only one way out: JUMP! {n34}! {n37}! {n11}! Too short!", note: "Shouting an order, then names, then sorrow.", t: 54.3, caption: "ONLY ONE WAY OUT:|JUMP!", pops: [54.62, 55.36]}
-    - {id: g1, group: G, text: "The others made it across... wait. {n17} has a ROPE?", note: "Relief, then suddenly confused.", t: 58.95, caption: "WAIT... HAS|A ROPE?", pops: [60.22, 60.96]}
+    - {id: g1, group: G, text: "The others made it across... wait. {n17} has a ROPE?", note: "Relief, then suddenly confused.", t: 58.95}
     - {id: g2, group: G, text: "YEEHAW! And {n31} is pulled right out of the kart!", note: "Cowboy scream, laughing.", t: 62.0, caption: "YEEHAW!", pops: [62.35]}
     - {id: h1, group: G, text: "Meanwhile {n20}, {n58} and {n53} are fighting for one place...", note: "Fast and tense, like a photo finish.", t: 65.95, caption: "FIGHTING FOR|ONE PLACE...", pops: [67.98, 68.48]}
     - {id: h2, group: G, text: "...and they do not see the ROCKET!", note: "Screamed punchline.", t: 69.32, caption: "THEY DO NOT SEE|THE ROCKET!", pops: [69.48, 70.6]}
@@ -151,7 +151,8 @@ shots:                        # name = plan in pkc_anim/race3_robot.py
 
 cards: {}
 
-tags: {g_grid: 13.0, g_go: 16.0, g_lead: 20.0, g_side: 20.0, g_air: 22.0, y_boost: 1.0, y_walk: 18.0, r_stomp: 18.0, r_grab: 20.0, r_dodge: 22.0, r_hit: 26.0, l_run: 20.0, l_break: 30.0, l_pool: 24.0, l_tilt: 26.0, l_jump: 28.0, c_rope: 24.0, c_yank: 20.0, m_fight: 18.0, m_boom: 24.0, t_face: 20.0, t_turn: 22.0, e_face: 19.0}
+tags: {g_grid: 13.0, g_go: 16.0, g_lead: 20.0, g_side: 20.0, g_air: 22.0, y_boost: 1.0, y_walk: 18.0, r_stomp: 18.0, r_grab: 20.0, r_dodge: 22.0, r_hit: 26.0, l_run: 20.0, l_break: 30.0, l_pool: 24.0, l_tilt: 26.0, l_jump: 28.0, c_rope: 24.0, c_yank: 20.0, m_fight: 18.0, m_boom: 24.0, t_face: 20.0, e_face: 19.0}
+tags_first: {g_go: [54, 35, 44], l_run: [49], y_walk: [39, 22], t_face: [44, 49, 35, 54, 30], e_face: [44, 35, 54]}   # whose small name goes before the nearer ones
 untagged: [51]                # names left to the standings only
 
 heroes:                       # whose big plate is up

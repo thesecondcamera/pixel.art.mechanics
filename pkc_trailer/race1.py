@@ -440,12 +440,12 @@ class Reel:
             im.paste(Image.fromarray(a, "RGBA"))
 
 
-def encode(reel, out, audio, fps, preview, a=None, b=None):
+def encode(reel, out, audio, fps, preview, a=None, b=None, crf=18):
     dur = reel.cfg["duration"]; n0, n1 = 0 if a is None else a, int(round(dur * fps)) if b is None else b
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-"]
     if audio:
         cmd += ["-i", audio, "-map", "0:v", "-map", "1:a", "-c:a", "aac", "-b:a", "256k", "-t", f"{dur:.3f}"]
-    cmd += ["-vf", f"scale={W * SCALE}:{H * SCALE}:flags=neighbor", "-c:v", "libx264", "-preset", "medium", "-crf", "24" if preview else "18",
+    cmd += ["-vf", f"scale={W * SCALE}:{H * SCALE}:flags=neighbor", "-c:v", "libx264", "-preset", "medium", "-crf", "24" if preview else str(crf),
             "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for i in range(n0, n1):
