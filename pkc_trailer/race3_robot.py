@@ -14,7 +14,6 @@ import os
 import sys
 
 import numpy as np
-import yaml
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,8 +43,6 @@ ICONS = {"LEGS": ["..xx.xx..", "..xx.xx..", "..xx.xx..", "..xx.xx..", "...x.x...
 class Reel(P1.Reel):
     def __init__(self, cfg, idx):
         R1.Reel.__init__(self, cfg, idx); self.fx = FX(self.ev, F.plan, F.particles); self.friends = [f.upper() for f in cfg["friends"][cfg["hero"]]]
-        with open(os.path.join(ROOT, cfg["nicknames"])) as f:
-            self.nick = {f"n{k}": str(v).upper() for k, v in yaml.safe_load(f).items()}
 
     def fastest(self, im, t):
         """The one on pole, and the lap that put them there."""
@@ -80,7 +77,7 @@ class Reel(P1.Reel):
         for i, x in enumerate(L):
             on = x["pops"]; end = min(max(x["t1"], on[-1] + .7), on[-1] + 1.3, L[i + 1]["pops"][0] if i + 1 < len(L) else 1e9, self.ev["standing"])
             if on[0] <= t < end:
-                lines = x["caption"].format(**self.nick).split("|"); y = 172 if t < F.SHOT["g_grid"]["t1"] else 498 - 21 * len(lines)
+                lines = x["caption"].split("|"); y = 172 if t < F.SHOT["g_grid"]["t1"] else 498 - 21 * len(lines)
                 for k, (s, a) in enumerate(zip(lines, on)):
                     if t >= a:
                         paste(im, fit_text(s, GOLD if k == len(lines) - 1 else WHITE, 312, styles=(("ps2p", 2), ("silkb", 2), ("ps2p", 1))), CX, y + 21 * k + int((1 - ease_out((t - a) / .10)) * 7), "mt")

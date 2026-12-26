@@ -37,7 +37,7 @@ def load_cfg():
         cols = ("red", "blue", "yellow", "green", "orange", "purple", "cyan", "pink"); out = {k for g in G.values() for k in g}
         cfg["drivers"] = garage.use({"drivers": [dict(kart=i, name=f"example-{i}", color=cols[i % 8]) for i in range(1, N + 1)]}); times = [dict(name=f"example-{k}", ms=80000 + k) for k in range(1, N + 1) if k not in out]
     cfg["friends"] = _yaml(cfg["boosts"], {cfg["hero"]: [f"friend-{i}" for i in range(1, 5)]}); cfg["points"] = points(cfg["drivers"], times, cfg["friends"])
-    cfg["laps"] = laps(cfg["drivers"], times); nick = _yaml(cfg["nicknames"], {}); names = {f"n{i}": nick.get(i, f"Kart {i}") for i in range(1, N + 1)}; names["hero"] = names[f"n{cfg['hero']}"]
+    cfg["laps"] = laps(cfg["drivers"], times); nick = _yaml(cfg["nicknames"], {}); names = {f"n{i}": nick.get(i, f"Kart {i}") for i in range(1, N + 1)}; names["nbrothers"] = nick.get("brothers", "two"); names["hero"] = names[f"n{cfg['hero']}"]
     d = os.path.join(ROOT, "cache/vo_gemini", cfg["voice"]["gemini_voice"], cfg["voice"]["take"])
     for ln in cfg["voice"]["lines"]:
         ln["text"] = ln["text"].format(**names); ln["path"] = os.path.join(d, ln["id"] + ".wav")
