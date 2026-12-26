@@ -41,6 +41,8 @@ ICONS = {"LEGS": ["..xx.xx..", "..xx.xx..", "..xx.xx..", "..xx.xx..", "...x.x...
 
 
 class Reel(P1.Reel):
+    cut = 1
+
     def __init__(self, cfg, idx):
         R1.Reel.__init__(self, cfg, idx); self.fx = FX(self.ev, F.plan, F.particles); self.friends = [f.upper() for f in cfg["friends"][cfg["hero"]]]
 
@@ -90,6 +92,11 @@ class Reel(P1.Reel):
         ev = self.ev; fr = self.idx.at(t); shot = self.idx.shot_of(fr); im = fr.img.copy(); self.fx.draw(im, shot, fr.meta["t"], fr.meta, fr.depth); S = F.SHOT
         if t >= ev["standing"]:
             self.standing(im, t)
+            if self.cut == 2 and (u := t - ev["standing"] - .75) > 0:                       # a light runs down the two lists: nothing stands still
+                a = np.asarray(im).copy()
+                for x, y, w, h in ((10, 120 + 13 * (int(u * 13) % 25), 186, 12), (198, 120 + int(9.55 * (int(u * 18) % 34)), 122, 9)):
+                    a[y:y + h, x:x + w, :3] = np.clip(a[y:y + h, x:x + w, :3].astype(int) + 70, 0, 255)
+                im.paste(Image.fromarray(a, im.mode))
             if t - ev["standing"] < .08:
                 dither_mix(im, WHITE, 1 - (t - ev["standing"]) / .08)
             return im
@@ -104,8 +111,10 @@ class Reel(P1.Reel):
             self.tags(im, fr, [p for p in self.drivers if p not in star and p != F.HERO and p not in self.cfg["untagged"] and not self.out(p, t)], boxes, far)
         self.strip(im, t); self.fastest(im, t); self.friends_in(im, t); self.count(im, t, shot)
         st = lambda a, b, s, col=RED, k=4, y=116: self.stamp(im, t, a, b, s, y, col, k)                      # noqa: E731
-        st(0.0, 1.45, ["59 KARTS", "1 ROBOT"], RED); st(ev["go"], ev["go"] + .8, ["GO!"], GREEN, 6); st(ev["roar"], S["y_roar"]["t1"], ["ROBOT!"], RED, 5); st(S["t_tank"]["t0"] + .85, S["t_tank"]["t1"] + .25, ["TANK MODE"], (40, 70, 210), 3); st(ev["break"], ev["break"] + 1.1, ["TRACK", "BROKEN!"], ORANGE, 4); st(ev["hat"] + .1, S["c_rope"]["t1"], ["A ROPE?!"], (168, 98, 46), 4)
-        st(S["t_fire3"]["t1"] - 1.25, S["t_fire3"]["t1"], ["34 OUT"], RED, 5); st(S["e_face"]["t0"] + .15, S["e_face"]["t0"] + 1.7, ["25 LEFT"], GREEN, 4); st(S["e_face"]["t0"] + 1.9, ev["standing"], ["ROBOT", "VS TANK"], NAVY, 4)
+        st(0.0, 1.45, ["59 KARTS", "1 ROBOT"] if self.cut == 1 else ["59 KARTS"], RED); st(ev["go"], ev["go"] + .8, ["GO!"], GREEN, 6); st(ev["roar"], S["y_roar"]["t1"], ["ROBOT!"], RED, 5); st(S["t_tank"]["t0"] + .85, S["t_tank"]["t1"] + .25, ["TANK MODE"], (40, 70, 210), 3); st(ev["break"], ev["break"] + 1.1, ["TRACK", "BROKEN!"], ORANGE, 4); st(ev["hat"] + .1, S["c_rope"]["t1"], ["A ROPE?!"], (168, 98, 46), 4)
+        st(S["t_fire3"]["t1"] - 1.25, S["t_fire3"]["t1"], ["34 OUT"], RED, 5); st(S["e_face"]["t0"] + .15, S["e_face"]["t0"] + 1.7, ["25 LEFT"], GREEN, 4); st(S["e_face"]["t0"] + 1.9, ev["standing"], ["ROBOT", "VS TANK" if self.cut == 1 else "OR TANK?"], NAVY, 4)
+        if self.cut == 2 and t >= S["e_face"]["t0"] + 2.4:
+            fill(im, 20, 226, 320, 22, INK); fill(im, 22, 228, 316, 18, GOLD if int(t * 3) % 2 else CYAN); paste(im, ps("SEND IT TO A FRIEND: WHO WINS?", INK), CX, 233, "mt")
         for t0, dur, col in ((ev["go"], .06, WHITE), *((c, .05, c2) for c, c2 in zip(ev["codes"], (CYAN, LIME, GOLD, ORANGE))), *((c, .05, WHITE) for c in ev["clanks"]), (ev["roar"], .08, GOLD), *((x, .05, WHITE) for x in ev["stomp"]), *((x, .06, WHITE) for x in ev["slam"]), (ev["break"], .12, ORANGE), (ev["crash"], .08, WHITE), (ev["fire"], .07, GOLD),
                              (ev["boom"], .12, WHITE), (ev["clack"][2], .07, WHITE), *((x, .06, WHITE) for x in ev["booms"])):
             if 0 <= t - t0 < dur:
@@ -114,17 +123,34 @@ class Reel(P1.Reel):
         return im
 
 
+class Cut2(Reel):
+    """The reviewed cut: a glimpse of the robot first, then the story from the grid."""
+    cut = 2
+
+    def frame(self, t):
+        o = self.cfg["cut2"]["open"]
+        if t >= o["len"]:
+            return super().frame(t - o["len"])
+        x = o["from"] + t; fr = self.idx.at(x); im = fr.img.copy(); self.fx.draw(im, self.idx.shot_of(fr), fr.meta["t"], fr.meta, fr.depth); self.stamp(im, t, .55, 9, o["stamp"], 412, RED, 4)
+        if t > o["len"] - .12:
+            dither_mix(im, WHITE, (t - o["len"] + .12) / .12)
+        return im
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--preview", type=int, default=0, metavar="N", help="one picture every N frames, small file"); ap.add_argument("--stills", nargs=2, metavar=("TIMES", "PNG"))
-    ap.add_argument("--part", default="0/1", help="k/n: only the k-th of n parts, without sound (to encode in parallel)"); ap.add_argument("--anim", default=os.path.join(OUT, "anim")); ap.add_argument("--out", default=None); a = ap.parse_args(); reel = Reel(F.CFG, FrameIndex(a.anim))
+    ap.add_argument("--cut", type=int, default=2, choices=(1, 2), help="1: as first delivered; 2: after the virality review"); ap.add_argument("--part", default="0/1", help="k/n: only the k-th of n parts, without sound (to encode in parallel)"); ap.add_argument("--anim", default=os.path.join(OUT, "anim")); ap.add_argument("--out", default=None); a = ap.parse_args(); cfg = dict(F.CFG)
+    if a.cut == 2:
+        cfg["duration"] = cfg["cut2"]["open"]["len"] + cfg["cut2"]["until"]
+    reel = (Cut2 if a.cut == 2 else Reel)(cfg, FrameIndex(a.anim))
     if a.stills:
         ims = [reel.frame(float(x)).convert("RGB") for x in a.stills[0].split(",")]; c = min(8, len(ims)); sheet = Image.new("RGB", (W * c, H * ((len(ims) + c - 1) // c)))
         for i, im in enumerate(ims):
             sheet.paste(im, (W * (i % c), H * (i // c)))
         sheet.save(a.stills[1])
         return
-    fps = 60 // a.preview if a.preview else 60; k, n = (int(x) for x in a.part.split("/")); N = int(round(F.CFG["duration"] * fps)); out = a.out or os.path.join(OUT, ("preview" if a.preview else "race3_robot") + (f"_{k}" if n > 1 else "") + ".mp4")
-    encode(reel, out, os.path.join(OUT, "audio/mix.wav") if n == 1 else None, fps, bool(a.preview), N * k // n, N * (k + 1) // n, crf=22); print("[race3_robot] wrote", out)
+    fps = 60 // a.preview if a.preview else 60; k, n = (int(x) for x in a.part.split("/")); N = int(round(cfg["duration"] * fps)); out = a.out or os.path.join(OUT, ("preview" if a.preview else f"race3_robot_cut{a.cut}") + (f"_{k}" if n > 1 else "") + ".mp4")
+    encode(reel, out, os.path.join(OUT, "audio/mix.wav" if a.cut == 1 else "audio/mix_cut2.wav") if n == 1 else None, fps, bool(a.preview), N * k // n, N * (k + 1) // n, crf=22); print("[race3_robot] wrote", out)
 
 
 if __name__ == "__main__":

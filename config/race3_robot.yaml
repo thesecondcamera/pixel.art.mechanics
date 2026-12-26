@@ -195,3 +195,7 @@ heroes:                       # whose big plate is up
   - {t0: 81.20, t1: 82.35, karts: [19]}
   - {t0: 82.35, t1: 83.10, karts: [7]}
   - {t0: 83.10, t1: 84.35, karts: [13]}
+
+cut2:                         # after the virality review: opens on the robot, asks to pick a side and pass it on
+  open: {from: 28.75, len: 1.80, voice: open.wav, text: "This monster... was a KART!", stamp: ["THIS WAS", "A KART"]}
+  until: 92.70

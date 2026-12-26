@@ -29,3 +29,16 @@ a link between them. Here one cause leads to the next, and the commentator tells
     .venv/bin/python -I pkc_trailer/race3_robot.py --part 0/4     # to 3/4, then ffmpeg -f concat with audio/mix.wav
 
 5,376 pictures, about three and a half hours on four cores.
+
+## Virality review and second cut (2026-12-27)
+
+Same method as docs/07_FORMATION_LAP.md: measured on the delivered file as mean frame difference per half second. No score exists.
+
+| Found on the first cut | Second cut (`--cut 2`, the default; `audio/mix_cut2.wav`) |
+|---|---|
+| The robot, the main event, is on screen only from second 18, the first one out at 28: a stranger sees a grid | Opens on the robot walking over the karts, "This monster... was a KART!", 1.8 s, then the grid |
+| No reason in the video to send it to somebody | "Robot or tank? Send it to a friend: who wins?" before the classification |
+| The classification stands still for 3.5 s (0.4 to 0.8) | A light runs down the two lists (2.1 to 2.5), 0.9 s shorter |
+
+Left as it is: 94.5 s are long for people who do not know the page, and seconds 59 to 62 (the rope comes out) are the calmest.
+`--cut 1` gives the first cut, with `audio/mix.wav`.

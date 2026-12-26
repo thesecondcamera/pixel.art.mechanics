@@ -175,11 +175,21 @@ def build_sfx(cfg):
     x = np.tanh(track[:sfx.n_(dur)] * 1.1) / 1.1; x = x / max(1.0, np.max(np.abs(x)) / .89); k = sfx.n_(.06); x[-k:] *= np.linspace(1, 0, k); sf.write(os.path.join(OUT, "sfx.wav"), np.stack([x, x], 1).astype(np.float32), SR)
 
 
+def build_cut2(cfg):
+    """The reviewed cut: the robot at work under one shouted line, a rewind, then the mix from its start -> mix_cut2.wav"""
+    from scipy.signal import resample_poly
+    o = cfg["cut2"]["open"]; n = int(o["len"] * SR); i = int(o["from"] * SR); rd = lambda q: sf.read(os.path.join(OUT, q), always_2d=True)[0]          # noqa: E731
+    v, sr = sf.read(os.path.join(os.path.dirname(cfg["voice"]["lines"][0]["path"]), o["voice"])); v = resample_poly(v, SR, sr); mx = rd("mix.wav"); vo = np.zeros(n); k = int(.10 * SR); m = min(len(v), n - k); vo[k:k + m] = v[:m] / np.max(np.abs(v))
+    bed = rd("sfx.wav")[i:i + n] * .55 + rd("music.wav")[i:i + n] * .35; w = np.abs(vo); duck = 1 - .55 * np.clip(np.convolve(w, np.ones(4800) / 4800, "same") / .08, 0, 1); r = np.zeros(n); q = sfx.riser(.45, -9); r[n - len(q):] += q[:n]
+    x = np.tanh((bed * duck[:, None] + (vo * .62 + r * .5)[:, None]) * 1.1) / 1.1; rms = lambda y: np.sqrt(np.mean(y ** 2)); x *= rms(mx[:8 * SR]) * 1.25 / rms(x); x = np.clip(x, -.85, .85)                              # noqa: E731
+    y = np.concatenate([x, mx[:int(cfg["cut2"]["until"] * SR)]]); f = int(.35 * SR); y[-f:] *= np.linspace(1, 0, f)[:, None]; sf.write(os.path.join(OUT, "mix_cut2.wav"), y.astype(np.float32), SR)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True); A.OUT = R1.OUT = OUT; cfg = F.CFG; lines, warn = R1.build_vo(cfg)
     for w in warn:
         print("WARNING:", w)
-    mix_music(cfg); build_sfx(cfg); A.mix(cfg, True, "mix.wav"); print("[audio] wrote", os.path.join(OUT, "mix.wav")); return lines
+    mix_music(cfg); build_sfx(cfg); A.mix(cfg, True, "mix.wav"); build_cut2(cfg); print("[audio] wrote", os.path.join(OUT, "mix.wav")); return lines
 
 
 if __name__ == "__main__":
