@@ -1,0 +1,196 @@
+# Reel "Race 3, part 1", second script: kart 8 gets four friends' boosts at once, becomes a war robot and hunts the race.
+# 59 karts, 34 out, all because of the robot or of the two brothers who turn into a tank. Drivers are referred to by kart
+# number only: usernames, looks, lap times and nicknames live in data/local/ (git-ignored).
+fps: 60
+duration: 93.6
+grid: data/local/race3_grid.json
+nicknames: data/local/nicknames_race3_part1.yaml
+times: data/local/race3_times.json
+boosts: data/local/race3_boosts.yaml
+hero: 8
+
+voice:
+  engine: gemini
+  gemini_voice: Orus
+  take: fl_race3_robot
+  profile: |-
+    AUDIO PROFILE: The live commentator of an insane kart race that turns into an action movie. A charismatic man with a
+    warm, slightly gravelly voice: half sports commentator, half movie trailer.
+    THE SCENE: Sunset at a pixel-art Monza. The race starts normally, then one kart becomes a giant robot, the track breaks
+    apart over lava, and rockets fly. He is really there, and he is scared, thrilled and amazed.
+    DIRECTOR'S NOTES:
+    - Live and spontaneous, reacting to what he sees; never read-aloud. Real breaths, wide pitch and volume range.
+    - Lively sports-commentary pace, every word clear, punchy consonants. The emotion of each line follows its note.
+    - Drivers' names are shouted loud and clear, like a football commentator naming a goal scorer.
+    - Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: a1, group: A, text: "Fifty-nine karts on the grid, and one MONSTER engine on pole: {n50}!", note: "Low and tense at first, then excitement growing, name loud.", t: 0.1, caption: "1 MONSTER|ENGINE", pops: [1.62, 2.7]}
+    - {id: a2, group: A, text: "Listen to those pistons!", note: "In love with the sound, almost laughing.", t: 4.65, caption: "LISTEN TO|THOSE PISTONS!", pops: [4.95, 5.62]}
+    - {id: a3, group: A, text: "Lights out... GO! GO! GO!", note: "Holding his breath, then an explosive roar.", t: 6.8}
+    - {id: b1, group: A, text: "{n50} shoots into the lead, with brother {n48} right behind!", note: "Very fast live commentary, thrilled, names loud and clear.", t: 8.5}
+    - {id: b2, group: A, text: "{n23}, {n26} and {n59} give chase... but wait. Look at the BACK!", note: "Fast live commentary, then suddenly worried.", t: 11.72, caption: "BUT WAIT|LOOK AT THE BACK!", pops: [13.55, 14.02]}
+    - {id: c1, group: C, text: "{hero} got 4 friends to comment his code and now the earth is shaking, he is gaining too much POWER!", note: "Truly scared, voice trembling and rising to panic at the end.", t: 14.85, caption: "4 FRIENDS GAVE|HIM 4 BOOSTS|HE IS GAINING TOO|MUCH POWER!", pops: [15.42, 16.32, 19.42, 20.1]}
+    - {id: c2, group: C, text: "Oh no... that kart is standing UP!", note: "Whispered terror that grows.", t: 21.05, caption: "THAT KART IS|STANDING UP!", pops: [21.6, 22.25]}
+    - {id: c3, group: C, text: "It is a giant ROBOT! And it is walking straight at the pack!", note: "Screamed in panic.", t: 23.35, caption: "A GIANT|ROBOT!", pops: [23.9, 24.38]}
+    - {id: d1, group: D, text: "{n56}! {n36}! {n3}! {n22}! {n10}! All CRUSHED!", note: "Shouting the names one after the other, horrified, as each one gets crushed.", t: 27.5, caption: "ALL|CRUSHED!", pops: [30.1, 30.5]}
+    - {id: d2, group: D, text: "Now it is picking karts UP...", note: "Breathless, dread building.", t: 31.5, caption: "PICKING|KARTS UP...", pops: [31.88, 32.38]}
+    - {id: e1, group: D, text: "...and THROWING them at the leaders!", note: "Total disbelief, voice cracking.", t: 33.6, caption: "AND THROWING|THEM!", pops: [33.4, 34.38]}
+    - {id: e2, group: D, text: "{n50} dodges! {n48} dodges!", note: "Very fast, amazed admiration.", t: 35.9}
+    - {id: e3, group: D, text: "But behind them, {n32}, {n5}, {n43} and {n27} are HIT!", note: "Fast, then desperate.", t: 37.5}
+    - {id: f1, group: F, text: "Fourteen out, and now the robot is RUNNING! The track cannot take it, it is breaking APART!", note: "Alarmed, shouting over the noise.", t: 40.45, caption: "THE TRACK IS|BREAKING APART!", pops: [43.05, 44.28]}
+    - {id: f2, group: F, text: "There is LAVA down there! {n55}! {n16}! {n28}!", note: "Panic, then shouted names as they fall.", t: 45.5, caption: "THERE IS LAVA|DOWN THERE!", pops: [46.0, 46.56]}
+    - {id: f3, group: F, text: "The road is tilting! {n1}! {n6}! {n33}! {n52}!", note: "Desperate, faster and faster.", t: 49.85, caption: "THE ROAD IS|TILTING!", pops: [50.36, 50.8]}
+    - {id: f4, group: F, text: "Only one way out: JUMP! {n34}! {n37}! {n11}! Too short!", note: "Shouting an order, then names, then sorrow.", t: 54.3, caption: "ONLY ONE WAY OUT:|JUMP!", pops: [54.62, 55.36]}
+    - {id: g1, group: G, text: "The others made it across... wait. {n17} has a ROPE?", note: "Relief, then suddenly confused.", t: 58.95, caption: "WAIT... HAS|A ROPE?", pops: [60.22, 60.96]}
+    - {id: g2, group: G, text: "YEEHAW! And {n31} is pulled right out of the kart!", note: "Cowboy scream, laughing.", t: 62.0, caption: "YEEHAW!", pops: [62.35]}
+    - {id: h1, group: G, text: "Meanwhile {n20}, {n58} and {n53} are fighting for one place...", note: "Fast and tense, like a photo finish.", t: 65.95, caption: "FIGHTING FOR|ONE PLACE...", pops: [67.98, 68.48]}
+    - {id: h2, group: G, text: "...and they do not see the ROCKET!", note: "Screamed punchline.", t: 69.32, caption: "THEY DO NOT SEE|THE ROCKET!", pops: [69.48, 70.6]}
+    - {id: k1, group: K, text: "Somebody has to face this thing! And the {nbrothers} brothers... are turning AROUND!", note: "Desperate, then sudden hope, amazed.", t: 71.85, caption: "THE {nbrothers}|BROTHERS ARE|TURNING AROUND!", pops: [73.78, 74.68, 75.48]}
+    - {id: k2, group: K, text: "TANK MODE!", note: "Epic roar.", t: 76.95}
+    - {id: k3, group: K, text: "Clear the road! {n18}! {n24}!", note: "Shouted order, then shouted names.", t: 78.25}
+    - {id: k4, group: K, text: "{n2}! {n19}! And again!", note: "Shouted names, thrilled.", t: 80.35}
+    - {id: k5, group: K, text: "{n7}! {n13}! That makes thirty-four out!", note: "Shouted names, breathless count.", t: 82.45}
+    - {id: l1, group: K, text: "Twenty-five are left. And now... it is robot against TANK.", note: "Low and epic, movie trailer voice, savouring it.", t: 85.75}
+    - {id: l2, group: K, text: "Comment KART, and race in the next one!", note: "Warm, inviting, big smile.", t: 89.85}
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -8.0
+  clips: [[0.0, 118.84, 146.0, 0.15], [14.85, 50.0, 80.2, 0.15], [44.3, 92.55, 118.0, 0.15], [68.6, 118.84, 144.0, 0.2]]
+
+groups:                       # who goes out where, drawn by lot among those without points
+  stomp: [56, 36, 3, 22, 10]
+  thrown: [4, 47, 39, 14, 57]
+  hit: [32, 5, 43, 27]
+  pool: [55, 16, 28]
+  tilt: [1, 6, 33, 52]
+  jump: [34, 37, 11]
+  rope: [31]
+  rocket: [20, 58, 53]
+  tank: [18, 24, 2, 19, 7, 13]
+cowboy: 17
+gunner: 50
+driver: 48
+
+events:                       # picture, graphics and sound read the same times
+  lights: [1.10, 2.30, 3.50, 4.70, 5.90]
+  puffs: [6.48, 6.80, 7.12]
+  go: 7.50
+  codes: [15.55, 16.00, 16.45, 16.90]          # the friends' comments
+  quake: 17.95
+  clanks: [18.75, 19.55, 20.35, 21.35, 22.35]  # legs, arms, armour, guns, head
+  up: 22.45
+  roar: 24.35
+  stomp: [27.95, 28.65, 29.32, 29.92, 30.50]
+  grab: [32.30, 32.75]
+  throw: [33.95, 34.55, 35.15]
+  land: [36.15, 36.78, 37.20]
+  slam: [38.25, 39.20]
+  break: 44.30
+  sink: [47.85, 48.45, 49.20]
+  tilt: 50.55
+  slide: [51.85, 52.60, 53.30, 53.85]
+  leap: 55.62
+  splash: [56.75, 57.15, 57.60]
+  hat: 60.60
+  loop: 62.30
+  catch: 63.25
+  yank: 64.10
+  crash: 65.25
+  aim: 68.75
+  fire: 69.30
+  boom: 70.85
+  drift: 75.30
+  clack: [77.05, 77.35, 77.70]
+  shots: [79.05, 79.72, 80.62, 81.38, 82.62, 83.28]
+  booms: [79.28, 79.95, 80.88, 81.62, 82.90, 83.56]
+  standing: 89.50
+  cta: 90.00
+
+# [from, to, speed]: the action clock; only impacts are slowed
+slow:
+  - [36.02, 36.62, 0.45]
+  - [55.85, 56.55, 0.50]
+  - [70.88, 71.30, 0.45]
+  - [83.58, 84.20, 0.40]
+
+shots:                        # name = plan in pkc_anim/race3_robot.py
+  - {name: g_grid,   t0: 0.00,  t1: 4.62,  desc: "Over 59 karts down to the one in front, while the lights come on"}
+  - {name: g_engine, t0: 4.62,  t1: 6.35,  desc: "Its engine cut open: pistons, crank, fire"}
+  - {name: g_flame,  t0: 6.35,  t1: 7.85,  desc: "A flame from the exhaust under the lights; they go out"}
+  - {name: g_go,     t0: 7.85,  t1: 9.55,  desc: "Everybody past the camera"}
+  - {name: g_lead,   t0: 9.55,  t1: 11.70, desc: "Kart 50, and its brother behind it"}
+  - {name: g_side,   t0: 11.70, t1: 13.35, desc: "From beside the road: 23, 26, 59"}
+  - {name: g_air,    t0: 13.35, t1: 14.85, desc: "From the air, back to the last one"}
+  - {name: y_boost,  t0: 14.85, t1: 18.15, desc: "Four friends, four upgrades, the ground shakes"}
+  - {name: y_morph,  t0: 18.15, t1: 23.25, desc: "The kart unfolds into a robot"}
+  - {name: y_roar,   t0: 23.25, t1: 25.55, desc: "From its feet up to its eyes"}
+  - {name: y_walk,   t0: 25.55, t1: 27.45, desc: "It walks at the pack"}
+  - {name: r_stomp,  t0: 27.45, t1: 31.50, desc: "Five steps, five karts"}
+  - {name: r_grab,   t0: 31.50, t1: 33.55, desc: "It picks two up"}
+  - {name: r_throw,  t0: 33.55, t1: 35.70, desc: "And throws"}
+  - {name: r_dodge,  t0: 35.70, t1: 37.50, desc: "The two in front between falling karts"}
+  - {name: r_hit,    t0: 37.50, t1: 40.42, desc: "Four behind them are hit"}
+  - {name: l_run,    t0: 40.42, t1: 43.05, desc: "The robot runs"}
+  - {name: l_break,  t0: 43.05, t1: 45.60, desc: "The road breaks up under it"}
+  - {name: l_pool,   t0: 45.60, t1: 49.85, desc: "Pools of lava: three"}
+  - {name: l_tilt,   t0: 49.85, t1: 54.30, desc: "A piece of road tilts: four"}
+  - {name: l_jump,   t0: 54.30, t1: 58.95, desc: "A leap over the lava: three too short"}
+  - {name: c_rope,   t0: 58.95, t1: 62.05, desc: "Kart 17 has a rope"}
+  - {name: c_yank,   t0: 62.05, t1: 65.95, desc: "Kart 31 loses its driver"}
+  - {name: m_fight,  t0: 65.95, t1: 68.60, desc: "Three for one place"}
+  - {name: m_fire,   t0: 68.60, t1: 69.95, desc: "The arm of the robot"}
+  - {name: m_boom,   t0: 69.95, t1: 71.85, desc: "They do not see the rocket"}
+  - {name: t_face,   t0: 71.85, t1: 73.95, desc: "Nothing stops it"}
+  - {name: t_turn,   t0: 73.95, t1: 76.90, desc: "The brothers turn around"}
+  - {name: t_tank,   t0: 76.90, t1: 78.30, desc: "Tank mode"}
+  - {name: t_fire1,  t0: 78.30, t1: 80.35, desc: "18, 24"}
+  - {name: t_fire2,  t0: 80.35, t1: 82.35, desc: "2, 19"}
+  - {name: t_fire3,  t0: 82.35, t1: 85.60, desc: "7, 13"}
+  - {name: e_face,   t0: 85.60, t1: 93.60, desc: "Robot against tank; the standings"}
+
+cards: {}
+
+tags: {g_grid: 13.0, g_go: 16.0, g_lead: 20.0, g_side: 20.0, g_air: 22.0, y_boost: 1.0, y_walk: 18.0, r_stomp: 18.0, r_grab: 20.0, r_dodge: 22.0, r_hit: 26.0, l_run: 20.0, l_break: 30.0, l_pool: 24.0, l_tilt: 26.0, l_jump: 28.0, c_rope: 24.0, c_yank: 20.0, m_fight: 18.0, m_boom: 24.0, t_face: 20.0, t_turn: 22.0, e_face: 19.0}
+untagged: [51]                # names left to the standings only
+
+heroes:                       # whose big plate is up
+  - {t0: 3.20,  t1: 4.62,  karts: [50]}
+  - {t0: 9.55,  t1: 11.70, karts: [50, 48]}
+  - {t0: 11.70, t1: 13.35, karts: [23, 26, 59]}
+  - {t0: 14.45, t1: 15.50, karts: [8]}
+  - {t0: 17.00, t1: 19.20, karts: [8]}
+  - {t0: 25.55, t1: 27.45, karts: [8]}
+  - {t0: 27.45, t1: 28.38, karts: [56]}
+  - {t0: 28.38, t1: 29.06, karts: [36]}
+  - {t0: 29.06, t1: 29.68, karts: [3]}
+  - {t0: 29.68, t1: 30.22, karts: [22]}
+  - {t0: 30.22, t1: 31.50, karts: [10]}
+  - {t0: 31.50, t1: 33.55, karts: [4, 47]}
+  - {t0: 33.55, t1: 34.25, karts: [4]}
+  - {t0: 34.25, t1: 34.85, karts: [47]}
+  - {t0: 34.85, t1: 35.70, karts: [39]}
+  - {t0: 35.70, t1: 37.50, karts: [50, 48]}
+  - {t0: 37.50, t1: 39.00, karts: [32, 5, 14]}
+  - {t0: 39.00, t1: 40.42, karts: [43, 27, 57]}
+  - {t0: 45.60, t1: 48.20, karts: [55]}
+  - {t0: 48.20, t1: 48.95, karts: [16]}
+  - {t0: 48.95, t1: 49.85, karts: [28]}
+  - {t0: 49.85, t1: 52.45, karts: [1]}
+  - {t0: 52.45, t1: 53.10, karts: [6]}
+  - {t0: 53.10, t1: 53.70, karts: [33]}
+  - {t0: 53.70, t1: 54.30, karts: [52]}
+  - {t0: 55.90, t1: 56.95, karts: [34]}
+  - {t0: 56.95, t1: 57.40, karts: [37]}
+  - {t0: 57.40, t1: 58.40, karts: [11]}
+  - {t0: 58.95, t1: 62.05, karts: [17]}
+  - {t0: 62.05, t1: 65.95, karts: [31, 17]}
+  - {t0: 65.95, t1: 68.60, karts: [20, 58, 53]}
+  - {t0: 70.40, t1: 71.85, karts: [20, 58, 53]}
+  - {t0: 73.95, t1: 76.90, karts: [50, 48]}
+  - {t0: 78.30, t1: 79.50, karts: [18]}
+  - {t0: 79.50, t1: 80.35, karts: [24]}
+  - {t0: 80.35, t1: 81.20, karts: [2]}
+  - {t0: 81.20, t1: 82.35, karts: [19]}
+  - {t0: 82.35, t1: 83.10, karts: [7]}
+  - {t0: 83.10, t1: 84.35, karts: [13]}
