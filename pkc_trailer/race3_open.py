@@ -240,11 +240,12 @@ class Reel(R2.Reel):
                 paste(im, text_img("THE MOST", GOLD, scale=2, fnt="ps2p"), CX + 42, 184 - j, "mt")
 
     def labels(self, im, t, fr):
+        """Points over each kart; they climb like steps, so far karts do not hide each other's."""
         for pid, _, n in self.cfg["points"]:
             a = fr.anchors.get(f"kart:{pid}")
             if a is None or a[2] < 0.4:
                 continue
-            big = a[2] < 16; lab = ps(f"+{n}" if n else "0", INK, 3 if big else 2); w = lab.width + 10; x = int(min(max(a[0], 12 + w / 2), 318 - w / 2)); y = int(a[1]) - (50 if big else 38)
+            big = a[2] < 16; lab = ps(f"+{n}" if n else "0", INK, 3 if big else 2); w = lab.width + 10; x = int(min(max(a[0], 12 + w / 2), 318 - w / 2)); y = int(a[1] - (50 if big else 38) - 32 * n)
             fill(im, x - w // 2 - 2, y - 2, w + 4, lab.height + 8, INK); fill(im, x - w // 2, y, w, lab.height + 4, self.col(pid) if n else RED); paste(im, lab, x, y + 3, "mt")
 
     def frame(self, t):
