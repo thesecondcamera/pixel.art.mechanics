@@ -112,7 +112,7 @@ def build_sfx(cfg):
     for i, c in enumerate(ev["codes"]):
         put(c, sfx.whoosh(.18, i % 2 == 0, -11)); put(c + .06, sfx.pop(-5)); put(c + .06, bell(1047 * 2 ** (i * 3 / 12), .7, -9))
     put(ev["codes"][3] + .1, sfx.riser(ev["launch"] - ev["codes"][3] - .1, -10)); put(ev["launch"], rocket(.7, -8), .2); put(ev["launch"], sfx.impact(.9, db=-4)); bed(t0("f_giant"), t1("f_giant"), (132, 140), -21)
-    put(ev["giant"], tune([60, 64, 60, 67, 64, 72, 67, 76, 79, 84], .04, -13)); put(ev["giant"] + .45, rumble(1.15, -6), .3); bed(ev["giant"] + .2, t1("f_giant"), (52, 56), -11)
+    put(ev["giant"], tune([60, 64, 60, 67, 64, 72, 67, 76, 79, 84], .04, -13)); put(ev["giant"] + .45, rumble(1.15, -6), .3); bed(ev["giant"] + .2, t1("f_giant"), (52, 56), -17)
     for t in ev["passes"][:2]:
         put(t - .2, sfx.impact(.9, db=-1)); put(t - .2, clang(-8, 260, .4)); put(t + .30, boing(-6, 200, .4)); put(t + .30, sfx.pop(-8))
     bed(t0("f_portal"), t1("f_portal"), (140, 149), -18); p = ev["portal"]; put(p - .75, sfx.shimmer(.7, -13)); put(p - .5, sfx.riser(.5, -10)); put(p, sfx.whoosh(.5, False, -3)); put(p, tune([84, 72, 60, 48, 60, 72, 84, 96], .03, -8)); put(p + .02, sfx.shimmer(1.0, -9)); put(p, sfx.impact(.8, db=-6))

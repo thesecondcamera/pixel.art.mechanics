@@ -211,6 +211,8 @@ class Reel(R1.Reel):
             if t - ev["standing"] < .08:
                 dither_mix(im, WHITE, 1 - (t - ev["standing"]) / .08)
             return im
+        if shot == "c_push" and (a := fr.anchors.get("kart:13")):                          # above the ears, not over the eyes
+            fr.anchors = {**fr.anchors, "kart:13": [a[0], 150, *a[2:]]}
         self.still(im, t, fr); self.lagging(im, t, shot, fr); boxes = []
         if not self.card(im, t, fr):
             if not (shot == "f_pause" and t >= ev["passes"][4] + .12):                      # the two bars with the points say it then
@@ -220,7 +222,7 @@ class Reel(R1.Reel):
                 self.tags(im, fr, [p for p in self.drivers if p not in star and p not in self.cfg["untagged"] and not self.out(p, t)], boxes, self.cfg["tags"][shot])
         self.strip(im, t); self.hook(im, t); self.fastest(im, t); self.arcade(im, t, shot, fr); self.mouse(im, t, fr, shot); self.send(im, t); self.powers(im, t, shot); self.duel(im, t)
         self.stamp(im, t, ev["cat"], end["c_cat"], ["A CAT?!"], 116, k=4); self.stamp(im, t, F.SHOT["h_end"]["t0"], ev["standing"], ["25 LEFT"], 116, GREEN, 4)
-        for t0, dur, col in ((ev["hit"], .10, WHITE), *((x, .05, GOLD) for x in ev["eat"]), (ev["bite"], .08, WHITE), *((x, .05, WHITE) for x in ev["slam"]), (ev["close"], .06, WHITE), (ev["gone"], .12, WHITE), (ev["dis"], .08, RED), (ev["giant"], .10, GOLD), (ev["portal"], .16, CYAN), (ev["rockets"], .10, (255, 200, 140)), (ev["pause"], .10, WHITE),
+        for t0, dur, col in ((ev["hit"], .10, WHITE), (ev["bite"], .08, WHITE), *((x, .05, WHITE) for x in ev["slam"]), (ev["close"], .06, WHITE), (ev["gone"], .12, WHITE), (ev["dis"], .08, RED), (ev["giant"], .10, GOLD), (ev["portal"], .16, CYAN), (ev["rockets"], .10, (255, 200, 140)), (ev["pause"], .10, WHITE),
                              (ev["resume"], .06, WHITE), (ev["cat"], .06, WHITE), *((x, .06, WHITE) for x in ev["swat"]), (ev["crash"], .12, WHITE)):
             if 0 <= t - t0 < dur:
                 dither_mix(im, col, 1 - (t - t0) / dur)

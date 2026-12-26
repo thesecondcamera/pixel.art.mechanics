@@ -51,7 +51,7 @@ voice:
     - {id: f2, group: F, text: "Friend one: GIANT!", note: "Quick count, then a huge amazed roar on GIANT.", t: 50.15, parts: [[0, 1.24]], tempo: 1.05}
     - {id: f3, group: F, text: "Friend two: PORTAL!", note: "Quick count, then amazed.", t: 52.25, parts: [[0.50, 1.06], [1.42, 1.92]]}
     - {id: f4, group: F, text: "Friend three: ROCKETS! Past {n48}!", note: "Quick count, screaming with excitement, name loud and clear.", t: 54.35, parts: [[0, 2.48]], tempo: 1.1}
-    - {id: f5, group: F, text: "But {n50} is still the FASTEST!", note: "Alarmed, admiring, name loud and clear.", t: 56.80, parts: [[0, 2.14]], tempo: 1.05}
+    - {id: f5, group: F, text: "But {n50} is still the FASTEST!", note: "Alarmed, admiring, name loud and clear.", t: 56.80, parts: [[0, 2.14]], tempo: 1.05, caption: "STILL|THE FASTEST"}
     - {id: f6, group: F, text: "Friend four... pressed PAUSE.", note: "Suspense, then completely deadpan.", t: 59.00, parts: [[0, 0.52], [1.12, 2.34]]}
     - {id: f7, group: F, text: "{hero} LEADS!", note: "Roaring, like a last-minute goal.", t: 60.75, tempo: 1.05}
     - {id: g1, group: G, text: "Hold on. Who is PLAYING all this?", note: "Suddenly quiet, suspicious, slow.", t: 61.90, parts: [[0, 0.70], [1.15, 3.08]], caption: "WHO IS|PLAYING THIS?"}
@@ -118,8 +118,8 @@ events:                       # picture, graphics and sound read the same times
   swat: [67.07, 67.97, 68.97, 69.77]
   nudge: [71.05, 71.90, 72.95]
   push: 74.35
-  crash: 75.10
-  blink: 75.60
+  crash: 75.55
+  blink: 75.85
   standing: 78.95
   cta: 80.05
 
@@ -182,4 +182,4 @@ heroes:                       # whose big plate is up
   - {t0: 56.75, t1: 61.75, karts: [50, 8]}
   - {t0: 61.75, t1: 62.80, karts: [42, 46, 29]}
   - {t0: 66.75, t1: 70.35, karts: [24, 2, 19, 7]}
-  - {t0: 70.35, t1: 75.35, karts: [13]}
+  - {t0: 70.35, t1: 75.95, karts: [13]}
