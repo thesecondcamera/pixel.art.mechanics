@@ -1,0 +1,185 @@
+# Reel "Race 3, part 1": 59 karts, 34 out. Other games break into the race, and somebody is playing them.
+# Drivers are referred to by kart number only: usernames, looks, lap times and nicknames live in data/local/ (git-ignored).
+fps: 60
+duration: 82.95
+grid: data/local/race3_grid.json
+nicknames: data/local/nicknames_race3_part1.yaml
+times: data/local/race3_times.json
+boosts: data/local/race3_boosts.yaml
+
+voice:
+  engine: gemini
+  gemini_voice: Orus
+  take: fl_race3_part1
+  profile: |-
+    AUDIO PROFILE: The live commentator of a retro arcade kart race. A charismatic man with a warm, slightly
+    gravelly voice and a playful swagger, half sports commentator, half stand-up comedian.
+    THE SCENE: Sunset at a pixel-art Monza. A normal kart race is being invaded by other video games: a bowling ball, a
+    mouse cursor, a hungry snake, falling blocks. He cannot believe what he is seeing and he loves every second of it.
+    DIRECTOR'S NOTES:
+    - Live and spontaneous, reacting to what he sees; never read-aloud. Real breaths, real laughs, wide pitch range.
+    - Lively sports-commentary pace, but every word clear, punchy consonants; the jokes land because he plays them straight.
+    - Drivers' names are shouted loud and clear, like a football commentator naming a goal scorer.
+    - Read every word exactly as written. Accent: General American.
+  lines:                                                    # {nK}: the spoken name of kart K; {hero}: the friend boost's driver
+    - {id: a1, group: A, text: "Ten karts... ONE bowling ball!", note: "Explosive opening, incredulous, no warm-up, quick.", t: 0.02, parts: [[0, 1.98]], tempo: 1.12}
+    - {id: a2, group: A, text: "STRIIIKE!", note: "Screamed long, like a bowling champion.", t: 1.84}
+    - {id: a3, group: A, text: "Ten names. One ball.", note: "Deadpan, impressed, like reading a statistic.", t: 2.72, parts: [[0, 1.74]], tempo: 1.05}
+    - {id: a4, group: J, text: "Race three! {n50}: the FASTEST lap of ALL! {n48} right behind!", note: "Big arena welcome, then awestruck at the speed, names loud, quick.", t: 4.62, parts: [[0, 0.78], [1.30, 3.32], [3.76, 4.84]], tempo: 1.1, caption: "THE FASTEST|LAP OF ALL"}
+    - {id: a5, group: A, text: "{n8}! {n23}! {n26}! {n59}! Right behind!", note: "Fast live commentary, each name loud and clear.", t: 8.52, parts: [[0.84, 3.24]]}      # the first name is cut: the hero is last here
+    - {id: b1, group: B, text: "Wait. Is that... a MOUSE cursor?", note: "Confused, squinting, voice rising.", t: 11.95, parts: [[0, 2.14]], caption: "IS THAT A|MOUSE CURSOR?"}
+    - {id: b2, group: B, text: "{n32}! Into the TRASH!", note: "Shouting a name, then shocked laugh.", t: 14.20, caption: "INTO THE|TRASH!"}
+    - {id: b3, group: B, text: "{n5}! DELETED!", note: "Shouting a name, as it happens.", t: 15.85, parts: [[0, 1.66]]}
+    - {id: b4, group: B, text: "{n43}! Are you sure? YES!", note: "Shouting a name, then a polite computer voice, then gleeful.", t: 17.60, parts: [[0, 1.32]]}
+    - {id: b4b, piece: b4, group: "-", text: "YES!", t: 19.15, parts: [[1.84, 2.26]]}
+    - {id: c1, group: C, text: "Oh no. No no no. SNAKE!", note: "Dread that explodes on SNAKE.", t: 20.00}
+    - {id: c2, group: C, text: "{n27}! {n55}! {n16}!", note: "Shouting names one after the other, as they get eaten.", t: 22.20}
+    - {id: c3, group: C, text: "And it GROWS!", note: "Horrified and delighted.", t: 23.80, caption: "AND IT|GROWS!"}
+    - {id: c4, group: C, text: "{n28}! {n1}! {n6}! {n33}!", note: "Shouting names, faster and faster.", t: 24.60, tempo: 1.15}
+    - {id: c5, group: C, text: "{n17} jumps OVER it!", note: "Total disbelief, admiring.", t: 27.45, caption: "JUMPS|OVER IT!"}
+    - {id: c6, group: C, text: "And it bites... itself. Game over.", note: "Tense, then very dry, matter-of-fact.", t: 29.25, parts: [[0, 1.74]], caption: "AND IT BITES|ITSELF"}
+    - {id: c6b, piece: c6, group: "-", text: "Game over.", t: 31.08, parts: [[2.46, 3.02]]}
+    - {id: d1, group: D, text: "Now it's raining BLOCKS?!", note: "Voice cracking upwards, had enough.", t: 31.80, caption: "NOW IT RAINS|BLOCKS?!"}
+    - {id: d2, group: D, text: "{n49} gets through! {n40}! {n12}!", note: "Fast live commentary, names loud and clear.", t: 33.50, caption: "THROUGH|THE GAP!"}
+    - {id: d3, group: D, text: "Oh no. Eight karts, stuck in a row.", note: "Hushed dread, slow realisation, dry.", t: 35.99, parts: [[0, 1.12], [1.55, 3.68]], caption: "8 KARTS|IN A ROW"}
+    - {id: d4, group: D, text: "Oh, that's bad. LINE CLEAR! EIGHT, gone!", note: "Dry; then roaring like an arcade announcer.", t: 39.25, parts: [[0, 0.78]], caption: "OH,|THAT'S BAD"}
+    - {id: d4b, piece: d4, group: "-", text: "LINE CLEAR!", t: 40.15, parts: [[1.70, 2.32]]}
+    - {id: d4c, piece: d4, group: "-", text: "EIGHT, gone!", t: 40.90, parts: [[2.80, 3.74]]}
+    - {id: e1, group: E, text: "{n18} takes the lead! No, wait... {n18} is LAGGING!", note: "Excited, then confused, then laughing.", t: 42.35, parts: [[0, 0.96], [1.15, 1.58], [2.10, 3.34]]}
+    - {id: e2, group: E, text: "Send this to the friend who ALWAYS blames the lag!", note: "Laughing, straight to the viewer, quick.", t: 45.20}
+    - {id: f1, group: F, text: "{hero} is LAST! But has FOUR friends!", note: "Worried, then a big delighted reveal, quick.", t: 47.60, parts: [[0, 1.30], [1.62, 2.94]], tempo: 1.1, caption: "LAST. BUT WITH|4 FRIENDS"}
+    - {id: f2, group: F, text: "Friend one: GIANT!", note: "Quick count, then a huge amazed roar on GIANT.", t: 50.15, parts: [[0, 1.24]], tempo: 1.05}
+    - {id: f3, group: F, text: "Friend two: PORTAL!", note: "Quick count, then amazed.", t: 52.25, parts: [[0.50, 1.06], [1.42, 1.92]]}
+    - {id: f4, group: F, text: "Friend three: ROCKETS! Past {n48}!", note: "Quick count, screaming with excitement, name loud and clear.", t: 54.35, parts: [[0, 2.48]], tempo: 1.1}
+    - {id: f5, group: F, text: "But {n50} is still the FASTEST!", note: "Alarmed, admiring, name loud and clear.", t: 56.80, parts: [[0, 2.14]], tempo: 1.05}
+    - {id: f6, group: F, text: "Friend four... pressed PAUSE.", note: "Suspense, then completely deadpan.", t: 59.00, parts: [[0, 0.52], [1.12, 2.34]]}
+    - {id: f7, group: F, text: "{hero} LEADS!", note: "Roaring, like a last-minute goal.", t: 60.75, tempo: 1.05}
+    - {id: g1, group: G, text: "Hold on. Who is PLAYING all this?", note: "Suddenly quiet, suspicious, slow.", t: 61.90, parts: [[0, 0.70], [1.15, 3.08]], caption: "WHO IS|PLAYING THIS?"}
+    - {id: g2, group: G, text: "It's... a CAT.", note: "Long pause, then flat disbelief.", t: 64.55, parts: [[0, 1.86]], caption: "IT'S|A CAT"}
+    - {id: g3, group: G, text: "{n24}! {n2}! {n19}! {n7}!", note: "Shouting names, one swat after the other.", t: 66.80}
+    - {id: g4, group: G, text: "{n13}... No. Bad cat. Don't you DARE...", note: "Slow, stern, like talking to a real cat, rising tension.", t: 70.45, parts: [[0, 0.44]]}
+    - {id: g4b, piece: g4, group: "-", text: "No.", t: 71.30, parts: [[1.18, 1.72]], caption: "NO."}
+    - {id: g4c, piece: g4, group: "-", text: "Bad cat.", t: 72.20, parts: [[2.30, 3.12]], caption: "BAD CAT"}
+    - {id: g4d, piece: g4, group: "-", text: "Don't you DARE...", t: 73.35, parts: [[4.00, 4.92]], caption: "DON'T|YOU DARE"}
+    - {id: g5, group: G, text: "He dared.", note: "Completely deadpan.", t: 75.35, parts: [[0.62, 1.30]], caption: "HE DARED"}
+    - {id: h1, group: H, text: "Twenty-five left! And the cat wants part two!", note: "Big, triumphant, grinning.", t: 76.30, parts: [[0, 1.16], [1.50, 3.28]]}
+    - {id: h2, group: H, text: "Comment KART, and race in the next one!", note: "Warm, inviting, a clear call to action, big smile.", t: 80.05}
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -7.0
+  clips: [[0.0, 118.84, 146.0, 0.15], [31.75, 50.0, 80.2, 0.15], [66.75, 92.55, 96.2, 0.10], [76.25, 154.80, 161.6, 0.3]]
+
+hero: 8                       # four friends commented the code
+rivals: [9, 25, 41, 48, 50]   # whom the hero passes, in this order
+
+groups:                       # who goes out where, drawn by lot among those without points
+  bowl: [56, 36, 3, 22, 10, 4, 47, 39, 14, 57]
+  trash: [32, 5, 43]
+  snake: [27, 55, 16, 28, 1, 6, 33]
+  blocks: [52, 34, 37, 11, 31, 20, 58, 53]
+  lag: [18]
+  swat: [24, 2, 19, 7]
+  push: [13]
+
+events:                       # picture, graphics and sound read the same times
+  hit: 1.78
+  strike_card: [2.45, 4.30]
+  cursor: 12.25
+  click: [14.22, 15.85, 17.65]
+  dialog: 18.15
+  confirm: 19.15
+  drop: [15.35, 16.75, 19.60]
+  snake: 21.35
+  eat: [22.35, 22.85, 23.30, 24.72, 25.46, 26.18, 26.95]
+  jump: 28.42
+  bite: 30.70
+  game_over: 31.08
+  slam: [32.15, 32.65, 33.10]
+  through: [33.75, 34.78, 35.48]
+  close: 35.75
+  eighth: 39.10
+  line: 40.15
+  gone: 40.60
+  row_card: [40.70, 40.70]
+  lag: 43.35
+  dis: 46.80
+  send: [45.15, 47.50]
+  codes: [47.75, 48.15, 48.55, 48.95]          # the friends' comments
+  launch: 49.60
+  giant: 50.65                  # friend 1
+  portal: 53.20                 # friend 2
+  rockets: 54.95                # friend 3
+  pause: 59.95                  # friend 4: everything stops but the hero
+  resume: 61.20
+  passes: [51.35, 51.80, 53.20, 56.12, 60.85]
+  ears: 62.55
+  cat: 65.65
+  swat: [67.07, 67.97, 68.97, 69.77]
+  nudge: [71.05, 71.90, 72.95]
+  push: 74.35
+  crash: 75.10
+  blink: 75.60
+  standing: 78.95
+  cta: 80.05
+
+# [from, to, speed]: the action clock. Freezes (the cards) stop it; only impacts are slowed
+slow:
+  - [1.78, 2.45, 0.48]
+  - [28.15, 28.85, 0.45]
+
+shots:                        # name = plan in pkc_anim/race3_part1.py
+  - {name: b_roll,  t0: 0.00,  t1: 4.55,  desc: "Ten karts in a triangle and a bowling ball"}
+  - {name: p_lead,  t0: 4.55,  t1: 8.45,  desc: "The two with the most points"}
+  - {name: p_pack,  t0: 8.45,  t1: 11.90, desc: "Back through everybody else"}
+  - {name: m_see,   t0: 11.90, t1: 14.15, desc: "A mouse cursor over the race"}
+  - {name: m_bin,   t0: 14.15, t1: 19.95, desc: "Drag and drop: three karts into the trash"}
+  - {name: s_enter, t0: 19.95, t1: 22.10, desc: "A snake of cubes comes onto the road"}
+  - {name: s_eat,   t0: 22.10, t1: 27.40, desc: "Seven karts, seven more cubes"}
+  - {name: s_jump,  t0: 27.40, t1: 29.20, desc: "Kart 17 over its back"}
+  - {name: s_over,  t0: 29.20, t1: 31.75, desc: "It bites its own tail"}
+  - {name: k_rain,  t0: 31.75, t1: 33.45, desc: "Blocks fall on the road"}
+  - {name: k_gate,  t0: 33.45, t1: 35.90, desc: "Three get through the last gap"}
+  - {name: k_row,   t0: 35.90, t1: 42.30, desc: "Eight in front of the wall: a full row"}
+  - {name: l_lag,   t0: 42.30, t1: 47.50, desc: "Kart 18 loses its connection"}
+  - {name: f_boost,  t0: 47.50, t1: 50.10, desc: "Last, with four friends"}
+  - {name: f_giant,  t0: 50.10, t1: 52.20, desc: "Friend 1: a giant kart over 9 and 25"}
+  - {name: f_portal, t0: 52.20, t1: 54.30, desc: "Friend 2: in one ring, out of another, past 41"}
+  - {name: f_rocket, t0: 54.30, t1: 56.75, desc: "Friend 3: two rockets, past 48"}
+  - {name: f_pause,  t0: 56.75, t1: 61.75, desc: "Kart 50 is still faster; friend 4 presses pause"}
+  - {name: c_who,   t0: 61.75, t1: 64.40, desc: "Two ears behind the trees"}
+  - {name: c_cat,   t0: 64.40, t1: 66.75, desc: "It was a cat with a gamepad"}
+  - {name: c_swat,  t0: 66.75, t1: 70.35, desc: "Now with its paws: four"}
+  - {name: c_push,  t0: 70.35, t1: 76.25, desc: "Kart 13 on top of a block, the cat, and the edge"}
+  - {name: h_end,   t0: 76.25, t1: 82.95, desc: "Twenty-five left; the standings"}
+
+cards:                        # freeze cards: rows [kart, when the name comes in], joke and when, until when. live: the action goes on behind the names
+  strike_card: {rows: [[56, 2.50], [36, 2.60], [3, 2.70], [22, 2.80], [10, 2.90], [4, 3.00], [47, 3.10], [39, 3.20], [14, 3.30], [57, 3.40]], line: "10 OUT!", joke: 3.60, to: 4.55, props: []}
+  row_card: {rows: [[52, 40.72], [34, 40.82], [37, 40.92], [11, 41.02], [31, 41.12], [20, 41.22], [58, 41.32], [53, 41.42]], line: "8 OUT!", joke: 41.65, to: 42.30, live: true, props: []}
+
+tags: {p_lead: 22.0, p_pack: 16.0, m_see: 18.0, m_bin: 24.0, s_enter: 18.0, s_over: 40.0, k_rain: 30.0, k_gate: 24.0, k_row: 30.0, l_lag: 20.0, f_giant: 24.0, f_portal: 26.0, f_rocket: 26.0, f_pause: 26.0, c_who: 8.0, h_end: 20.0}
+untagged: [51]                # names left to the standings only
+
+heroes:                       # whose big plate is up
+  - {t0: 4.55,  t1: 8.45,  karts: [50, 48]}
+  - {t0: 8.45,  t1: 11.10, karts: [23, 26, 59]}
+  - {t0: 11.10, t1: 11.90, karts: [8]}
+  - {t0: 11.90, t1: 14.15, karts: [32]}
+  - {t0: 14.15, t1: 15.70, karts: [32]}
+  - {t0: 15.70, t1: 17.20, karts: [5]}
+  - {t0: 17.20, t1: 18.10, karts: [43]}
+  - {t0: 27.40, t1: 29.20, karts: [17]}
+  - {t0: 29.20, t1: 31.75, karts: [21, 15, 30]}
+  - {t0: 31.75, t1: 33.45, karts: [35, 38]}
+  - {t0: 33.45, t1: 35.90, karts: [49, 40, 12]}
+  - {t0: 42.30, t1: 47.50, karts: [18]}
+  - {t0: 47.50, t1: 50.10, karts: [8]}
+  - {t0: 50.10, t1: 51.00, karts: [8]}
+  - {t0: 51.00, t1: 52.20, karts: [9, 25]}
+  - {t0: 52.20, t1: 53.45, karts: [8]}
+  - {t0: 53.45, t1: 54.30, karts: [8, 41]}
+  - {t0: 54.30, t1: 56.75, karts: [8, 48]}
+  - {t0: 56.75, t1: 61.75, karts: [50, 8]}
+  - {t0: 61.75, t1: 62.80, karts: [42, 46, 29]}
+  - {t0: 66.75, t1: 70.35, karts: [24, 2, 19, 7]}
+  - {t0: 70.35, t1: 75.35, karts: [13]}
