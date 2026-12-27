@@ -30,3 +30,16 @@ Story by the page's owner. 25 karts start, 5 finish; the points of part 1 decide
     .venv/bin/python -I pkc_trailer/race3_jungle.py --part 0/4     # to 3/4, then ffmpeg -f concat with audio/mix.wav
 
 5,805 pictures, about three hours on four cores. Five samples instead of eight: after the pixel-art step the two look the same (compared with 48 samples on a jungle frame).
+
+## Virality review
+
+Same method as docs/07_FORMATION_LAP.md, before delivery: measured as mean frame difference per half second. No score exists.
+
+| Found on the first cut | Now |
+|---|---|
+| The robot is small in the first second, its head under a title | Opens near on its face while it roars, then a fast pull back to the gun of the tank |
+| Nothing asks the viewer to take part early | "Robot or tank? Comment now" from second 2 |
+| The podium stands still for 9 s (3 to 6) | Two more angles, the brothers and a turn round the winner (7 to 15) |
+| No reason to send it | "Send it to who bet on the tank" right after the result |
+
+Left as it is: 99 s are long for people who do not know the page; the classification stays 2.6 s.
