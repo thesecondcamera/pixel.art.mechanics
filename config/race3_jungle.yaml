@@ -1,0 +1,180 @@
+# Reel "Race 3, part 2": robot against tank, a jungle, monkeys, roller skates, one finger.
+# 25 karts start, 5 finish; who goes out follows the points of part 1, the lowest first. Drivers are referred to by kart
+# number only: usernames, looks, lap times and nicknames live in data/local/ (git-ignored).
+fps: 60
+duration: 99.3
+grid: data/local/race3_grid.json
+nicknames: data/local/nicknames_race3_part1.yaml
+times: data/local/race3_times.json
+boosts: data/local/race3_boosts.yaml
+hero: 8
+
+voice:
+  engine: gemini
+  gemini_voice: Orus
+  take: fl_race3_jungle
+  profile: |-
+    AUDIO PROFILE: The live commentator of an insane kart race that has turned into an action movie. A charismatic man with
+    a warm, slightly gravelly voice: half sports commentator, half movie trailer.
+    THE SCENE: Sunset at a pixel-art race track. A giant robot, who used to be a kart, faces a tank made of two brothers'
+    karts. Then the road dives into a jungle full of animals. He is really there, and he is scared, thrilled and amused.
+    DIRECTOR'S NOTES:
+    - Live and spontaneous, reacting to what he sees; never read-aloud. Real breaths, wide pitch and volume range.
+    - Lively sports-commentary pace, every word clear, punchy consonants. The emotion of each line follows its note.
+    - Drivers' names are shouted loud and clear, like a football commentator naming a goal scorer.
+    - Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: a1, group: A, text: "A giant ROBOT against a TANK! Who are you betting on?", note: "Explosive from the first word, then a cheeky dare to the viewer. Fast.", t: 0.10}
+    - {id: a2, group: A, text: "The tank fires... BLOCKED!", note: "Tense, then an amazed shout.", t: 3.95, caption: "THE TANK FIRES...|BLOCKED!", pops: [0.02, 1.2]}
+    - {id: a3, group: A, text: "Again... blocked AGAIN!", note: "Even more tense, then an even more amazed shout.", t: 5.75, caption: "AGAIN...|BLOCKED AGAIN!", pops: [0.02, 0.7]}
+    - {id: a4, group: A, text: "The third one is pushing it back... it can barely hold it... and it's AWAY!", note: "Straining with the robot, voice squeezed by effort, then a huge release.", t: 7.70, caption: "THE THIRD ONE IS|PUSHING IT BACK|IT CAN BARELY|HOLD IT!", pops: [0.02, 0.69, 1.88, 2.5]}
+    - {id: b1, group: B, text: "But now the tank has to turn around, because the road goes straight into a JUNGLE!", note: "Fast, surprised, wonder on the last word.", t: 12.15, caption: "THE TANK HAS TO|TURN AROUND|THE ROAD GOES INTO|A JUNGLE!", pops: [0.58, 1.2, 2.04, 4.2]}
+    - {id: b2, group: B, text: "Twenty-five karts go in. Careful, there are birds right above you...", note: "Excited, then a hushed warning.", t: 17.15, caption: "25 KARTS|GO IN|CAREFUL! BIRDS|ABOVE YOU...", pops: [0.01, 0.9, 2.13, 3.0]}
+    - {id: c1, group: B, text: "Oh no. {n46} and {n30} are sliding on bird POOP!", note: "Trying not to laugh, then bursting out laughing.", t: 21.35, caption: "SLIDING ON|BIRD POOP!", pops: [3.06, 4.05]}
+    - {id: d1, group: C, text: "And something black is running through the trees...", note: "Whispered, scared, dread building.", t: 26.50, caption: "SOMETHING BLACK|IN THE TREES...", pops: [0.14, 1.4]}
+    - {id: d2, group: C, text: "It's a PANTHER! {n29}! {n21}! {n15}! Three in a row!", note: "Screamed in panic, names shouted one after the other as each one gets hit.", t: 29.50, caption: "THREE IN A ROW!", pops: [3.04]}
+    - {id: e1, group: C, text: "And a BEAR is blocking the road!", note: "Desperate, as if to say: what else?", t: 33.70, caption: "A BEAR IS|BLOCKING THE ROAD!", pops: [0.43, 1.06]}
+    - {id: e2, group: C, text: "But the robot... is BIGGER.", note: "Slow, low, deadpan, enjoying it.", t: 35.95, caption: "BUT THE ROBOT...|IS BIGGER", pops: [0.2, 1.66]}
+    - {id: f1, group: D, text: "Now who is throwing BANANAS?", note: "Puzzled, amused.", t: 38.40, caption: "WHO IS THROWING|BANANAS?", pops: [0.45, 1.5]}
+    - {id: f2, group: D, text: "{n41}! {n25}! {n9}! The monkey gets all three!", note: "Names shouted fast one after the other, then laughing.", t: 40.85, caption: "THE MONKEY GETS|ALL THREE!", pops: [2.54, 3.38]}
+    - {id: g1, group: D, text: "Meanwhile {n38} and {n17} drive straight into the VINES!", note: "Fast live commentary, then a shout.", t: 44.85, file: g1_b, caption: "STRAIGHT INTO|THE VINES!", pops: [3.26, 4.35]}
+    - {id: g2, group: D, text: "And wait... the robot is picking up two monkeys. Why?", note: "Suddenly suspicious, slowing down, worried on the last word.", t: 49.55, file: g2_b, caption: "THE ROBOT PICKS UP|TWO MONKEYS|WHY?", pops: [1.73, 2.55, 4.1]}
+    - {id: h1, group: E, text: "Fifteen make it out, and the tank is still in the lead!", note: "Relief, fast live commentary, thrilled.", t: 54.08, caption: "THE TANK IS|STILL IN THE LEAD!", pops: [0.86, 1.65]}
+    - {id: h2, group: E, text: "Oh... THAT is what the monkeys are for!", note: "The penny drops: quiet, then horrified shout.", t: 56.90, caption: "THAT IS WHAT THE|MONKEYS ARE FOR!", pops: [1.31, 2.24]}
+    - {id: i1, group: E, text: "Monkey number one! {n45}, {n54} and {n42} are OUT!", note: "Roaring, names loud and clear.", t: 60.25}
+    - {id: i2, group: E, text: "Monkey number two! {n44} and {n35} too!", note: "Roaring even louder, almost laughing.", t: 64.05}
+    - {id: k1, group: F, text: "The {nbrothers} brothers answer, shooting BACKWARDS! {n12}! {n40}! {n49}!", note: "Thrilled, fast, then each name shouted with a small gap between them.", t: 66.55, caption: "SHOOTING|BACKWARDS!", pops: [1.4, 2.06]}
+    - {id: k2, group: F, text: "Only seven left! And the robot steps on {n59}... and on {n26}...", note: "Breathless, then slowing down with dread on every step.", t: 72.35}
+    - {id: l1, group: F, text: "...and now it has ROLLER SKATES!", note: "Total disbelief, delighted scream.", t: 77.35, caption: "AND NOW IT HAS|ROLLER SKATES!", pops: [0.01, 0.7]}
+    - {id: m1, group: G, text: "It flies past {n23}! The tank can see the finish line!", note: "Very fast, rising, a photo finish coming.", t: 79.7, file: m1_b, caption: "THE TANK SEES|THE FINISH LINE!", pops: [1.9, 2.6]}
+    - {id: m2, group: G, text: "The robot JUMPS!", note: "Screamed, voice cracking.", t: 83.3, file: m2_b, caption: "THE ROBOT|JUMPS!", pops: [0.06, 0.6]}
+    - {id: m3, group: G, text: "By... one... FINGER!", note: "Slow motion: very slow and breathless, then an enormous roar.", t: 84.65, file: m3_b, caption: "BY...|ONE...|FINGER!", pops: [0.03, 1.01, 1.96]}
+    - {id: n1, group: H, text: "{hero} WINS race three! {n50} is second, {n48} is third!", note: "Ecstatic, champion announcement, then quick and clear.", t: 88.1}
+    - {id: n2, group: H, text: "Four friends commented one code, and built a champion.", note: "Warm, moved, proud, a smile you can hear.", t: 93.0, caption: "4 FRIENDS|1 CODE|1 CHAMPION", pops: [0.1, 1.5, 2.7]}
+    - {id: n3, group: H, text: "Comment KART, and race in the next one!", note: "Warm, inviting, big smile.", t: 96.75}
+  recut:                      # pieces the automatic cut got wrong, put together again (seconds of the pieces)
+    g1_b: [[g1, 0.0, 4.78]]
+    g2_b: [[g1, 5.42, 5.83], [g2, 0.0, 4.09]]
+    m1_b: [[m1, 0.0, 3.36]]
+    m2_b: [[m1, 3.84, 5.04]]
+    m3_b: [[m2, 0.0, 1.90], [m3, 0.0, 1.07]]
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -8.0
+  clips: [[0.0, 118.84, 131.0, 0.15], ["b1-.15", 50.0, 65.0, 0.6], ["d2-.05", 92.55, 118.0, 0.15], ["h1-.1", 118.84, 146.0, 0.15], ["m1-.1", 92.55, 117.0, 0.2]]
+
+groups:                       # who goes out where: the fewest points of part 1 go first
+  poop: [46, 30]
+  panther: [29, 21, 15]
+  banana: [41, 25, 9]
+  vines: [38, 17]
+  monkey1: [45, 54, 42]
+  monkey2: [44, 35]
+  tank: [12, 40, 49]
+  skates: [59, 26]
+gunner: 50
+driver: 48
+untagged: [51]
+
+# Times are "line + seconds" (or - seconds): picture, graphics and sound follow the voice.
+events:
+  roar: 0.40
+  fire: ["a2+.55", "a3+.35", "a4+.25"]
+  hit: ["a2+.85", "a3+.66", "a4+.55"]
+  away: "a4+3.05"
+  bangs: ["a2+1.30", "a3+1.15", "a4+3.95"]
+  turn: "b1+.35"
+  drop: ["c1+.75", "c1+1.70"]
+  splat: ["c1+1.25", "c1+2.20"]
+  topping: "c1+4.25"
+  pounce: ["d2+1.35", "d2+1.95", "d2+2.55"]
+  rise: "e1+.45"
+  bellow: "e1+1.05"
+  loom: "e2+1.05"
+  flee: "e2+1.95"
+  toss: ["f1+1.30", "f2+.05", "f2+.80"]
+  slip: ["f2+.45", "f2+1.15", "f2+1.85"]
+  snag: ["g1+1.45", "g1+2.15"]
+  grab: ["g2+1.55", "g2+2.30"]
+  hurl: ["h2+2.05", "h2+2.75"]
+  mount: ["i1+.55", "i2+.45"]
+  ram: ["i1+1.45", "i1+2.05", "i1+2.60", "i2+1.35", "i2+1.85"]
+  shots: ["k1+2.88", "k1+3.72", "k1+4.55"]
+  booms: ["k1+3.18", "k1+4.02", "k1+4.85"]
+  step: ["k2+2.95", "k2+4.25"]
+  pass: "m1+1.20"
+  leap: "m2+.50"
+  line: "m3+1.95"
+  photo: "m3+2.02"
+  cheer: "n1+.15"
+  friends: ["n2+.05", "n2+.45", "n2+.85", "n2+1.25"]
+  send: ["n1+3.10", "n2-.05"]
+  standing: "n3-.10"
+  cta: "n3+.05"
+
+# [from, to, speed]: the action clock; only impacts are slowed
+slow:
+  - ["d2+2.45", "d2+2.95", 0.50]
+  - ["k1+4.87", "k1+5.45", 0.45]
+  - ["m2+.70", "m3+.0", 0.60]
+  - ["m3+.0", "m3+2.75", 0.11]
+
+shots:                        # name = plan in pkc_anim/race3_jungle.py; each one lasts until the next begins
+  - {name: f_face,   t0: 0.0,       desc: "Past the gun of the tank to the robot, which roars"}
+  - {name: f_first,  t0: "a2-.10",  desc: "First shell, right arm"}
+  - {name: f_second, t0: "a3-.10",  desc: "Second shell, left arm, from over its shoulder"}
+  - {name: f_third,  t0: "a4-.10",  desc: "The third pushes it back; then it goes, far away, into the trees"}
+  - {name: j_turn,   t0: "b1-.10",  desc: "The tank turns round: there is a jungle where the road was"}
+  - {name: j_enter,  t0: "b2-.10",  desc: "Twenty-five go in under the birds"}
+  - {name: j_poop,   t0: "c1-.10",  desc: "46 and 30"}
+  - {name: j_dark,   t0: "d1-.10",  desc: "Eyes between the trees"}
+  - {name: j_pounce, t0: "d2-.10",  desc: "The panther: 29, 21, 15"}
+  - {name: j_bear,   t0: "e1-.10",  desc: "A bear on the road"}
+  - {name: j_bigger, t0: "e2-.10",  desc: "And who comes behind them"}
+  - {name: j_monkey, t0: "f1-.10",  desc: "A monkey with bananas"}
+  - {name: j_banana, t0: "f2-.10",  desc: "41, 25, 9"}
+  - {name: j_vines,  t0: "g1-.10",  desc: "38 and 17"}
+  - {name: j_grab,   t0: "g2-.10",  desc: "The robot takes two monkeys along"}
+  - {name: o_exit,   t0: "h1-.10",  desc: "Fifteen come out, the tank in front"}
+  - {name: o_throw,  t0: "h2-.10",  desc: "It throws them"}
+  - {name: o_hit1,   t0: "i1-.10",  desc: "First monkey: 45, 54, 42"}
+  - {name: o_hit2,   t0: "i2-.10",  desc: "Second monkey: 44, 35"}
+  - {name: k_gun,    t0: "k1-.10",  desc: "The tank shoots backwards while it drives: 12"}
+  - {name: k_hits,   t0: "k1+3.50", desc: "40 and 49"}
+  - {name: s_step,   t0: "k2-.10",  desc: "One foot on 59, the other on 26"}
+  - {name: s_skate,  t0: "l1-.10",  desc: "Roller skates"}
+  - {name: z_pass,   t0: "m1-.10",  desc: "Past 23"}
+  - {name: z_see,    t0: "m1+1.80", desc: "The tank, and the finish line"}
+  - {name: z_leap,   t0: "m2-.10",  desc: "It jumps"}
+  - {name: z_line,   t0: "m3-.05",  desc: "One finger"}
+  - {name: w_win,    t0: "n1-.10",  desc: "The winner, the brothers, two monkeys"}
+cards: {}
+tags: {j_turn: 24.0, j_enter: 22.0, j_poop: 26.0, j_bear: 22.0, j_bigger: 22.0, j_banana: 26.0, j_vines: 26.0, o_exit: 24.0, o_hit1: 26.0, o_hit2: 24.0, k_gun: 22.0, z_pass: 22.0}
+tags_first: {j_enter: [45, 35, 42], j_poop: [44], j_bear: [23], j_vines: [54, 35], o_exit: [23, 49]}      # whose small name goes before the nearer ones
+
+heroes:                       # whose big plate is up
+  - {t0: "a2-.10",  t1: "a4-.10",  karts: [8]}
+  - {t0: "b1-.10",  t1: "b1+3.40", karts: [50, 48]}
+  - {t0: "c1+.30",  t1: "c1+2.10", karts: [46, 30]}
+  - {t0: "c1+2.10", t1: "d1-.10",  karts: [30]}
+  - {t0: "d1-.10",  t1: "d2-.10",  karts: [29]}
+  - {t0: "d2-.10",  t1: "d2+1.80", karts: [29]}
+  - {t0: "d2+1.80", t1: "d2+2.42", karts: [21]}
+  - {t0: "d2+2.42", t1: "e1-.10",  karts: [15]}
+  - {t0: "f2-.10",  t1: "f2+.95",  karts: [41]}
+  - {t0: "f2+.95",  t1: "f2+1.65", karts: [25]}
+  - {t0: "f2+1.65", t1: "f2+2.90", karts: [9]}
+  - {t0: "g1+.40",  t1: "g2-.10",  karts: [38, 17]}
+  - {t0: "h1-.10",  t1: "h2-.10",  karts: [50, 48]}
+  - {t0: "i1+.40",  t1: "i2-.10",  karts: [45, 54, 42]}
+  - {t0: "i2+.40",  t1: "k1-.10",  karts: [44, 35]}
+  - {t0: "k1+1.90", t1: "k1+3.50", karts: [12]}
+  - {t0: "k1+3.50", t1: "k1+4.45", karts: [40]}
+  - {t0: "k1+4.45", t1: "k2-.10",  karts: [49]}
+  - {t0: "k2+1.60", t1: "k2+3.60", karts: [59]}
+  - {t0: "k2+3.60", t1: "l1-.10",  karts: [26]}
+  - {t0: "m1-.10",  t1: "m1+1.80", karts: [23]}
+  - {t0: "m1+1.80", t1: "m2-.10",  karts: [50, 48]}
+  - {t0: "n1-.10",  t1: "n1+2.70", karts: [8]}
+  - {t0: "n1+2.70", t1: "n2-.10",  karts: [50, 48]}

@@ -78,7 +78,7 @@ class Stage:
         li = bpy.data.lights.new("FX_FILL", "SPOT"); li.color = (1.0, 0.90, 0.80); li.shadow_soft_size = 0.8; li.spot_size = 0.95; li.spot_blend = 1.0
         self.fill = bpy.data.objects.new("FX_FILL", li); fx.objects.link(self.fill); self.fill.hide_render = True
         self.void = None
-        self.objects = {}
+        self.objects, self.away = {}, []
         if props:
             from pkc_render.props import build
             self.objects = build(props, fx)
@@ -179,12 +179,18 @@ class Stage:
             o.hide_render = bool(v is None or v[i][7] < 0.5)
             if not o.hide_render:
                 x, y, z, rx, ry, rz, sc_ = v[i][:7]
-                o.location = (x, y, z); o.rotation_euler = (rx, ry, rz); o.scale = (sc_,) * 3
+                if name not in ("plants", "wood") or i == 0 or tuple(o.location) != (x, y, z):      # touching a big mesh makes Cycles build it again
+                    o.location = (x, y, z); o.rotation_euler = (rx, ry, rz); o.scale = (sc_,) * 3
                 if name in P.get("shape", {}):                                       # a mesh that moves: an animal, a tank track
                     from pkc_render.xmas_props import reshape
                     reshape(o, P["shape"][name][i])
                 if name in P.get("object_scale", {}):                                # squash and stretch of a prop
                     o.scale = tuple(sc_ * float(k) for k in P["object_scale"][name][i])
+        for name in self.away:                          # scenery the last plan did without
+            bpy.data.objects[name].hide_render = False
+        self.away = [o.name for n in P.get("hide_scene", ()) for o in bpy.data.collections[n.split(":")[1]].all_objects if not o.hide_render]
+        for name in self.away:
+            bpy.data.objects[name].hide_render = True
         for name, e in P.get("lights", {}).items():
             bpy.data.objects[name].data.energy = float(e[i])
         if plan.scene == "void":
@@ -336,9 +342,10 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--frames", default=None, help="global frame range a:b (inclusive a, exclusive b)")
-    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear", "race1_part2", "race2_open", "race2_pick", "race2_more", "race2_part1", "race2_part2", "race3_part1", "race3_robot"))
+    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear", "race1_part2", "race2_open", "race2_pick", "race2_more", "race2_part1", "race2_part2", "race3_part1", "race3_robot", "race3_jungle"))
     ap.add_argument("--near", type=int, default=0, help="race1_clear: skip positions with a rendered one this near (twelfths of a frame)")
     ap.add_argument("--threads", type=int, default=0, help="Cycles threads (several processes at once: 1 each)")
+    ap.add_argument("--bounces", type=int, default=0, help="diffuse bounces (0: as in the scene)")
     ap.add_argument("--prefilter", default="ACCURATE", choices=("ACCURATE", "FAST"), help="denoiser guides: FAST takes a third off every frame, the pixel-art result looks the same")
     a = ap.parse_args()
     if a.reel == "formation":
@@ -353,13 +360,15 @@ def main():
         from pkc_anim import race1_part2 as F
         every, get, sub = list(F.PLANS), F.plan, "race1_part2/"
         stage = Stage(a.samples, F.DRIVERS, F.PROPS)
-    elif a.reel in ("race2_part1", "race2_part2", "race3_part1", "race3_robot"):
+    elif a.reel in ("race2_part1", "race2_part2", "race3_part1", "race3_robot", "race3_jungle"):
         if a.reel == "race2_part1":
             from pkc_anim import race2_part1 as F
         elif a.reel == "race2_part2":
             from pkc_anim import race2_part2 as F
         elif a.reel == "race3_robot":
             from pkc_anim import race3_robot as F
+        elif a.reel == "race3_jungle":
+            from pkc_anim import race3_jungle as F
         else:
             from pkc_anim import race3_part1 as F
         every, get, sub = list(F.PLANS), F.plan, a.reel + "/"
@@ -389,6 +398,8 @@ def main():
         every, get, sub = S.all_plans(), S.plan, ""
         stage = Stage(a.samples)
     stage.sc.cycles.denoising_prefilter = a.prefilter
+    if a.bounces:
+        stage.sc.cycles.diffuse_bounces = a.bounces
     if a.threads:
         stage.sc.render.threads_mode = "FIXED"; stage.sc.render.threads = a.threads
     names = every if a.shots == ["all"] else a.shots

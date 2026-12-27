@@ -42,6 +42,7 @@ ICONS = {"LEGS": ["..xx.xx..", "..xx.xx..", "..xx.xx..", "..xx.xx..", "...x.x...
 
 class Reel(P1.Reel):
     cut = 1
+    captions_up = F.SHOT["g_grid"]["t1"]                  # until then the captions stay high, over the grid
 
     def __init__(self, cfg, idx):
         R1.Reel.__init__(self, cfg, idx); self.fx = FX(self.ev, F.plan, F.particles); self.friends = [f.upper() for f in cfg["friends"][cfg["hero"]]]
@@ -82,7 +83,7 @@ class Reel(P1.Reel):
                 lines = x["caption"].split("|")
                 if len(lines) == 4:                               # two pages, or it hides the robot
                     lines, on = (lines[2:], on[2:]) if t >= on[2] else (lines[:2], on[:2])
-                y = 172 if t < F.SHOT["g_grid"]["t1"] else 498 - 21 * len(lines)
+                y = 172 if t < self.captions_up else 498 - 21 * len(lines)
                 for k, (s, a) in enumerate(zip(lines, on)):
                     if t >= a:
                         paste(im, fit_text(s, GOLD if k == len(lines) - 1 else WHITE, 312, styles=(("ps2p", 2), ("silkb", 2), ("ps2p", 1))), CX, y + 21 * k + int((1 - ease_out((t - a) / .10)) * 7), "mt")

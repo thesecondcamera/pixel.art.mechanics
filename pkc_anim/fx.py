@@ -46,11 +46,13 @@ def ramps():
         "boost": [hexrgb(h) for h in (r["cyan"][3], r["cyan"][4], r["cyan"][5], r["cyan"][6], r["white"][0])],
         "snow": [(150, 160, 220), (205, 214, 250), (244, 246, 255)],
         "needle": [(18, 74, 52), (30, 112, 66), (64, 160, 80)],
+        "leaf": [(46, 124, 60), (98, 172, 62), (168, 208, 82)],
+        "milk": [(214, 220, 232), (244, 246, 250), (255, 255, 255)],
         "stink": [(84, 92, 30), (128, 140, 44), (176, 190, 70)],
     }
 
 
-KINDS = {"dust": 0, "smoke": 1, "gravel": 2, "spark": 3, "mote": 4, "gold": 5, "exhaust": 6, "flame": 7, "boost": 8, "snow": 9, "needle": 10, "stink": 11}
+KINDS = {"dust": 0, "smoke": 1, "gravel": 2, "spark": 3, "mote": 4, "gold": 5, "exhaust": 6, "flame": 7, "boost": 8, "snow": 9, "needle": 10, "stink": 11, "leaf": 12, "milk": 13}
 NAMES = {v: k for k, v in KINDS.items()}
 
 
