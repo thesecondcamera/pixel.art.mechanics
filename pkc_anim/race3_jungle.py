@@ -163,10 +163,10 @@ def shell_rows(m, u, legs):
 
 
 def face_plan():
-    """From beside the gun, over the road, to the robot; it opens its arms and roars. Around them, the others."""
+    """Near on the robot, which opens its arms and roars; then back, fast, to the gun that points at it. Around them, the others."""
     f, ta, u = shot_frames("f_face"); m = len(u); t = au("f_face", "roar"); w = ease(u_of(u, t - .30, t + .12)) * (1 - ease(u_of(u, 2.2, 2.8))); st = ease(u_of(u, 2.5, 3.0)); karts, O, S, sc, T = tank(u, np.full(m, TS), 0.0, np.pi, 1.0, turret=.05 * np.sin(1.7 * u) * (1 - st), recoil=.25 * hump((u - 2.9) / .4)); F = on_track(np.full(m, RS), 0.0, 0.0); sh = .05 * np.sin(2 * np.pi * 13 * u) * w
     arm = lambda sg: np.stack([sg * (2.35 + .9 * w - .9 * st), .85 + .9 * st, -.6 + 1.2 * w + 1.0 * st + sh], 1); B = pose(F, u, HERO, 4.55 - .20 * st + .05 * np.sin(2.4 * u), lean=.14 - .26 * w + .12 * st, hands=(arm(1), arm(-1)), head=(0, -.30 + .45 * w + sh), feet=[F.at((1.35, .6, .75)), F.at((-1.35, -.6, .75))]); karts.update(crowd(u)); karts[HERO] = B.kart; d = add_bot(B, m, O, hide_parts=no_wheels(m)); L, P = glow(B.eyes + F.R[:, :, 1] * 1.6, 160.0 + 700.0 * w); O.update(L)
-    x = u / u[-1]; e = ease(x); c = tp_arr(TS + 6.8 - 1.4 * e, 2.7 - 1.5 * e, 2.5 + .7 * e); tgt = tp_arr(np.full(m, RS), .5 * (1 - e), 4.3 + .3 * e); p = make("f_face", f, ta, karts, look(c, tgt, 29.0 + 4.0 * e), [(t + .06 * k, .018, .10) for k in range(12)], preset=sunset(RS, 150, 11.0), bank=-.10 + .12 * e, objects=O, shape=S, object_scale=sc, lights=P, helmet_yaw={k: (1 if i % 2 else -1) * (.5 + .6 * np.sin(1.7 * u + .3 * i)) for i, k in enumerate(RIVALS)}, fill_light=np.full(m, .5), **d); p.bot = B; return p
+    x = u / u[-1]; e = ease(x); c = tp_arr(TS + 6.8 - 1.4 * e, 2.7 - 1.5 * e, 2.5 + .7 * e); z = 1 - ease(u_of(u, 1.05, 1.85)); tgt = blend(tp_arr(np.full(m, RS), .5 * (1 - e), 4.3 + .3 * e), B.eyes.mean(0) + np.array([0, 0, -.7]), z); p = make("f_face", f, ta, karts, look(c, tgt, (29.0 + 4.0 * e) * (88.0 / 29.0 + .25 * u) ** z), [(t + .06 * k, .018, .10) for k in range(12)], preset=sunset(RS, 150, 11.0), bank=-.10 + .12 * e, objects=O, shape=S, object_scale=sc, lights=P, helmet_yaw={k: (1 if i % 2 else -1) * (.5 + .6 * np.sin(1.7 * u + .3 * i)) for i, k in enumerate(RIVALS)}, fill_light=np.full(m, .5), **d); p.bot = B; return p
 
 
 def parry(name, k, side, cam):
@@ -444,7 +444,7 @@ def gun_plan():
 
 def hits_plan():
     def cam(u, s, T, Fi, Bo):                                                              # low among those who are shot at
-        z = ease(u_of(u, Bo[1], u[-1])); return tp_arr(s - 16.5 + 1.8 * z, .5 + .3 * np.sin(1.7 * u), .85 + .5 * z), tp_arr(s - 4.0 - 2.0 * z, -.1, 1.9 + 1.2 * z), 29.0, .10 * np.sin(2.4 * u)
+        z = ease(u_of(u, Bo[1], u[-1])); w = 1 - ease(u_of(u, Bo[0] + .15, Bo[1] - .1)); return tp_arr(s - 16.5 + 1.8 * z - 1.8 * w, .5 + .3 * np.sin(1.7 * u) + .3 * w, .85 + .5 * z), tp_arr(s - 4.0 - 2.0 * z, -.1 - 1.7 * w, 1.9 + 1.2 * z), 29.0, .10 * np.sin(2.4 * u)
     a, b, c = G["tank"]; return rear_gun("k_hits", [(1, b, 10.5, -1.7, (-4.2, 3.0, 8.0), (4.0, -12.0, -2.0)), (2, c, 10.0, 1.5, (1.2, -1.0, 9.6), (11.0, 7.0, 1.0))], cam)
 
 
