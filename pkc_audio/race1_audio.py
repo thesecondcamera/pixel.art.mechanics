@@ -45,6 +45,7 @@ def build_vo(cfg):
             a = a[:int(ln["max"] * sr)].copy(); a[-120:] *= np.linspace(1, 0, 120); tail = 0.0
         if ln.get("tempo"):
             a = stretch(a, ln["tempo"])
+        a = a * 10 ** (ln.get("gain_db", 0.0) / 20)
         i = int(ln["t"] * sr); track[i:i + len(a)] += a[:len(track) - i]
         t1 = ln["t"] + len(a) / sr - tail
         if ln["t"] < end[0] - 0.02:

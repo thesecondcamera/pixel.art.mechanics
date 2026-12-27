@@ -1,0 +1,216 @@
+# Reel "Race 4, part 1": everybody against two brothers. 46 karts start, 25 are left; who goes out follows the points, the
+# fewest first (on equal points, the newest first). Drivers are referred to by kart number only: usernames, looks, lap times,
+# boosts and nicknames live in data/local/ (git-ignored).
+fps: 60
+grid: data/local/race4_grid.json
+nicknames: data/local/nicknames_race4_part1.yaml
+times: data/local/race4_times.json
+boosts: data/local/race4_boosts.yaml
+
+voice:
+  engine: gemini
+  gemini_voice: Orus
+  take: fl_race4_part1
+  cast: {N: Orus, B: Algenib, A: Enceladus, H: Iapetus, M: Puck}      # commentator, two plotters, the older brother, the younger one
+  profiles:
+    N: |-
+      AUDIO PROFILE: The live commentator of an insane kart race that has turned into an action movie. A charismatic man with
+      a warm, slightly gravelly voice: half sports commentator, half movie trailer.
+      THE SCENE: Sunset at a pixel-art race track. Everybody has secretly agreed to take down two brothers who share a tank.
+      He is really there, and he is scared, thrilled and amused.
+      DIRECTOR'S NOTES:
+      - Live and spontaneous, reacting to what he sees; never read-aloud. Real breaths, wide pitch and volume range.
+      - Lively sports-commentary pace, every word clear, punchy consonants. The emotion of each line follows its note.
+      - Drivers' names are shouted loud and clear, like a football commentator naming a goal scorer.
+      - Read every word exactly as written. Accent: General American.
+    B: |-
+      AUDIO PROFILE: A racing driver in his twenties, rough low voice, the leader of a conspiracy in a dark garage. Cinematic,
+      like the villain of a heist movie. Close to the microphone. Read every word exactly as written. Accent: General American.
+    A: |-
+      AUDIO PROFILE: A nervous young racing driver whispering in a dark garage, breathy, tense, looking over his shoulder.
+      Close to the microphone. Read every word exactly as written. Accent: General American.
+    H: |-
+      AUDIO PROFILE: The older of two brothers who race together. Calm, warm, protective, a quiet smile in his voice; when it
+      gets dangerous he gets steadier. Film dialogue, natural, never read-aloud. Read every word exactly as written. Accent: General American.
+    M: |-
+      AUDIO PROFILE: The younger of two brothers who race together. Lively, honest, a bit worried, he trusts his brother
+      completely. Film dialogue, natural, never read-aloud. Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: a1, who: B, text: "We have to stop the {nbrothers} brothers.", note: "A loud, dark whisper, urgent, first words of a conspiracy.", gap: 0.25, caption: "WE HAVE TO STOP|THE {nbrothers}|BROTHERS", pops: [0,.68,1.4]}
+    - {id: a2, who: A, text: "If we don't, none of us will EVER win again.", note: "A tense whisper, bitter on ever.", gap: 0.12, cut: [[0, 0.76], [1.1, 3.3]], caption: "IF WE DON'T...|NONE OF US WILL|EVER WIN AGAIN!", pops: [0,1.4,2.1]}
+    - {id: a3, who: B, text: "So, in the race, when I give the signal...", note: "Low whisper, plotting, cut off at the end.", gap: 0.1, cut: [[0.93, 1.72], [1.98, 3.38]], caption: "IN THE RACE,|WHEN I GIVE|THE SIGNAL...", pops: [.97,2.2,2.7]}
+    - {id: a4, who: A, text: "Shh! They're coming!", note: "Panicked whisper.", gap: 0.02, cut: [[0, 0.24], [0.62, 1.42]], caption: "SHH!|THEY'RE COMING!", pops: [0,.79]}
+    - {id: a5, who: M, text: "Why did everybody go quiet?", note: "Puzzled, innocent, walking.", gap: 0.95, caption: "WHY DID EVERYBODY|GO QUIET?", pops: [0,.85]}
+    - {id: a6, who: H, text: "No idea, little brother. Let's go race.", note: "Relaxed, amused, affectionate.", gap: 0.12, cut: [[0, 1.95], [2.3, 3.18]], caption: "NO IDEA,|LITTLE BROTHER", pops: [0,.6]}
+    - {id: a7, who: B, text: "On my signal.", note: "Very low, menacing, slow.", gap: 0.25, caption: "ON MY SIGNAL.", pops: [0]}
+    - {id: b1, who: N, take: 1, text: "Race FOUR is ON! And friend boosts start right NOW!", note: "Explosive start, roaring.", gap: 0.15, tempo: 1.08, caption: "RACE 4 IS ON!", pops: [0]}
+    - {id: b2, who: N, take: 1, text: "{n19}'s friend commented the code, and look: GIANT SAWS!", note: "Fast, then amazed shout.", gap: 0.05, tempo: 1.08, caption: "1 COMMENT =|GIANT SAWS!", pops: [.4,2.15]}
+    - {id: b3, who: N, take: 1, text: "{n46}! {n45}! {n44}! {n43}! All OUT!", note: "Names shouted one after the other as each one gets hit, a small gap between them, then a roar.", gap: 0.05, tempo: 1.08}
+    - {id: b4, who: N, take: 1, text: "{n21} has a friend too: HORSES ON FIRE!", note: "Fast, then total disbelief.", gap: 0.1, tempo: 1.08, caption: "HORSES|ON FIRE!", pops: [1.7,2.6]}
+    - {id: b5, who: N, take: 1, text: "They run over {n38}, {n36}, {n34} and {n33}!", note: "Very excited, names clear, one after the other.", gap: 0.05, tempo: 1.08}
+    - {id: b6, who: N, take: 2, text: "{n42} got one as well. It FLIES, and it has a MINIGUN!", note: "Fast, then amazed, then screamed.", gap: 0.1, tempo: 1.08, caption: "IT FLIES, AND IT|HAS A MINIGUN!", pops: [1.41,2.67]}
+    - {id: b7, who: N, take: 2, text: "{n32}, {n31}, {n30}, gone!", note: "Shouted, thrilled, names one after the other.", gap: 0.05, tempo: 1.08}
+    - {id: b8, who: N, take: 2, text: "But the {nbrothers} brothers got NINE boosts. The TANK is back!", note: "Lower, building dread, then a huge roar.", gap: 0.25, tempo: 1.08, caption: "9 BOOSTS FOR|THE BROTHERS|THE TANK|IS BACK!", pops: [0,1.58,3.38,4.09]}
+    - {id: c1, who: N, take: 2, text: "Thirty-five left! {n4} dives past {n11}, and {n23} wants it too!", note: "Fast live commentary, rising.", gap: 0.2, tempo: 1.08}
+    - {id: c2, who: N, take: 2, text: "{n37}, on TWO WHEELS, between {n27} and {n14}!", note: "Breathless, admiring.", gap: 0.05, tempo: 1.08}
+    - {id: d1, who: N, take: 3, text: "Wait... the road is going UP!", note: "Suddenly puzzled, then shocked.", gap: 0.25, tempo: 1.08, caption: "THE ROAD|IS GOING UP!", pops: [.75,1.71]}
+    - {id: d2, who: N, take: 3, text: "Higher... and higher... and they're driving on the CLOUDS!", note: "Rising with every word, then wonder.", gap: 0.05, cut: [[0, 0.72], [1.2, 2.32], [2.7, 4.56]], tempo: 1.08, caption: "HIGHER...|AND HIGHER...|DRIVING ON|THE CLOUDS!", pops: [0,1.41,2.97,3.9]}
+    - {id: e1, who: N, take: 3, text: "But clouds can't hold karts. The road is MELTING!", note: "The penny drops, quiet, then alarm.", gap: 0.15, cut: [[0, 1.78], [2.08, 3.64]], tempo: 1.08, caption: "CLOUDS CAN'T|HOLD KARTS!|THE ROAD|IS MELTING!", pops: [.2,1.12,2.27,2.85]}
+    - {id: e2, who: N, take: 3, text: "{n29}! {n28}! {n20}! {n26}! {n17}! They're falling!", note: "Names shouted one by one in panic, a small gap between them.", gap: 0.1, tempo: 1.08}
+    - {id: e3, who: N, take: 3, text: "{n6} escapes by ONE wheel!", note: "Gasping, relieved.", gap: 0.15, tempo: 1.08, caption: "BY ONE WHEEL!", pops: [.75]}
+    - {id: f0, who: B, text: "Now.", note: "One cold word, the signal.", gap: 3.0, caption: "NOW.", pops: [0]}
+    - {id: f1, who: M, text: "{n24}... why is everyone looking at us?", note: "Uneasy, slowing down.", gap: 0.6, caption: "WHY IS EVERYONE|LOOKING AT US?", pops: [.81,1.4]}
+    - {id: f2, who: N, take: 4, text: "{n13} RAMS the tank!", note: "Shouted, shocked.", gap: 0.25, tempo: 1.08}
+    - {id: f3, who: H, text: "Hold on, {n41}!", note: "Firm, protective, over noise.", gap: 0.55, caption: "HOLD ON, {n41}!", pops: [0]}
+    - {id: f4, who: N, take: 4, text: "{n12}, from the other side!", note: "Shouted, alarmed.", gap: 1.25, tempo: 1.08}
+    - {id: f5, who: M, text: "{n24}, DUCK!", note: "Shouted warning.", gap: 0.3, caption: "{n24}, DUCK!", pops: [0]}
+    - {id: f6, who: N, take: 4, text: "{n10} and {n39} together! They're tipping it OVER!", note: "Panic, rising to a scream.", gap: 1.5, tempo: 1.08, caption: "THEY'RE TIPPING|IT OVER!", pops: [1.79,2.4]}
+    - {id: f7, who: M, text: "We're going down!", note: "Scared, shouting.", gap: 0.35, caption: "WE'RE GOING|DOWN!", pops: [0,.55]}
+    - {id: f8, who: H, text: "Not today. Lean with me!", note: "Steady, then a determined shout.", gap: 0.3, caption: "NOT TODAY.|LEAN WITH ME!", pops: [0,.69]}
+    - {id: f9, who: N, take: 4, text: "Only {n8} is left, head on!", note: "Tense, low, a duel.", gap: 1.55, tempo: 1.08}
+    - {id: f10, who: H, text: "Ready, brother?", note: "Quiet, warm, a smile.", gap: 0.55, caption: "READY, BROTHER?", pops: [0]}
+    - {id: f11, who: M, text: "Always.", note: "Quiet, sure, moved.", gap: 0.35, caption: "ALWAYS.", pops: [0]}
+    - {id: g1, who: N, take: 5, text: "Twenty-five left... and now ALL of them want the tank!", note: "Catching his breath, then a roar of alarm.", gap: 2.6, tempo: 1.08, caption: "NOW ALL OF THEM|WANT THE TANK!", pops: [1.16,2.2]}
+    - {id: g2, who: M, text: "{n24}... there are twenty-three of them.", note: "Quiet fear, almost a whisper.", gap: 0.3, caption: "THERE ARE 23|OF THEM", pops: [.66,1.35]}
+    - {id: g3, who: H, text: "And there are two of us.", note: "Calm, proud, tender.", gap: 0.35, caption: "AND THERE ARE|2 OF US", pops: [0,.45]}
+    - {id: g4, who: N, take: 5, text: "Can two brothers beat EVERYBODY? Tell me in the comments!", note: "Epic, breathless, then a dare to the viewer.", gap: 0.25, cut: [[0, 2.32], [2.62, 3.82]], tempo: 1.08}
+    - {id: g5, who: N, take: 5, text: "And comment KART to race in the next one!", note: "Warm, inviting, big smile.", gap: 0.05, tempo: 1.08}
+  # `gap`: seconds after the end of the line before; `cut`: the parts of the take that are kept; `tempo`: how much faster it is
+  # played; `pops`: when each row of the caption appears. Inside a line, times are always those of the take ("b3@1.06").
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -8.0
+  clips: [[0.0, 118.84, 120.6, 0.10], ["b1-.10", 118.84, 146.0, 0.3], ["b8-.10", 92.55, 118.0, 0.3], ["d1-.10", 50.0, 66.5, 0.6], ["f2-.10", 92.55, 113.0, 0.5], ["g1-.10", 118.84, 133.0, 0.2]]
+
+groups:                       # who goes out where: the fewest points first, on equal points the newest first
+  saws: [46, 45, 44, 43]
+  horses: [38, 36, 34, 33]
+  minigun: [32, 31, 30]
+  clouds: [29, 28, 20, 26, 17]
+  tank: [13, 12, 10, 39, 8]
+powers: {saws: 19, horses: 21, minigun: 42}
+gunner: 41
+driver: 24
+plotters: [4, 23]             # who speaks in the garage: the best lap of the grid, and the fourth
+untagged: [40]                # its username is not for reading aloud: only in the classification
+last_in: 6                    # the 25th: the one who escapes the melting road
+
+# Times are "line+seconds" from its start, "line@seconds" of its take, "line$" its end (+ seconds): everything follows the voice.
+events:
+  go: "b1+.10"
+  arms: "b2@.55"
+  spin: "b2@2.10"
+  slice: ["b3@.25", "b3@1.30", "b3@2.38", "b3@3.38"]
+  ignite: "b4@1.45"
+  trample: ["b5@.80", "b5@1.62", "b5@2.35", "b5@3.05"]
+  lift: "b6@1.35"
+  gun_out: "b6@2.60"
+  strafe: ["b7@.40", "b7@.95", "b7@1.62"]
+  clack: ["b8@1.70", "b8@2.45", "b8@3.45"]
+  pass: "c1@1.70"
+  two: "c2@.60"
+  rise: "d1@.55"
+  out_of: "d2@2.95"
+  melt: "e1@1.90"
+  fall: ["e2@.20", "e2@1.05", "e2@1.78", "e2@2.70", "e2@3.62"]
+  wheel: "e3@.70"
+  ram: ["f2@.95", "f4@1.10"]
+  crush: "f3$+.30"
+  jump: "f4@1.30"
+  bat: "f5$+.12"
+  wedge: "f6@.75"
+  slam: "f8$+.25"
+  fire: "f11$+.35"
+  boom: "f11$+.62"
+  leap: "g4@1.45"
+  standing: "g5-.10"
+  cta: "g5+.10"
+  end: "g5$+.75"
+
+slow:                         # [from, to, speed]: the action clock
+  - ["f3$+.32", "f3$+.90", 0.40]
+  - ["f5$+.13", "f5$+.60", 0.40]
+  - ["f11$+.63", "f11$+1.55", 0.30]
+  - ["g4@1.60", "g5-.10", 0.28]
+
+open: {from: "g4@1.35", len: 1.45}       # the first moment of the reel: a glimpse of the last jump
+
+shots:                        # name = plan in pkc_anim/race4_part1.py; each one lasts until the next begins
+  - {name: p_eyes,  t0: 0.0,       desc: "Two eyes in the dark; back, until there is a face"}
+  - {name: p_ring,  t0: "a2-.06",  desc: "Heads together in the garage"}
+  - {name: p_plan,  t0: "a3-.06",  desc: "Over the shoulders to the one who speaks"}
+  - {name: p_shh,   t0: "a4-.06",  desc: "They are coming: everybody finds something to do"}
+  - {name: p_walk,  t0: "a5-.75",  desc: "The two brothers walk past"}
+  - {name: p_stare, t0: "a7-.35",  desc: "Every head turns after them"}
+  - {name: r_go,    t0: "b1-.10",  desc: "46 karts start"}
+  - {name: r_side,  t0: "b1@2.40", desc: "The camera on the kerb"}
+  - {name: r_saw,   t0: "b2-.06",  desc: "19: two arms unfold, two saws turn"}
+  - {name: r_cut,   t0: "b3-.06",  desc: "46, 45, 44, 43"}
+  - {name: r_fire,  t0: "b4-.06",  desc: "21: two horses come out of the fire"}
+  - {name: r_run,   t0: "b5-.06",  desc: "38, 36, 34, 33"}
+  - {name: r_lift,  t0: "b6-.06",  desc: "42: wheels away, jets, a rotary gun"}
+  - {name: r_gun,   t0: "b7-.06",  desc: "32, 31, 30"}
+  - {name: r_tank,  t0: "b8-.12",  desc: "The brothers' karts become the tank"}
+  - {name: c_pass,  t0: "c1-.06",  desc: "4 past 11, 23 behind"}
+  - {name: c_two,   t0: "c2-.06",  desc: "37 on two wheels between 27 and 14"}
+  - {name: d_rise,  t0: "d1-.15",  desc: "The road stands up in front of them"}
+  - {name: d_climb, t0: "d2-.06",  desc: "The ground is far away"}
+  - {name: d_cloud, t0: "d2@2.40", desc: "Out of the clouds"}
+  - {name: e_melt,  t0: "e1-.08",  desc: "The road dissolves behind the last"}
+  - {name: e_fall,  t0: "e2-.06",  desc: "29, 28, 20, 26, 17"}
+  - {name: e_wheel, t0: "e3-.08",  desc: "6 with one wheel in the air"}
+  - {name: e_down,  t0: "e3$+.15", desc: "A road down, back to the track"}
+  - {name: e_look,  t0: "f0-1.70", desc: "They look at each other"}
+  - {name: f_now,   t0: "f0-.10",  desc: "The signal"}
+  - {name: f_bro,   t0: "f1-.12",  desc: "The brothers notice"}
+  - {name: f_ram,   t0: "f2-.10",  desc: "13 against the tank"}
+  - {name: f_bat,   t0: "f4-.20",  desc: "12 and the gun"}
+  - {name: f_tip,   t0: "f6-.35",  desc: "10 and 39 lift it on one side"}
+  - {name: f_lean,  t0: "f8-.10",  desc: "Together"}
+  - {name: f_slam,  t0: "f8$+.05", desc: "It comes down"}
+  - {name: f_duel,  t0: "f9-.12",  desc: "8, head on"}
+  - {name: f_vow,   t0: "f10-.15", desc: "Ready? Always."}
+  - {name: f_boom,  t0: "f11$+.12", desc: "One shell"}
+  - {name: g_all,   t0: "g1-.10",  desc: "Everybody behind the tank"}
+  - {name: g_two,   t0: "g2-.10",  desc: "23 against 2"}
+  - {name: g_leap,  t0: "g4-.10",  desc: "They all jump"}
+cards: {}
+tags: {p_ring: 4.2, p_shh: 9.0, p_stare: 6.0, r_go: 24.0, r_side: 20.0, r_cut: 18.0, r_run: 24.0, r_gun: 40.0, c_pass: 24.0, c_two: 22.0, d_rise: 24.0, d_climb: 30.0, d_cloud: 30.0, e_melt: 26.0, e_fall: 24.0, e_wheel: 24.0, e_down: 30.0, g_all: 40.0, g_leap: 24.0}
+tags_first: {}
+
+heroes:                       # whose big plate is up
+  - {t0: "a1+1.10", t1: "a2-.06",  karts: [4]}
+  - {t0: "a2+.60",  t1: "a3-.06",  karts: [23]}
+  - {t0: "a3-.06",  t1: "a4-.06",  karts: [4]}
+  - {t0: "a5-.45",  t1: "a7-.40",  karts: [41, 24]}
+  - {t0: "a7-.05",  t1: "b1-.10",  karts: [4]}
+  - {t0: "b2-.06",  t1: "b3-.06",  karts: [19]}
+  - {t0: "b3-.06",  t1: "b3@1.06", karts: [46]}
+  - {t0: "b3@1.06", t1: "b3@2.18", karts: [45]}
+  - {t0: "b3@2.18", t1: "b3@3.13", karts: [44]}
+  - {t0: "b3@3.13", t1: "b4-.06",  karts: [43]}
+  - {t0: "b4-.06",  t1: "b5-.06",  karts: [21]}
+  - {t0: "b5+.20",  t1: "b5@1.45", karts: [38]}
+  - {t0: "b5@1.45", t1: "b5@2.20", karts: [36]}
+  - {t0: "b5@2.20", t1: "b5@2.90", karts: [34]}
+  - {t0: "b5@2.90", t1: "b6-.06",  karts: [33]}
+  - {t0: "b6-.06",  t1: "b7-.06",  karts: [42]}
+  - {t0: "b7-.06",  t1: "b7@.90",  karts: [32]}
+  - {t0: "b7@.90",  t1: "b7@1.55", karts: [31]}
+  - {t0: "b7@1.55", t1: "b8-.12",  karts: [30]}
+  - {t0: "b8-.12",  t1: "b8@1.60", karts: [24, 41]}
+  - {t0: "c1+1.00", t1: "c2-.06",  karts: [4, 11, 23]}
+  - {t0: "c2-.06",  t1: "d1-.15",  karts: [37, 27, 14]}
+  - {t0: "e2-.06",  t1: "e2@.85",  karts: [29]}
+  - {t0: "e2@.85",  t1: "e2@1.55", karts: [28]}
+  - {t0: "e2@1.55", t1: "e2@2.35", karts: [20]}
+  - {t0: "e2@2.35", t1: "e2@3.35", karts: [26]}
+  - {t0: "e2@3.35", t1: "e3-.08",  karts: [17]}
+  - {t0: "e3-.08",  t1: "e3$+.15", karts: [6]}
+  - {t0: "f2-.10",  t1: "f4-.20",  karts: [13]}
+  - {t0: "f4-.20",  t1: "f6-.35",  karts: [12]}
+  - {t0: "f6-.35",  t1: "f7-.10",  karts: [10, 39]}
+  - {t0: "f8$+.05", t1: "f9-.12",  karts: [10, 39]}
+  - {t0: "f9-.12",  t1: "f10-.15", karts: [8]}
+  - {t0: "f11$+.45", t1: "g1-.10", karts: [8]}

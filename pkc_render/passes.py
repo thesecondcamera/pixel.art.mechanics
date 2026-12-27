@@ -50,6 +50,8 @@ def tag_kart(root):
     idx = KART_BASE + int(root["pkc_participant_id"])
     root.pass_index = idx
     for o in root.children_recursive:
+        if o.name.endswith(".star"):              # gold on any kart: it keeps the colours of the prizes
+            o.pass_index = CLASS_INDEX["prize"]; continue
         o.pass_index = idx
         for slot in getattr(o, "material_slots", []):
             m = slot.material

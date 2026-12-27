@@ -123,7 +123,7 @@ class Stage:
         for r in roots.values():
             place(r, PARK, 0.0)
         for o in self.objects.values():
-            o.location = PARK
+            o.parent = None; o.location = PARK
         bpy.context.view_layer.update()
         for pid, rows in plan.karts.items():
             vis = plan.visible[pid]
@@ -177,9 +177,12 @@ class Stage:
         for name, o in self.objects.items():
             v = P.get("objects", {}).get(name)
             o.hide_render = bool(v is None or v[i][7] < 0.5)
+            rider = P.get("ride", {}).get(name); on = bpy.data.objects[f"KART.{rider}.chassis"] if rider else None       # bolted on a kart: its row is in the frame of the chassis
+            if o.parent is not on:
+                o.parent = on; o.matrix_parent_inverse.identity()
             if not o.hide_render:
                 x, y, z, rx, ry, rz, sc_ = v[i][:7]
-                if name not in ("plants", "wood") or i == 0 or tuple(o.location) != (x, y, z):      # touching a big mesh makes Cycles build it again
+                if name not in ("plants", "wood", "sea", "garage") or i == 0 or tuple(o.location) != (x, y, z):      # touching a big mesh makes Cycles build it again
                     o.location = (x, y, z); o.rotation_euler = (rx, ry, rz); o.scale = (sc_,) * 3
                 if name in P.get("shape", {}):                                       # a mesh that moves: an animal, a tank track
                     from pkc_render.xmas_props import reshape
@@ -342,7 +345,8 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--frames", default=None, help="global frame range a:b (inclusive a, exclusive b)")
-    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear", "race1_part2", "race2_open", "race2_pick", "race2_more", "race2_part1", "race2_part2", "race3_part1", "race3_robot", "race3_jungle"))
+    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear", "race1_part2", "race2_open", "race2_pick", "race2_more", "race2_part1", "race2_part2", "race3_part1", "race3_robot", "race3_jungle", "race4_open", "race4_part1"))
+    ap.add_argument("--at", default=None, help="only these places of each shot, 0..1 separated by commas (to check a shot on stills)")
     ap.add_argument("--near", type=int, default=0, help="race1_clear: skip positions with a rendered one this near (twelfths of a frame)")
     ap.add_argument("--threads", type=int, default=0, help="Cycles threads (several processes at once: 1 each)")
     ap.add_argument("--bounces", type=int, default=0, help="diffuse bounces (0: as in the scene)")
@@ -360,13 +364,17 @@ def main():
         from pkc_anim import race1_part2 as F
         every, get, sub = list(F.PLANS), F.plan, "race1_part2/"
         stage = Stage(a.samples, F.DRIVERS, F.PROPS)
-    elif a.reel in ("race2_part1", "race2_part2", "race3_part1", "race3_robot", "race3_jungle"):
+    elif a.reel in ("race2_part1", "race2_part2", "race3_part1", "race3_robot", "race3_jungle", "race4_open", "race4_part1"):
         if a.reel == "race2_part1":
             from pkc_anim import race2_part1 as F
         elif a.reel == "race2_part2":
             from pkc_anim import race2_part2 as F
         elif a.reel == "race3_robot":
             from pkc_anim import race3_robot as F
+        elif a.reel == "race4_part1":
+            from pkc_anim import race4_part1 as F
+        elif a.reel == "race4_open":
+            from pkc_anim import race4_open as F
         elif a.reel == "race3_jungle":
             from pkc_anim import race3_jungle as F
         else:
@@ -410,6 +418,8 @@ def main():
         if a.frames:
             lo, hi = (int(x) for x in a.frames.split(":"))
             keep = keep[(keep >= lo) & (keep < hi)]
+        if a.at:
+            keep = p.frames[[int(round(float(x) * (len(p.frames) - 1))) for x in a.at.split(",")]]
         render_plan(stage, p.window(keep), out, force=a.force)
 
 

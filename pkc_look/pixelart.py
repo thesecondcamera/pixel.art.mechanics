@@ -84,7 +84,7 @@ class Palette:
             if name.startswith("kart:"):
                 ramps = self.kart_ramps(name[5:]) + g["kart_parts"]
             elif name.startswith("decal:"):
-                ramps = self.kart_ramps(name[6:]) + g["decal"]
+                ramps = self.kart_ramps(name[6:]) + g["decal"] + (["yellow"] if self.look["kart_colors"][name[6:]].get("gold") else [])
             elif name.startswith("glow:"):
                 ramps = [f"glow_{name[5:]}"] + g["road"]
             else:

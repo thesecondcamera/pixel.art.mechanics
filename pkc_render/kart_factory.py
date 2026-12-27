@@ -85,13 +85,13 @@ def _collection(scene, name):
     return col
 
 
-def decal_material(pid: str, username: str, region: str, aspect: float, outline_px: int = 1) -> bpy.types.Material:
+def decal_material(pid: str, username: str, region: str, aspect: float, outline_px: int = 1, gold: bool = False) -> bpy.types.Material:
     """One material + image per kart and region. Images are cached on disk by content hash."""
     os.makedirs(DECAL_DIR, exist_ok=True)
-    key = hashlib.sha1(f"{username}|{region}|{aspect:.3f}|v{DECAL_VERSION}{'' if outline_px == 1 else f'|o{outline_px}'}".encode()).hexdigest()[:10]
+    key = hashlib.sha1(f"{username}|{region}|{aspect:.3f}|v{DECAL_VERSION}{'' if outline_px == 1 else f'|o{outline_px}'}{'|gold' if gold else ''}".encode()).hexdigest()[:10]
     path = os.path.join(DECAL_DIR, f"{pid}_{region}_{key}.png")
     if not os.path.exists(path):
-        render_decal(username, aspect, outline_px=outline_px).save(path)
+        render_decal(username, aspect, outline_px=outline_px, ink=(255, 200, 40) if gold else (255, 255, 255)).save(path)
     img = bpy.data.images.load(path, check_existing=True)
     img.alpha_mode = "STRAIGHT"
     img.colorspace_settings.name = "sRGB"
@@ -138,12 +138,15 @@ def make_kart(scene, participant_id, username: str, color_key: str, number: int 
         idx = next(i for i, m in enumerate(body.data.materials) if m and m.name.startswith(f"PKC_Decal_TEMPLATE_{region}"))
         slot = body.material_slots[idx]
         slot.link = "OBJECT"
-        slot.material = decal_material(pid, username, region, aspect, 2 if busy else 1)
+        slot.material = decal_material(pid, username, region, aspect, 2 if busy else 1, bool(pal.get("gold")))
     for w in ("wheel_FL", "wheel_FR", "wheel_RL", "wheel_RR"):
         parts[w].rotation_mode = "XYZ"               # R = Rz(steer) . Rx(spin)
     if look:                                  # painted in the website's garage
         from pkc_render.garage_paint import paint
         paint(root, pal["look"])
+        if look.get("star"):
+            from pkc_render.dev_props import wear_star
+            wear_star(root, look["star"])
     return root
 
 

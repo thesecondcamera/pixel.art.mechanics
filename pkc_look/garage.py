@@ -40,6 +40,8 @@ def check(look: dict) -> dict:
         if not ok:
             raise ValueError(f"garage look: {k} = {v!r} is not known here (did the website get a new option?)")
         out[k] = v
+    if look.get("star"):                                      # the race this driver won (the server drops stars that were not)
+        out["star"] = int(look["star"])
     return out
 
 
@@ -94,6 +96,7 @@ def use(snapshot) -> dict[int, tuple[str, str]]:
         if k in ENTRIES:
             raise ValueError(f"two drivers with kart number {d['kart']}")
         ENTRIES[k] = entry(d.get("look") or default_look(d["color"], colors), colors)
+        ENTRIES[k]["gold"] = bool(d.get("gold"))               # race winners: the name in gold instead of white
         drivers[int(d["kart"])] = (d["name"], k)
     from pkc_look import pixelart
     pixelart.forget_palettes()

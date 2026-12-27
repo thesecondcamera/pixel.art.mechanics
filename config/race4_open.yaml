@@ -1,0 +1,86 @@
+# Reel "Race 4: entries open": the maker of the game is almost last on their own board, has had enough, and cheats.
+# Then, by the way: race 4 is open, and who wins a race gets a gold name and a gold star.
+# Times in seconds from the first frame. The pieces f_*.wav are the chosen takes, cut (cache/, git-ignored).
+fps: 60
+duration: 38.2
+
+voice:
+  engine: gemini
+  gemini_voice: Orus
+  take: fl_race4_open
+  profile: |-
+    AUDIO PROFILE: The one-man developer of a retro kart racing game, a charismatic man with a warm, gravelly voice. He has just
+    found out that everybody is faster than him in the game HE made. He is furious, theatrical, very funny.
+    THE SCENE: A start line at sunset. He is sitting in his own kart, helmet on, shouting at the camera.
+    DIRECTOR'S NOTES:
+    - Comedy acting, never read-aloud: real rage, real breath, wide pitch range, perfectly serious, which is what makes it funny.
+    - Every word is clear, even when he shouts. Punchy consonants. No music, no effects.
+    - Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: a1, group: A, text: "ENOUGH!", note: "An explosive, furious shout at the top of his voice, he has completely lost his patience. One word, short and huge.", file: f_a1, t: 0.06}
+    - {id: a2, group: A, text: "I made this game!", note: "Outraged, hurt pride, stress on I, still shouting.", file: f_a2, t: 1.42, caption: 'I MADE|THIS GAME!'}
+    - {id: a3, group: A, text: "And thirty-one of you... are FASTER than ME?!", note: "Disbelief that climbs to a furious cracked yell on ME.", file: f_a3, t: 3.28, tempo: 1.08, caption: '31 OF YOU ARE|FASTER THAN ME?!'}
+    - {id: b1, group: B, text: "But I... am the DEV.", note: "Suddenly quiet, low and dangerous, a villain who has just remembered his power. A slow evil smile.", file: f_b1, t: 6.5, gain_db: 3.5, caption: 'BUT I...|AM THE DEV.', y: 100}
+    - {id: b2, group: B, text: "And I do...", note: "Low, slow, menacing, savouring it, a grin, the sentence hangs in the air.", file: f_b2, t: 9.35, gain_db: 2.5, caption: 'AND I DO...'}
+    - {id: b3, group: B, text: "WHATEVER...", note: "Louder, darker, chewing the word, the sentence still hangs in the air.", file: f_b3, t: 11.88, caption: 'WHATEVER...'}
+    - {id: b4, group: B, text: "the FUNK...", note: "Exploding with rage on the last word, short and hard, a very sharp K.", file: f_b4, t: 14.22, caption: 'THE F**K...'}
+    - {id: b5, group: B, text: "I WANT!", note: "The peak: a roaring, triumphant, mad scream, two hard words.", file: f_b5, t: 16.22, caption: 'I WANT!'}
+    - {id: c1, group: C, text: "Aah... by the way!", note: "Total change: calm, cheerful, casual, as if nothing had happened, a little out of breath.", file: f_c1, t: 21.05, caption: 'AH, BY THE WAY...'}
+    - {id: c2, group: C, text: "Race four is open!", note: "Bright, friendly, proud host.", file: f_c2, t: 22.3}
+    - {id: c3, group: C, text: "Comment the word kart, down below, to get your own, and race in a few days!", note: "Friendly host, quick and very clear, the word kart stands out.", file: f_c3, t: 23.75, tempo: 1.06, caption: 'COMMENT "KART"|DOWN BELOW'}
+    - {id: d1, group: D, text: "And this time, if you win, your name turns GOLD.", note: "Leaning in, a secret worth knowing, shining on GOLD.", file: f_d1, t: 27.6, tempo: 1.06, caption: 'WIN THE RACE:|YOUR NAME IN GOLD'}
+    - {id: d2, group: D, text: "Plus a gold star on your kart, with the number of the race you won.", note: "Proud, clear, a little faster.", file: f_d2, t: 31.35, tempo: 1.06, caption: '+ A GOLD STAR|WITH RACE NUMBER'}
+    - {id: e1, group: D, text: "Now go set your lap. Link in bio.", note: "Snappy, encouraging.", file: f_e1, t: 34.6, caption: 'GO SET YOUR LAP|LINK IN BIO'}
+    - {id: e2, group: D, text: "Good luck beating mine.", note: "Smug, deadpan, very satisfied with himself, a tiny chuckle in the voice.", file: f_e2, t: 36.4, caption: 'GOOD LUCK|BEATING MINE'}
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -9.0
+  clips: [[17.70, 117.24, 137.80, 0.35]]          # reel time, track from, track to, fade out: it starts with the launch
+
+# the board of race 3 and the karts of the drivers on it: real names, so both stay in data/local/ (git-ignored)
+board: data/local/race3_board.json
+grid: data/local/race4_open_grid.json
+winners: {1: 50, 2: 26, 3: 8}      # race: kart
+
+events:
+  scream: 0.10
+  slam: 0.40                # the kart comes down, everybody behind goes up
+  board: 1.35
+  scroll: 3.30              # from the top of the board to the bottom
+  bottom: 5.45
+  clang: 11.12              # the rocket
+  jets: [13.42, 13.74]
+  beep: [14.54, 15.02]
+  ignite: 15.24
+  go: 17.70                 # the clock of the lap starts here
+  line: 19.70               # and stops here: 2.000
+  jet_off: 21.86
+  open: 22.42
+  field: 23.80
+  type: 24.02
+  post: 24.55
+  kart_drop: 24.88
+  kart_land: 25.31
+  gold: 30.72
+  star: 31.98
+  hall: 32.95               # who has it already
+  blast: 37.45
+
+shots:
+  - {name: e_enough, t0: 0.00}
+  - {name: p_pass, t0: 1.35}
+  - {name: d_dev, t0: 6.40}
+  - {name: r_rocket, t0: 9.22}
+  - {name: j_jets, t0: 11.76}
+  - {name: f_fire, t0: 14.12}
+  - {name: w_want, t0: 16.12}
+  - {name: l_launch, t0: 17.70}
+  - {name: a_air, t0: 18.24}
+  - {name: z_fin, t0: 19.22}
+  - {name: t_btw, t0: 20.92}
+  - {name: o_open, t0: 22.24}
+  - {name: o_drop, t0: 23.72}
+  - {name: g_name, t0: 27.56}
+  - {name: g_star, t0: 31.32}
+  - {name: y_end, t0: 34.55}
