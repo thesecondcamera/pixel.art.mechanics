@@ -27,3 +27,12 @@ Story by the page's owner. 25 karts start, 18 are classified; who goes out is de
     .venv/bin/python -I pkc_anim/render.py SHOT... --reel race4_part2 --samples 5 --threads 1 --prefilter FAST --out renders/race4_part2/anim
     .venv/bin/python -I pkc_audio/race4_part2_audio.py
     .venv/bin/python -I pkc_trailer/race4_part2.py --part 0/4      # to 3/4, then ffmpeg -f concat with audio/mix.wav
+
+## Virality review
+Method: `viral-video-prediction-agent.md` (see `docs/07_FORMATION_LAP.md`): a checklist and a measure of the movement, not a score.
+
+- Opening: the tears in the gun with "ONE BROTHER HAS TO STAY" raise a question that is only answered after 47 s; the words sit under the face, not over the tears. Seven go out within the first 14 s.
+- The stretch with little movement (28-52 s) is the talk of the two: slow on purpose, faces fill the picture, each voice has its captions.
+- Ending: 2.4 s of pauses taken out between the line and "NEW CHAMPION"; "COMMENT KART" is on for about 3 s.
+- Something to send: the children with the toy cars.
+- Known limits: 75 s; the song may be muted on a business account, so there is a version without it.

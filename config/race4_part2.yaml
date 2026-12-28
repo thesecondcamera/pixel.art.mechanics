@@ -59,7 +59,7 @@ voice:
     - {id: k2, who: L, text: "We'll BOTH be champions!", note: "Bursting with joy.", bar: 5.02, caption: "WE'LL BOTH|BE CHAMPIONS!", pops: [0,.6]}
     - {id: m5, who: M, text: "Go win it... champion.", note: "Whispered, loving, final.", bar: 7.04, caption: "GO WIN IT...|CHAMPION.", pops: [0,.85]}
     - {id: m6, who: H, text: "{n41}!!!", note: "One long, desperate scream of his brother's name.", bar: 9.56, caption: "{n41}!!!", pops: [0]}
-    - {id: z1, who: N, take: 3, text: "{n24}... wins it... for both of them.", note: "Moved to tears, voice trembling, slow.", bar: 12.35}
+    - {id: z1, who: N, take: 3, text: "{n24}... wins it... for both of them.", note: "Moved to tears, voice trembling, slow.", bar: 12.35, cut: [[0,1.35],[2.28,3.5],[4.24,5.25]]}
     - {id: z2, who: N, take: 3, text: "We have a NEW CHAMPION!", note: "He lets everything go: a huge, moved roar.", gap: 0.1, tempo: 1.05}
     - {id: z3, who: N, take: 3, text: "Comment KART, and race in the next one.", note: "Warm, soft, a smile.", gap: 0.9, tempo: 1.08}
 

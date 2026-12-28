@@ -39,7 +39,7 @@ def film(im, t, first):
     a = np.asarray(im.convert("RGB")).astype(np.float32); g = a.mean(2, keepdims=True); a = (a * .72 + g * np.array([1.12, .98, .74]) * .28) * np.array([1.05, 1.0, .88]) + np.array([10, 4, 0]); y, x = np.mgrid[0:H, 0:W]; d = np.hypot((x - W / 2) / (W * .62), (y - H / 2) / (H * .60)); lv = np.floor(np.clip(d - .72, 0, .5) * 8 + ((x + y) % 2) * .5) / 8; a *= (1 - .9 * lv)[..., None]; rng = np.random.default_rng(int(t * 12))
     for _ in range(5):
         i, j = rng.integers(0, H - 8), rng.integers(0, W - 4); a[i:i + rng.integers(1, 7), j:j + rng.integers(1, 3)] = rng.choice([250, 40])
-    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); u = t - first
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA"); u = t - first
     if u < .22:
         dither_mix(im, (255, 240, 214), 1 - u / .22)
     return im
@@ -88,7 +88,7 @@ class Reel(P1.Reel):
 
     def frame(self, t):
         if t < O_LEN:                                      # the tears first: why?
-            fr, shot, im = self.picture(O_FROM + t); self.stamp(im, t, 0.0, 9, ["ONE BROTHER", "HAS TO STAY"], 402, RED, 3)
+            fr, shot, im = self.picture(O_FROM + t); self.stamp(im, t, 0.0, 9, ["ONE BROTHER", "HAS TO STAY"], 458, RED, 3)
             if t > O_LEN - .10:
                 dither_mix(im, INK, (t - O_LEN + .10) / .10)
             return im
@@ -102,7 +102,7 @@ class Reel(P1.Reel):
         rng = np.random.default_rng(7); fl = np.asarray(im.convert("RGB")).astype(np.float32); y, x = np.mgrid[0:H, 0:W]; h = 86 + 26 * np.sin(x / 17 + 9 * t) + 20 * np.sin(x / 7.3 - 14 * t + 1) + 12 * np.sin(x / 3.1 + 21 * t); d = (y - (H - 34 - h - 60 * np.abs(x / W - .5) * 2)) / 34
         for lo, col in ((0, (226, 62, 28)), (.9, (255, 128, 30)), (2.0, (255, 206, 84))):       # tongues of fire in front of him
             fl[d > lo] = col
-        im = Image.fromarray(fl.astype(np.uint8))
+        im = Image.fromarray(fl.astype(np.uint8)).convert("RGBA")
         for i in range(26):
             p = (t * rng.uniform(.35, .8) + rng.uniform()) % 1; xx = int((rng.uniform() + .05 * np.sin(5 * t + i)) * W); yy = int(H * (1 - p)); fill(im, xx % W, yy, 2 + i % 2, 2 + i % 2, (255, 206, 84) if i % 3 else (255, 128, 30))
         if t > b - .16:
@@ -118,9 +118,9 @@ class Reel(P1.Reel):
             return im
         if t >= M:
             if shot[0] == "k":
-                im = film(im, t, F.SHOT[shot]["t0"]).convert("RGBA")
+                im = film(im, t, F.SHOT[shot]["t0"])
             elif shot == "x_face":
-                im = self.face_in_fire(im, t).convert("RGBA")
+                im = self.face_in_fire(im, t)
             for t0, dur, col in ((ev["launch"], .10, WHITE), (ev["boom"], .22, (255, 236, 190)), (ev["cross"], .12, WHITE)):
                 if 0 <= t - t0 < dur:
                     dither_mix(im, col, 1 - (t - t0) / dur)
