@@ -1,0 +1,97 @@
+# Reel "Race 5: entries open": a hook that has nothing to do with karts (a hyper-coloured brain, not pixel art), thrown away by a
+# kart, then every rule for who has never seen the page: comment, garage, game, points, friend code.
+# Times in seconds from the first frame. The pieces f_*.wav are the chosen takes, cut (cache/, git-ignored).
+fps: 60
+duration: 32.7
+
+voice:
+  engine: gemini
+  gemini_voice: Orus
+  take: fl_race5_open
+  profile: |-
+    AUDIO PROFILE: The commentator of a crazy retro kart racing show on Instagram, a charismatic man with a warm, gravelly voice.
+    THE SCENE: He starts as the deep narrator of a science documentary, then loses his patience and becomes the loudest, happiest
+    race commentator in the world, and explains the rules in half a minute because he cannot wait to start.
+    DIRECTOR'S NOTES:
+    - Comedy acting, never read-aloud: real energy, wide pitch range. Fast pace, but every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: a1, group: A, text: "What happens if you use a hundred percent of your brain?", note: "Science documentary narrator, deep and intrigued, said in one quick breath, no pauses at all, under three seconds.", file: f_a1, t: 0.05, tempo: 1.14}
+    - {id: b1, group: B, text: "Who gives a FUNK...", note: "Sudden total change: he bursts in shouting, furious and hilarious, a very sharp K at the end.", file: f_b1, t: 2.74, tempo: 1.1}
+    - {id: b2, group: B, text: "when you have EPIC... INSTAGRAM... KART RACING!", note: "Roaring like a monster truck announcer, each word bigger than the last, the last two huge and long.", file: f_b2, t: 4.06, tempo: 1.15}
+    - {id: c1, group: C, text: "Race five is open!", note: "Bright, proud, punchy.", file: f_c1, t: 7.86, tempo: 1.25}
+    - {id: c2, group: C, text: "Comment the word kart, and you get your own kart, plus a PIN in your DMs.", note: "Friendly host, quick, very clear, the word kart stands out.", file: f_c2, t: 9.5, tempo: 1.16}
+    - {id: d1, group: D, text: "Link in bio. Open the garage, username, PIN...", note: "Quick, one thing after the other, like ticking boxes.", file: f_d1, t: 13.05, tempo: 1.16}
+    - {id: d2, group: D, text: "and paint it however you want!", note: "Playful, delighted.", file: f_d2, t: 16.17, tempo: 1.15}
+    - {id: e1, group: D, text: "Then hit play. Just your username, and drive one lap.", note: "Quick, clear, excited.", file: f_e1, t: 18.05, tempo: 1.15}
+    - {id: f1, group: F, text: "No lap, zero points. The faster your lap, the more you get.", note: "Very quick, no pauses, rising at the end.", file: f_f1, t: 21.25, tempo: 1.18}
+    - {id: f2, group: F, text: "A friend comments your code? Plus two!", note: "A happy secret, PLUS TWO is a hit.", file: f_f2, t: 24.6, tempo: 1.12}
+    - {id: f3, group: F, text: "And more points means more power in the race.", note: "Low, dangerous, grinning, stress on power.", file: f_f3, t: 26.8, tempo: 1.15}
+    - {id: g1, group: G, text: "Use your brain:", note: "The deep documentary narrator again, mock serious, quick.", file: f_g1, t: 29.7, tempo: 1.1}
+    - {id: g2, group: G, text: "and comment kart!", note: "Snaps out of it, loud, laughing, very clear.", file: f_g2, t: 31.12, tempo: 1.0}
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -9.0
+  clips: [[2.70, 121.46, 151.46, 0.35]]            # reel time, track from, track to, fade out: it drops with the kart
+
+grid: data/local/race4_open_grid.json              # real names (data/local/ is git-ignored)
+film: data/local/web/race5                         # the website, filmed by pkc_trailer/film_race5.cjs
+film_lap: data/local/web/race3                     # the lap, filmed for race 3 (docs/16)
+clips: data/local/clips5                           # moments of the past races, cut by pkc_trailer/race5_open.py --cut
+
+events:
+  full: 2.05                # the counter gets to 100%
+  cut: 2.70                 # the end of the brain
+  smash: 3.16
+  open: 7.84
+  field: 9.52
+  type: 9.98
+  post: 10.55
+  kart_drop: 10.78
+  kart_land: 11.21
+  dm: 12.02
+  user: 14.72
+  pin: 15.42
+  enter: 15.98
+  name: 18.75
+  start: 19.22
+  game: 19.36
+  boost: 20.45
+  zero: 21.85
+  one: 22.62
+  two: 23.05
+  three: 23.50
+  code: 24.72
+  plus: 26.10
+  click: 31.30
+
+# past races in "EPIC INSTAGRAM KART RACING" and "more power": [reel, second in it, seconds, zoom]
+montage:
+  - [gara-3-parte-1/gara_3_parte_1.mp4, 67.00, .70, 1.22]          # the cat
+  - [race4_part1, 44.05, .70, 1.0]                                 # the tank
+  - [gara-3-parte-2/gara_3_parte_2.mp4, 80.25, .70, 1.22]          # the robot, over a kart
+  - [race4_part2, 18.95, .35, 1.0]                                 # the burning horses
+  - [race4_part1, 24.75, .35, 1.0]                                 # the saws
+  - [gara-2-parte-2/gara_2_parte_2.mp4, 52.00, .50, 1.40]          # over the moon
+  - [race4_part2, 54.60, .60, 1.0]                                 # the tank goes up
+power:
+  - [race4_part1, 22.20, .72, 1.0]
+  - [race4_part1, 38.45, .72, 1.0]
+  - [race4_part1, 33.20, .72, 1.0]
+  - [race4_part1, 42.90, .80, 1.0]
+beep: [.80, 1.16]                                  # over the word that cannot be said, seconds into b1
+b2_words: [0, .89, 1.46, 2.56, 2.90]              # when each big word is shouted, seconds into b2
+power_names: [CHAINSAW ARMS, A FLYING MINIGUN, BURNING HORSES, A WHOLE TANK]
+
+shots:
+  - {name: a_brain, t0: 0.00}
+  - {name: b_smash, t0: 2.70}
+  - {name: m_past, t0: 4.04}
+  - {name: r_open, t0: 7.82}
+  - {name: o_drop, t0: 9.46}
+  - {name: w_site, t0: 12.98}
+  - {name: p_points, t0: 21.20}
+  - {name: f_friend, t0: 24.56}
+  - {name: m_power, t0: 26.76}
+  - {name: z_end, t0: 29.62}

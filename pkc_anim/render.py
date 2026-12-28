@@ -345,7 +345,7 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--frames", default=None, help="global frame range a:b (inclusive a, exclusive b)")
-    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear", "race1_part2", "race2_open", "race2_pick", "race2_more", "race2_part1", "race2_part2", "race3_part1", "race3_robot", "race3_jungle", "race4_open", "race4_part1", "race4_part2"))
+    ap.add_argument("--reel", default="trailer", choices=("trailer", "formation", "race1", "race1_clear", "race1_part2", "race2_open", "race2_pick", "race2_more", "race2_part1", "race2_part2", "race3_part1", "race3_robot", "race3_jungle", "race4_open", "race4_part1", "race4_part2", "race5_open"))
     ap.add_argument("--at", default=None, help="only these places of each shot, 0..1 separated by commas (to check a shot on stills)")
     ap.add_argument("--near", type=int, default=0, help="race1_clear: skip positions with a rendered one this near (twelfths of a frame)")
     ap.add_argument("--threads", type=int, default=0, help="Cycles threads (several processes at once: 1 each)")
@@ -364,7 +364,7 @@ def main():
         from pkc_anim import race1_part2 as F
         every, get, sub = list(F.PLANS), F.plan, "race1_part2/"
         stage = Stage(a.samples, F.DRIVERS, F.PROPS)
-    elif a.reel in ("race2_part1", "race2_part2", "race3_part1", "race3_robot", "race3_jungle", "race4_open", "race4_part1", "race4_part2"):
+    elif a.reel in ("race2_part1", "race2_part2", "race3_part1", "race3_robot", "race3_jungle", "race4_open", "race4_part1", "race4_part2", "race5_open"):
         if a.reel == "race2_part1":
             from pkc_anim import race2_part1 as F
         elif a.reel == "race2_part2":
@@ -375,6 +375,8 @@ def main():
             from pkc_anim import race4_part1 as F
         elif a.reel == "race4_part2":
             from pkc_anim import race4_part2 as F
+        elif a.reel == "race5_open":
+            from pkc_anim import race5_open as F
         elif a.reel == "race4_open":
             from pkc_anim import race4_open as F
         elif a.reel == "race3_jungle":
