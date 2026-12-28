@@ -160,6 +160,8 @@ class Reel:
     def montage(self, t):
         hi, t0 = self.past_frame("montage", t); o = Image.new("RGBA", (W, H)); b = self.T["b2"]; a, d = b["t"], b["t1"] - b["t"]; hot = FIRE[int(t * 14) % 2]
         w = self.cfg["b2_words"]; now = sum(t >= a + x for x in w) - 1                                               # each word when it is shouted
+        if t0 == self.past["montage"][5][0]:                                                    # a band over the old subtitle
+            fill(o, 0, 402, W, 130, GOLD); fill(o, 0, 405, W, 124, INK)
         if now >= 0:
             s, y = (("WHEN YOU HAVE", 420), ("EPIC", 400), ("INSTAGRAM", 410), ("KART", 400), ("KART", 400))[now]; self.word(o, s, y, a + w[now] if now < 4 else 0, t, WHITE if now == 0 else hot if now == 1 else PINK if now == 2 else GOLD, (("ps2p", 7),) + BIG if now not in (0, 2) else BIG)
             if now == 4:

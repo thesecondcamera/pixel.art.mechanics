@@ -73,7 +73,7 @@ montage:
   - [gara-3-parte-2/gara_3_parte_2.mp4, 80.25, .70, 1.22]          # the robot, over a kart
   - [race4_part2, 18.95, .35, 1.0]                                 # the burning horses
   - [race4_part1, 24.75, .35, 1.0]                                 # the saws
-  - [gara-2-parte-2/gara_2_parte_2.mp4, 52.00, .50, 1.40]          # over the moon
+  - [gara-2-parte-2/gara_2_parte_2.mp4, 53.45, .50, 1.40]          # over the moon
   - [race4_part2, 54.60, .60, 1.0]                                 # the tank goes up
 power:
   - [race4_part1, 22.20, .72, 1.0]
