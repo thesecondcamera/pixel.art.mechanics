@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from pkc_audio import vo_gemini  # noqa: E402
 
-MODEL = "gemini-3.8-flash"
+MODEL = os.environ.get("PKC_CHECK", "gemini-3.8-flash")
 ASK = ("You are checking voice-over recordings. For each numbered clip, write down exactly the words that are "
        "spoken, as heard: do not correct, complete or guess words, and keep any word that seems odd. If the start "
        "of the first word sounds cut off, say so. Answer with JSON only: "

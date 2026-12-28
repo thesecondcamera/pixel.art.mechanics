@@ -43,3 +43,17 @@ def face(m, gaze=(0.0, 0.0), lid=.18, scowl=0.0, low=0.0):
 def blink(u, at, d=.13):
     """1 while the eyes are shut, at the times `at`."""
     return sum(np.clip(1 - np.abs(u - t) / (d / 2), 0, 1) for t in at)
+
+
+def kneel(u, F, name, gaze=(0.0, 0.0), lid=.12, scowl=0.0, low=0.0, look=(0.0, 0.0), lean=.35, right=None, left=None, hop=0.0, head=1.0):
+    """Somebody who sits on their heels on the floor (a child who plays): objects, shapes and the frame of the head, as stand()."""
+    m = len(u); full = lambda a: np.broadcast_to(np.asarray(a, float), (m,)).copy(); vec = lambda p: np.broadcast_to(np.asarray(p, float), (m, 3)).copy()                # noqa: E731
+    lean, hop = full(lean), full(hop); hip = np.stack([0 * u, -.24 + 0 * u, .30 + hop], 1); up = np.stack([0 * u, np.sin(lean), np.cos(lean)], 1); P = {"hip": hip, "neck": hip + .50 * up}
+    for c, sg, tgt in (("r", 1, right), ("l", -1, left)):
+        a = P["neck"] - .06 * up + [sg * .205, 0, 0]; P["sh" + c] = a; P["el" + c], P["ha" + c] = _joint(a, vec((sg * .20, .16, .36)) if tgt is None else vec(tgt), vec((sg * .6, -.6, -.3)), .29, .27); t = hip + [sg * .095, 0, -.04]; P["th" + c] = t; k = vec((sg * .17, .15, .09)); P["kn" + c] = k; P["for_" if c == "r" else "fol"] = vec((sg * .15, -.27, .08))
+    row = np.stack([P[n] for n in NAMES], 1).reshape(m, -1); N = Frame(F.at(P["neck"] + .10 * up), F.R @ rot(-.5 * lean + full(look[1]), 0 * u, full(look[0])), F.k); H = Frame(N.at((0, .02, HEAD_Z - .10)), N.R, F.k * HEAD_K * head); return {f"body{name}": F.put(), f"head{name}": H.put()}, {f"body{name}": row, f"head{name}": face(m, gaze, lid, scowl, low)}, H
+
+
+def flying(u, C, R, name, reach=1.0, kick=0.0, **kw):
+    """Through the air head first, arms ahead (reach 1) or along the body (0). C: the middle of the body, R: its rotation (its +Z is the way it flies, +Y its chest)."""
+    m = len(u); r = np.broadcast_to(np.asarray(reach, float), (m,))[:, None]; P = C - np.einsum("mij,j->mi", R, np.array([0, 0, .92])); hands = [np.array([sg * .27, .06, .92]) * (1 - r) + np.array([sg * .16, .10, 1.93]) * r for sg in (1, -1)]; return stand(u, Frame(P, R), name, right=hands[0], left=hands[1], walk=.10 * np.sin(6 * u) + kick, stride=.16, **kw)
