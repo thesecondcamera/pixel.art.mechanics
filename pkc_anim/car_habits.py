@@ -104,7 +104,7 @@ class Habits(Stage):
             for o in self.X[k]:
                 o.hide_render = x[k] <= .01
         self.fuel.scale = (1, 1, max(.31 * x["fuel"], .004)); self.tint(self.amb, mix("#FFB52E", "#FF3A2A", sm(-x["fuel"], -.2, -.06)), .9); self.tint(self.pump, mix("#7FE8FF", "#FF2A1A", x["pump"]), .6 + 1.2 * x["pump"], 0)
-        self.tint(self.disc, mix("#C9D3E0", "#FF3208", sm(x["disc"], .2, .66)), .2 + 2.0 * x["disc"]); st = x.get("strain", 0); self.pg.rotation_euler = (math.radians(18) + .05 * st * math.sin(t * 19), 0, 0); self.pw.rotation_euler = (.05 * st * math.sin(t * 19 + .4), 0, 0); self.tint(self.finger, mix(mix("#FFD23A", "#FF2A1A", st), "#34E082", x.get("safe", 0)), 1.0 + .6 * st, 0); self.tint(self.gear, mix("#8FC8FF", "#8FC8FF", 0), .5, 0)
+        self.tint(self.disc, mix("#C9D3E0", "#FF3208", sm(x["disc"], .2, .66)), .2 + 2.0 * x["disc"]); st = x.get("strain", 0); self.pg.rotation_euler = (math.radians(18) + x.get("spin", 0) + .05 * st * math.sin(t * 19), 0, 0); self.pw.rotation_euler = (x.get("lift", 0) + .05 * st * math.sin(t * 19 + .4), 0, 0); self.tint(self.finger, mix(mix("#FFD23A", "#FF2A1A", st), "#34E082", x.get("safe", 0)), 1.0 + .6 * st, 0); self.tint(self.gear, mix("#8FC8FF", "#8FC8FF", 0), .5, 0)
         rim = .55 if n in ("rev", "end") else .9
         for m in self.car.shell.values():                                                                   # thinner glass where the engine is the show
             next(q for q in m.node_tree.nodes if q.type == "EMISSION").inputs[1].default_value = rim

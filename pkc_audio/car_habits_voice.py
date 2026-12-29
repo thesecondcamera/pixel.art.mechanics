@@ -17,7 +17,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from pkc_audio import vo_gemini  # noqa: E402
 
-with open(os.path.join(ROOT, "config/car_habits.yaml")) as _f:
+REEL = os.environ.get("PKC_REEL", "car_habits")                                                         # another reel with the same tools
+with open(os.path.join(ROOT, f"config/{REEL}.yaml")) as _f:
     V = yaml.safe_load(_f)["voice"]
 DIR = os.path.join(ROOT, "cache/vo_gemini", V["gemini_voice"], V["take"])
 

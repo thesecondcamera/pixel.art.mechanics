@@ -1,0 +1,21 @@
+# Trial reel "Why does it go clunk?": one part, one sound everybody has heard, about 18 s, a loop.
+# What it tests against "4 things your car hates": a single question that starts from a SOUND (like "why does a turbo go stututu", the page's best reel) instead of a list.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_park_clunk
+  profile: |-
+    AUDIO PROFILE: A friendly mechanic who explains cars on Instagram, a man with a warm, slightly gravelly voice.
+    THE SCENE: He sits next to ONE viewer and shares a little secret about a sound they have heard a hundred times.
+    DIRECTOR'S NOTES:
+    - Clear, direct, amused, like a friend who knows. Brisk pace, no announcer drama, never read-aloud.
+    - Questions really sound like questions. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .30, b1: .22, c1: .24, d1: .34, e1: .24, f1: .30}
+  lines:
+    - {id: a1, group: A, shot: ask, text: "Why does your car go clunk when you leave park on a hill?", note: "A curious question, stress on clunk."}
+    - {id: b1, group: A, shot: drop, text: "In park, a small metal hook drops into a gear and locks the wheels.", note: "Explaining, quick and clear."}
+    - {id: c1, group: A, shot: lean, text: "On a hill, your whole car leans on that hook.", note: "Amazed, stress on whole."}
+    - {id: d1, group: A, shot: snap, text: "So when you pull it out, clunk! It snaps free.", note: "Building up, then a punchy clunk."}
+    - {id: e1, group: A, shot: fix, text: "Parking brake first, then park. No more clunk.", note: "Two clean beats, then satisfied."}
+    - {id: f1, group: A, shot: end, text: "Now go ask your friends:", note: "Smiling, rising, unfinished: a question is about to follow."}

@@ -15,7 +15,8 @@ from scipy.signal import resample_poly
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 from pkc_audio.dash_lights_cut import stretch  # noqa: E402
 
-D = os.path.join(ROOT, "cache/vo_gemini/Orus/fl_car_habits"); SR = 48000; TEMPO = 1.0
+REEL = os.environ.get("PKC_REEL", "car_habits")                                                         # another reel with the same tools
+D = os.path.join(ROOT, f"cache/vo_gemini/Orus/fl_{REEL}"); SR = 48000; TEMPO = 1.0
 GAP = {"a1": .22, "a2": .34, "b1": .20, "b2": .34, "c1": .20, "c2": .34, "d1": .18, "d2": .26, "d3": .36, "e1": .22, "e2": .06}
 norm = lambda w: re.sub(r"[^a-z']", "", w.lower())
 
@@ -41,8 +42,8 @@ def words(text, got, dur):
 
 
 def main():
-    with open(os.path.join(ROOT, "config/car_habits.yaml")) as f:
-        lines = yaml.safe_load(f)["voice"]["lines"]
+    with open(os.path.join(ROOT, f"config/{REEL}.yaml")) as f:
+        v = yaml.safe_load(f)["voice"]; lines = v["lines"]; GAP.update(v.get("gap", {}))
     with open(os.path.join(D, "words.json")) as f:
         got = json.load(f)
     t, out, ph, shots = 0.0, [], [], {}
