@@ -1,0 +1,181 @@
+# Reel "Race 5, part 1": a bare race, one driver who comes from the very back, two friend boosts that end badly. 48 karts start,
+# 22 are left; who goes out follows the points, the fewest first. Kart numbers only: names, looks, laps and boosts live in data/local/.
+fps: 60
+grid: data/local/race5_grid.json
+nicknames: data/local/nicknames_race5.yaml
+times: data/local/race5_times.json
+boosts: data/local/race5_boosts.yaml
+
+voice:
+  engine: gemini
+  gemini_voice: Orus
+  take: fl_race5_part1
+  cast: {N: Orus, C: Puck}
+  profiles:
+    N: &commentator |-
+      AUDIO PROFILE: The live commentator of an insane kart race, on the edge of his seat. A charismatic man with a warm, slightly
+      gravelly voice: half sports commentator, half movie trailer.
+      THE SCENE: Sunset at a pixel-art race track, the closest race he has ever seen. He is really there, breathless and amused.
+      DIRECTOR'S NOTES:
+      - Live and spontaneous, reacting to what he sees; never read-aloud. Real breaths, wide pitch and volume range.
+      - Lively sports-commentary pace, every word clear, punchy consonants. The emotion of each line follows its note.
+      - Drivers' names are shouted loud and clear, like a football commentator naming a goal scorer.
+      - Read every word exactly as written. Accent: General American.
+    C: |-
+      AUDIO PROFILE: A clueless, good-natured young racing driver whose kart has just left the planet, heard over a team radio.
+      Comedy, deadpan. Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: a1, who: N, take: 1, text: "Race FIVE! Forty-eight karts, ONE winner... and no tank this time!", note: "Explosive start, roaring, then a grin.", cut: [[0, 0.80], [0.94, 2.98], [3.18, 4.42], [4.60, 6.36]], caption: "RACE 5|48 KARTS|ONE WINNER|NO TANK", pops: [0.04, 1.99, 3.22, 4.65], gap: 0.12, tempo: 1.10}
+    - {id: a2, who: N, take: 1, text: "{n26} and {n33} are GONE already!", note: "Fast, amazed.", caption: "{n26} & {n33}|GONE ALREADY", pops: [0.01, 0.99], gap: 0.08, tempo: 1.10}
+    - {id: a3, who: N, take: 1, text: "And dead last: {n17}. Remember that name!", note: "Lower, conspiratorial, a promise.", caption: "DEAD LAST: {n17}|REMEMBER THE NAME", pops: [0.01, 2.17], gap: 0.1, tempo: 1.10}
+    - {id: b1, who: N, take: 1, text: "{n40} sees a coin... and BRAKES for it!", note: "Curious, then total disbelief.", caption: "{n40}|SEES A COIN|AND BRAKES", pops: [0.01, 0.79, 1.66], gap: 0.15, tempo: 1.10}
+    - {id: b2, who: N, take: 1, text: "DOMINO! Five karts OUT!", note: "Screamed, delighted.", caption: "DOMINO!|5 KARTS OUT", pops: [0.01, 0.82], gap: 0.1, tempo: 1.10}
+    - {id: c1, who: N, take: 1, text: "Sneaky {n20} turns the sign around...", note: "Whispered, amused, like telling a secret.", caption: "SNEAKY {n20}|TURNS THE SIGN", pops: [0.01, 1.36], gap: 0.15, tempo: 1.10}
+    - {id: c2, who: N, take: 1, text: "and four of them BELIEVE it!", note: "Bursting out laughing.", caption: "AND FOUR OF THEM|BELIEVE IT", pops: [0.01, 0.75], gap: 0.1, tempo: 1.10}
+    - {id: d1, who: N, take: 1, text: "{n41} drags three of them along, flat out... and steps ASIDE!", note: "Rising tension, then a shout.", caption: "{n41} DRAGS THREE|FLAT OUT|AND STEPS|ASIDE!", pops: [0.02, 2.6, 3.56, 3.95], gap: 0.15, tempo: 1.10}
+    - {id: d2, who: N, take: 1, text: "{n10}! {n8}! {n6}! Straight into the tyres!", note: "Names shouted one after the other as each one hits, a small gap between them.", caption: "STRAIGHT INTO|THE TYRES", pops: [2.07, 2.75], gap: 0.1, tempo: 1.10}
+    - {id: e1, who: N, take: 2, text: "{n44} finds a puddle...", note: "Low, mischievous.", caption: "{n44}|FINDS A PUDDLE", pops: [0.01, 1.0], gap: 0.15, tempo: 1.10}
+    - {id: e2, who: N, take: 2, text: "{n5}, {n4}, {n3}: WASHED away!", note: "Names fast and clear, then a delighted shout.", caption: "WASHED|AWAY!", pops: [2.12, 2.5], gap: 0.1, tempo: 1.10}
+    - {id: f1, who: N, take: 2, text: "{n2} and {n1} are staring each other down...", note: "Tense, like a western.", caption: "STARING EACH OTHER|DOWN...", pops: [1.3, 1.95], gap: 0.15, tempo: 1.10}
+    - {id: f2, who: N, take: 2, text: "but who's watching the ROAD?!", note: "Panicked shout.", caption: "BUT WHO'S WATCHING|THE ROAD?!", pops: [0.01, 0.95], gap: 0.1, tempo: 1.10}
+    - {id: g1, who: N, take: 2, text: "{n45} rolls the dice...", note: "Suspense, drawn out.", caption: "{n45} ROLLS|THE DICE", pops: [0.01, 0.5], gap: 0.80, tempo: 1.10}
+    - {id: g2, who: N, take: 2, text: "It's a FOUR! Four more OUT!", note: "Casino jackpot shout.", caption: "IT'S A FOUR!|FOUR MORE OUT", pops: [0.01, 1.05], gap: 0.35, tempo: 1.10}
+    - {id: h1, who: N, take: 2, text: "Up front, nobody can breathe: {n26}, {n33}, {n31}, wheel to wheel!", note: "Breathless, very fast, thrilled.", caption: "NOBODY CAN|BREATHE", pops: [0.45, 0.85], gap: 0.15, tempo: 1.10}
+    - {id: h2, who: N, take: 2, text: "And look who's coming: {n17}! Up to ELEVENTH!", note: "Surprised, growing excitement.", caption: "LOOK WHO'S COMING|{n17}: UP TO 11TH", pops: [0.01, 0.92], gap: 2.50, tempo: 1.10}
+    - {id: y1, who: N, take: 3, text: "{n29} has a friend boost: a HARPOON!", note: "Fast, then amazed shout.", caption: "{n29}'S BOOST:|A HARPOON!", pops: [0.01, 1.78], gap: 0.15, tempo: 1.10}
+    - {id: y2, who: N, take: 3, text: "The lap time? Terrible. So {n29} pulls the others BACK!", note: "Dry and merciless on terrible, then a laugh.", caption: "THE LAP TIME?|TERRIBLE", pops: [0.02, 0.97], gap: 0.1, tempo: 1.10}
+    - {id: y3, who: N, take: 3, text: "{n34}! {n21}! And {n9}...", note: "Two names shouted, a gap between them; the third one worried.", gap: 0.1, tempo: 1.10}
+    - {id: y4, who: N, take: 3, text: "right in the FACE!", note: "A wince and a shout.", caption: "RIGHT IN|THE FACE", pops: [0.1, 0.88], gap: 0.12, tempo: 1.10}
+    - {id: z1, who: N, take: 3, text: "{n18}! Two friend boosts, and ZERO points in the driving game.", note: "Big announcement, then dry and merciless on zero.", caption: "{n18}|TWO FRIEND BOOSTS|ZERO POINTS|IN THE DRIVING GAME", pops: [0.02, 1.45, 2.51, 3.36], gap: 0.15, tempo: 1.10}
+    - {id: z2, who: N, take: 3, text: "It's a JET! But who is STEERING that thing?!", note: "Amazed shout, then panic.", caption: "IT'S A JET!|WHO'S STEERING?!", pops: [0.01, 1.65], gap: 0.1, tempo: 1.10}
+    - {id: z3, who: N, take: 3, text: "Off the track... and off the PLANET!", note: "Growing disbelief, a huge shout at the end.", caption: "OFF THE TRACK|OFF THE PLANET", pops: [0.04, 1.73], gap: 0.1, tempo: 1.10}
+    - {id: z4, who: C, text: "Uh... guys? Where's the brake?", note: "Small, puzzled, floating in total silence.", caption: "UH... GUYS?|WHERE'S THE BRAKE?", pops: [0.01, 1.7], gap: 0.6}
+    - {id: w1, who: N, take: 3, text: "{n29} can't see a thing, shoots again... and that's a LAMP POST!", note: "Worried, then horrified laughter.", caption: "{n29} CAN'T SEE|THAT'S A LAMP POST", pops: [0.01, 2.85], gap: 0.35, tempo: 1.10}
+    - {id: w2, who: N, take: 3, text: "Twenty-two left! Can ANYBODY catch those brothers?", note: "Big, rousing question, thrilled.", caption: "CAN ANYBODY|CATCH THEM?", pops: [1.03, 2.0], gap: 1.65, tempo: 1.10}
+    - {id: w3, who: N, take: 3, text: "Comment KART, and race in the next one.", note: "Warm, a smile.", gap: 0.35, tempo: 1.10}
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -8.0
+  clips: [[0.0, 118.84, 146.0, 0.05], ["c1-.10", 92.55, 118.0, 0.3], ["f1-.10", 50.0, 66.5, 0.4], ["h1-.10", 118.84, 146.0, 0.2], ["y3-.10", 92.55, 118.0, 0.4], ["z4$+.10", 50.0, 58.0, 0.3], ["w2-.10", 118.84, 133.0, 0.1]]
+
+# the classification of the race: points, then the direction of the story
+order: [26, 33, 17, 27, 31, 41, 44, 23, 35, 22, 16, 20, 45, 48, 38, 25, 32, 28, 15, 30, 42, 43, 29, 18, 9, 21, 34, 46, 7, 47, 13, 1, 2, 3, 4, 5, 6, 8, 10, 11, 12, 14, 19, 24, 37, 36, 39, 40]
+boosted: [17, 18, 29]
+untagged: [27]                # its username is not for reading aloud: only in the classification
+spelled: data/local/race5_spelled.yaml   # how the captions write a name that the voice needs written differently
+
+outs:                         # who goes out when: the last of the classification first
+  - [[40, 39, 36, 37, 24], ["b1@2.42", "b2+.22", "b2+.55", "b2@1.05", "b2@1.45"]]
+  - [[19, 14, 12, 11], ["c2@.35", "c2@.62", "c2@.90", "c2@1.18"]]
+  - [[10, 8, 6], ["d2@.05", "d2@.78", "d2@1.47"]]
+  - [[5, 4, 3], ["e2@.05", "e2@.74", "e2@1.47"]]
+  - [[2, 1], ["f2@.80", "f2@.95"]]
+  - [[13, 47, 7, 46], ["g2@1.05", "g2@1.32", "g2@1.60", "g2@1.88"]]
+  - [[34, 21], ["y3@.02", "y3@.88"]]
+  - [[9], "y4@.12"]
+  - [[18], "z3@2.15"]
+  - [[29], "w1$+.95"]
+
+events:
+  go: 0.05
+  brake: "b1@1.68"
+  pile: ["b1@2.42", "b2+.22", "b2+.55", "b2@1.05", "b2@1.45"]
+  turn: "c1@1.45"
+  astray: ["c2@.35", "c2@.62", "c2@.90", "c2@1.18"]
+  aside: "d1@3.75"
+  tyres: ["d2@.05", "d2@.78", "d2@1.47"]
+  splash: "e2-.32"
+  washed: ["e2@.05", "e2@.74", "e2@1.47"]
+  fence: ["f2@.80", "f2@.95"]
+  throw: "g1@.70"
+  four: "g2-.10"
+  bowled: ["g2@1.05", "g2@1.32", "g2@1.60", "g2@1.88"]
+  swap: "h1@1.60"
+  climb: "h2-.35"
+  shot0: "y2@1.95"
+  hook0: "y2@2.50"
+  yank: ["y3@.02", "y3@.88"]
+  hook2: "y3@1.75"
+  face: "y4@.12"
+  ignite: "z2-.02"
+  slide: "z2@1.65"
+  ramp: "z3@.35"
+  away: "z3@2.15"
+  shot1: "w1@1.95"
+  post: "w1@2.85"
+  taut: "w1$+.10"
+  wrap: "w1$+.95"
+  left: "w2-.05"
+  standing: "w3-.25"
+  cta: "w3-.02"
+  end: "w3$+.45"
+
+slow:
+  - ["y4@.13", "y4@.75", 0.35]
+  - ["w1$+.12", "w1$+.50", 0.45]
+
+open: {from: "z3@1.95", len: 1.3}
+
+shots:
+  - {name: a_go,    t0: 0.0,        desc: "48 karts come at the camera"}
+  - {name: a_side,  t0: "a1@2.90",  desc: "The wall of karts from the kerb"}
+  - {name: a_lead,  t0: "a2-.06",   desc: "26 and 33 alone in front"}
+  - {name: a_last,  t0: "a3-.06",   desc: "17 behind everybody"}
+  - {name: b_coin,  t0: "b1-.08",   desc: "40 sees a coin"}
+  - {name: b_dom,   t0: "b1@2.12",  desc: "Domino: 40, 39, 36, 37, 24"}
+  - {name: c_sign,  t0: "c1-.08",   desc: "20 turns the arrow; 19, 14, 12, 11 follow it"}
+  - {name: d_tow,   t0: "d1-.08",   desc: "41 with three in the slipstream"}
+  - {name: d_hit,   t0: "d1@3.65",  desc: "The wall of tyres: 10, 8, 6"}
+  - {name: e_pud,   t0: "e1-.08",   desc: "44 aims at a puddle"}
+  - {name: e_wave,  t0: "e1@1.60",  desc: "The wave takes 5, 4, 3"}
+  - {name: f_stare, t0: "f1-.08",   desc: "2 and 1 look at each other"}
+  - {name: f_out,   t0: "f2-.06",   desc: "Two holes in a fence"}
+  - {name: g_dice,  t0: "g1-.48",   desc: "45 throws a die"}
+  - {name: g_four,  t0: "g2-.42",   desc: "A four: 13, 47, 7, 46"}
+  - {name: h_lead,  t0: "h1-.08",   desc: "26, 33, 31 and 27 wheel to wheel"}
+  - {name: h_mid,   t0: "h1$-.55",  desc: "23 past 35 and 22"}
+  - {name: h_low,   t0: "h1$+.80",  desc: "42, 43, 30, 15: three abreast"}
+  - {name: h_climb, t0: "h2-.35",   desc: "17 through all of them"}
+  - {name: y_show,  t0: "y1-.08",   desc: "29 and the harpoon"}
+  - {name: y_pull,  t0: "y2-.06",   desc: "34 on the hook"}
+  - {name: y_two,   t0: "y3-.06",   desc: "34 and 21 fly backwards"}
+  - {name: y_face,  t0: "y3@1.62",  desc: "9 in the face"}
+  - {name: z_jet,   t0: "z1-.08",   desc: "18: two turbines and a rocket"}
+  - {name: z_zig,   t0: "z2-.10",   desc: "Nobody steers it"}
+  - {name: z_off,   t0: "z3-.06",   desc: "Off the track"}
+  - {name: z_space, t0: "z3@1.35",  desc: "Off the planet"}
+  - {name: z_quiet, t0: "z4-.35",   desc: "Silence"}
+  - {name: w_blind, t0: "w1-.15",   desc: "29 with a wheel on the helmet"}
+  - {name: w_post,  t0: "w1@2.70",  desc: "Round the lamp post"}
+  - {name: w_end,   t0: "w2-.10",   desc: "The two in front, 17 behind them"}
+cards: {}
+tags: {a_go: 22.0, a_side: 18.0, a_lead: 22.0, a_last: 16.0, b_coin: 16.0, b_dom: 22.0, c_sign: 24.0, d_tow: 20.0, d_hit: 22.0, e_pud: 18.0, e_wave: 22.0, f_out: 22.0, g_dice: 18.0, g_four: 24.0, h_lead: 24.0, h_mid: 24.0, h_low: 24.0, h_climb: 24.0, y_pull: 30.0, y_two: 26.0, z_zig: 26.0, z_off: 30.0, w_blind: 20.0, w_end: 30.0}
+tags_first: {}
+heroes:
+  - {t0: "a2-.06",  t1: "a3-.06",   karts: [26, 33]}
+  - {t0: "a3+.35",  t1: "b1-.08",   karts: [17]}
+  - {t0: "b1-.08",  t1: "b1@2.12",  karts: [40]}
+  - {t0: "c1-.08",  t1: "c2-.06",   karts: [20]}
+  - {t0: "d1-.08",  t1: "d1@3.65",  karts: [41]}
+  - {t0: "d2-.10",  t1: "d2@.70",   karts: [10]}
+  - {t0: "d2@.70",  t1: "d2@1.40",  karts: [8]}
+  - {t0: "d2@1.40", t1: "d2@2.10",  karts: [6]}
+  - {t0: "e1-.08",  t1: "e2-.10",   karts: [44]}
+  - {t0: "e2-.10",  t1: "e2@.62",   karts: [5]}
+  - {t0: "e2@.62",  t1: "e2@1.38",  karts: [4]}
+  - {t0: "e2@1.38", t1: "f1-.08",   karts: [3]}
+  - {t0: "f1-.08",  t1: "f2-.06",   karts: [2, 1]}
+  - {t0: "g1-.48",  t1: "g2-.42",   karts: [45]}
+  - {t0: "h1-.08",  t1: "h1$-.55",  karts: [26, 33, 31]}
+  - {t0: "h1$-.55", t1: "h1$+.80",  karts: [23]}
+  - {t0: "h2-.35",  t1: "y1-.08",   karts: [17]}
+  - {t0: "y1-.08",  t1: "y2-.06",   karts: [29]}
+  - {t0: "y2@2.40", t1: "y3@.70",   karts: [34]}
+  - {t0: "y3@.70",  t1: "y3@1.62",  karts: [21]}
+  - {t0: "y3@1.62", t1: "y4@.12",   karts: [9, 29]}
+  - {t0: "z1-.08",  t1: "z2-.10",   karts: [18]}
+  - {t0: "z2+.40",  t1: "z3-.06",   karts: [18]}
+  - {t0: "z4-.35",  t1: "w1-.15",   karts: [18]}
+  - {t0: "w1-.15",  t1: "w2-.10",   karts: [29]}
+  - {t0: "w2+1.00", t1: "w3-.25",   karts: [26, 33]}

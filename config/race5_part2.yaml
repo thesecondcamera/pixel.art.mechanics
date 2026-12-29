@@ -1,0 +1,132 @@
+# Reel "Race 5, part 2": the last lap. 22 karts, ten go out by points, twelve are classified. Kart numbers only.
+fps: 60
+grid: data/local/race5_grid.json
+nicknames: data/local/nicknames_race5.yaml
+times: data/local/race5_times.json
+boosts: data/local/race5_boosts.yaml
+
+voice:
+  engine: gemini
+  gemini_voice: Orus
+  take: fl_race5_part2
+  cast: {N: Orus}
+  profiles:
+    N: |-
+      AUDIO PROFILE: The live commentator of an insane kart race, on the edge of his seat. A charismatic man with a warm, slightly
+      gravelly voice: half sports commentator, half movie trailer.
+      THE SCENE: Sunset at a pixel-art race track, the last lap of the closest race he has ever seen. He is breathless.
+      DIRECTOR'S NOTES:
+      - Live and spontaneous, reacting to what he sees; never read-aloud. Real breaths, wide pitch and volume range.
+      - Lively sports-commentary pace, every word clear, punchy consonants. The emotion of each line follows its note.
+      - Drivers' names are shouted loud and clear, like a football commentator naming a goal scorer.
+      - Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: a1, who: N, take: 1, text: "LAST lap! Twenty-two karts, and only TWELVE of them score!", note: "Explosive, urgent.", caption: "LAST LAP|22 KARTS|ONLY 12 SCORE", pops: [0.02, 1.33, 2.4], gap: 0.12, tempo: 1.10}
+    - {id: b1, who: N, take: 1, text: "{n43}, {n42} and {n30}: three karts, ONE gap...", note: "Fast, names clear, tension rising.", caption: "THREE KARTS|ONE GAP", pops: [1.85, 2.6], gap: 0.1, tempo: 1.10}
+    - {id: b2, who: N, take: 1, text: "and NOBODY gets through!", note: "Laughing shout.", caption: "NOBODY|GETS THROUGH", pops: [0.2, 0.75], gap: 0.1, tempo: 1.10}
+    - {id: c1, who: N, take: 1, text: "{n16} has a mirror... and the SUN!", note: "Sly, then a bright shout.", caption: "{n16} HAS A MIRROR|AND THE SUN", pops: [0.01, 1.74], gap: 0.15, tempo: 1.10}
+    - {id: c2, who: N, take: 1, text: "{n15} and {n28} can't see a thing!", note: "Alarmed, fast.", caption: "THEY CAN'T SEE|A THING", pops: [1.1, 1.51], gap: 0.1, tempo: 1.10}
+    - {id: d1, who: N, take: 1, text: "{n23} cuts through the gravel: a wall of DUST!", note: "Fast, amazed.", caption: "{n23} IN THE GRAVEL|A WALL OF DUST", pops: [0.01, 1.6], gap: 0.15, tempo: 1.10}
+    - {id: d2, who: N, take: 1, text: "{n32} and {n25} go in... and only the WHEELS come out!", note: "Suspense, then disbelief, laughing.", caption: "AND ONLY THE WHEELS|COME OUT", pops: [2.34, 3.4], gap: 0.1, tempo: 1.10}
+    - {id: e1, who: N, take: 1, text: "{n38} loses a wheel!", note: "Sudden shout.", caption: "{n38}|LOSES A WHEEL", pops: [0.02, 0.45], gap: 0.15, tempo: 1.10}
+    - {id: e2, who: N, take: 1, text: "It hits {n48}! It hits {n45}! TWELVE left!", note: "Three shouts, a small gap between them, louder each time.", caption: "ONE...|TWO!|12 LEFT!", pops: [0.01, 1.73, 3.55], gap: 0.1, tempo: 1.10}
+    - {id: f1, who: N, take: 2, text: "And here comes {n17}! One... two... three... four... FIVE of them, in ONE move!", note: "Growing and growing, counting on fingers, ends in a scream.", caption: "HERE COMES {n17}|FIVE IN ONE MOVE", pops: [0.02, 4.36], gap: 0.15, tempo: 1.10}
+    - {id: g1, who: N, take: 2, text: "Three karts ahead, and they shut the door.", note: "Suddenly low, tense.", caption: "THREE AHEAD|THE DOOR IS SHUT", pops: [0.01, 1.4], gap: 0.15, tempo: 1.10}
+    - {id: g2, who: N, take: 2, text: "Friend boost! {n17} makes a COPY!", note: "Shouted, astonished.", caption: "FRIEND BOOST|A COPY!", pops: [0.03, 1.6], gap: 0.12, tempo: 1.10}
+    - {id: g3, who: N, take: 2, text: "They all block one of them... and it's the FAKE!", note: "Suspense, then an explosion of joy.", caption: "THEY BLOCK ONE|IT'S THE FAKE!", pops: [0.01, 1.8], gap: 0.15, tempo: 1.10}
+    - {id: g4, who: N, take: 2, text: "The real {n17} is THIRD! From dead LAST!", note: "A roar, a goal in the last minute.", caption: "{n17} IS THIRD|FROM DEAD LAST", pops: [0.01, 2.03], gap: 0.2, tempo: 1.10}
+    - {id: h1, who: N, take: 3, text: "But nobody can touch the two brothers. Now it's one against the other!", note: "Respect, then huge tension.", caption: "NOBODY CAN TOUCH|THE TWO BROTHERS|ONE AGAINST|THE OTHER", pops: [0.01, 0.95, 2.21, 3.0], gap: 0.15, tempo: 1.10}
+    - {id: h2, who: N, take: 3, text: "{n33}! {n26}! {n33}! {n26}!", note: "Shouted one after the other as they swap the lead, faster and louder, a small gap between them.", gap: 0.15, tempo: 1.10}
+    - {id: h3, who: N, take: 3, text: "Side by side... at the line...", note: "A whisper, holding his breath, slow.", caption: "SIDE BY SIDE|AT THE LINE", pops: [0.03, 2.78], gap: 0.3}
+    - {id: h4, who: N, take: 3, text: "{n26}! By sixty-two THOUSANDTHS of a second!", note: "The biggest roar of his life.", gap: 0.9, tempo: 1.05}
+    - {id: h5, who: N, take: 3, text: "The FIRST driver ever to win TWICE!", note: "Moved, triumphant.", gap: 0.2, tempo: 1.05}
+    - {id: h6, who: N, take: 3, text: "Comment KART, and race in the next one.", note: "Warm, a smile.", gap: 0.5, tempo: 1.10}
+
+music:
+  file: assets/audio/music/apex_corner_sprint.mp3
+  gain_db: -8.0
+  clips: [[0.0, 118.84, 146.0, 0.05], ["e1-.10", 92.55, 118.0, 0.3], ["g1-.10", 50.0, 58.0, 0.3], ["g3@1.70", 118.84, 138.0, 0.1], ["h3-.10", 50.0, 56.0, 0.3], ["h4-.02", 118.84, 133.0, 0.05]]
+
+order: [26, 33, 17, 27, 31, 41, 44, 23, 35, 22, 16, 20, 45, 48, 38, 25, 32, 28, 15, 30, 42, 43, 29, 18, 9, 21, 34, 46, 7, 47, 13, 1, 2, 3, 4, 5, 6, 8, 10, 11, 12, 14, 19, 24, 37, 36, 39, 40]
+boosted: [17, 18, 29]
+untagged: [27]
+spelled: data/local/race5_spelled.yaml   # how the captions write a name that the voice needs written differently
+copy: 117                     # the double of 17: same kart, only in the pictures
+
+outs:
+  - [[43, 42, 30], ["b2@.40", "b2@.62", "b2@.86"]]
+  - [[15, 28], ["c2@.95", "c2@1.55"]]
+  - [[32, 25], ["d2@1.30", "d2@1.75"]]
+  - [[38, 48, 45], ["e1@.98", "e2@.42", "e2@2.12"]]
+
+events:
+  jam: "b1$-.05"
+  pop: ["b2@.40", "b2@.62", "b2@.86"]
+  flash: "c1@2.12"
+  blind: ["c2@.95", "c2@1.55"]
+  dust: "d1@1.95"
+  into: ["d2@.35", "d2@.95"]
+  wheels: "d2@2.72"
+  loose: "e1@.35"
+  drop: "e1@.98"
+  hits: ["e2@.42", "e2@2.12"]
+  twelve: "e2@3.55"
+  passes: ["f1@1.43", "f1@2.20", "f1@2.96", "f1@3.69", "f1@4.36"]
+  shut: "g1@1.40"
+  split: "g2@1.79"
+  block: "g3@.60"
+  poof: "g3@1.62"
+  third: "g4@.95"
+  leads: ["h2@.06", "h2@1.08", "h2@2.12", "h2@3.14"]
+  line: "h4-.02"
+  champ: "h5-.10"
+  standing: "h6-.55"
+  cta: "h6-.05"
+  end: "h6$+.45"
+
+slow:
+  - ["g3@1.62", "g4-.05", 0.45]
+  - ["h3-.10", "h4+.60", 0.22]
+
+open: {from: "g3@.10", len: 1.45}
+
+shots:
+  - {name: a_lap,   t0: 0.0,        desc: "22 karts under the gantry"}
+  - {name: a_two,   t0: "a1@2.10",  desc: "26 and 33; the others behind"}
+  - {name: b_three, t0: "b1-.08",   desc: "43, 42, 30 and one gap"}
+  - {name: b_jam,   t0: "b1@2.55",  desc: "Stuck"}
+  - {name: c_mir,   t0: "c1-.08",   desc: "16 and the mirror"}
+  - {name: c_blind, t0: "c2-.08",   desc: "15 and 28 see white"}
+  - {name: d_dust,  t0: "d1-.08",   desc: "23 throws gravel"}
+  - {name: d_in,    t0: "d2-.06",   desc: "32 and 25 go in; the wheels come out"}
+  - {name: e_loose, t0: "e1-.10",   desc: "38 loses a wheel"}
+  - {name: e_hits,  t0: "e2-.06",   desc: "48, 45"}
+  - {name: e_left,  t0: "e2@3.35",  desc: "Twelve"}
+  - {name: f_five,  t0: "f1-.08",   desc: "17 past five karts"}
+  - {name: g_door,  t0: "g1-.08",   desc: "41, 31, 27 side by side"}
+  - {name: g_copy,  t0: "g2-.08",   desc: "One, two"}
+  - {name: g_block, t0: "g3-.08",   desc: "They block the wrong one"}
+  - {name: g_third, t0: "g4-.06",   desc: "Third"}
+  - {name: h_duel,  t0: "h1-.08",   desc: "The two brothers"}
+  - {name: h_swap,  t0: "h2-.10",   desc: "Four changes"}
+  - {name: h_line,  t0: "h3-.10",   desc: "The line"}
+  - {name: h_photo, t0: "h4+.60",   desc: "The photo"}
+  - {name: h_champ, t0: "h5-.10",   desc: "Twice"}
+cards: {}
+tags: {a_lap: 24.0, a_two: 24.0, b_three: 22.0, b_jam: 22.0, c_mir: 20.0, c_blind: 24.0, d_dust: 22.0, d_in: 24.0, e_loose: 22.0, e_hits: 24.0, e_left: 26.0, f_five: 26.0, g_door: 20.0, g_copy: 26.0, g_third: 22.0, h_duel: 20.0, h_swap: 24.0}
+tags_first: {}
+heroes:
+  - {t0: "a1@2.10", t1: "b1-.08",   karts: [26, 33]}
+  - {t0: "b1-.08",  t1: "b1@2.55",  karts: [43, 42, 30]}
+  - {t0: "c1-.08",  t1: "c2-.08",   karts: [16]}
+  - {t0: "c2-.08",  t1: "d1-.08",   karts: [15, 28]}
+  - {t0: "d1-.08",  t1: "d2-.06",   karts: [23]}
+  - {t0: "d2-.06",  t1: "d2@1.75",  karts: [32, 25]}
+  - {t0: "e1-.10",  t1: "e2-.06",   karts: [38]}
+  - {t0: "e2-.06",  t1: "e2@1.20",  karts: [48]}
+  - {t0: "e2@1.20", t1: "e2@3.35",  karts: [45]}
+  - {t0: "f1-.08",  t1: "g1-.08",   karts: [17]}
+  - {t0: "g1-.08",  t1: "g2-.08",   karts: [41, 31]}
+  - {t0: "g2-.08",  t1: "g2@1.75",  karts: [17]}
+  - {t0: "g4-.06",  t1: "h1-.08",   karts: [17]}
+  - {t0: "h1-.08",  t1: "h3-.10",   karts: [26, 33]}
