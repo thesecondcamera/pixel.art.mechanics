@@ -1,0 +1,20 @@
+# Bench reel "Why does the pedal shake?: ABS lets go and grabs many times a second."
+fps: 24
+voice:
+  gemini_voice: Orus
+  take: fl_abs_pedal
+  profile: |-
+    AUDIO PROFILE: A friendly mechanic who explains cars on Instagram, a man with a warm, slightly gravelly voice.
+    THE SCENE: He sits next to ONE viewer and shares a little secret about something they have felt a hundred times.
+    DIRECTOR'S NOTES:
+    - Clear, direct, amused, like a friend who knows. Brisk pace, no announcer drama, never read-aloud.
+    - Questions really sound like questions. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .30, b1: .22, c1: .24, d1: .28, e1: .24, f1: .28}
+  lines:
+    - {id: a1, group: A, shot: ask, text: "Why does the brake pedal shake when you brake hard?", note: "A worried, curious question, stress on shake."}
+    - {id: b1, group: A, shot: lock, text: "Brake too hard, and the wheels stop turning. Now the car slides, and you can't steer.", note: "Quick and serious."}
+    - {id: c1, group: A, shot: pulse, text: "So the car lets go, and grabs again. Many times a second.", note: "Revealing, rhythmic."}
+    - {id: d1, group: A, shot: feel, text: "That is what you feel in your foot.", note: "Friendly, clear."}
+    - {id: e1, group: A, shot: rule, text: "So don't lift. Push hard, and steer.", note: "Two firm beats."}
+    - {id: f1, group: A, shot: end, text: "Tell a new driver, before they ask:", note: "Smiling, rising, unfinished: a question is about to follow."}

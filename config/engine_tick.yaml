@@ -1,0 +1,20 @@
+# Bench reel "Why does it tick after you park?: hot metal shrinking."
+fps: 24
+voice:
+  gemini_voice: Orus
+  take: fl_engine_tick
+  profile: |-
+    AUDIO PROFILE: A friendly mechanic who explains cars on Instagram, a man with a warm, slightly gravelly voice.
+    THE SCENE: He sits next to ONE viewer and shares a little secret about something they have felt a hundred times.
+    DIRECTOR'S NOTES:
+    - Clear, direct, amused, like a friend who knows. Brisk pace, no announcer drama, never read-aloud.
+    - Questions really sound like questions. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .30, b1: .22, c1: .24, d1: .28, e1: .24, f1: .28}
+  lines:
+    - {id: a1, group: A, shot: ask, text: "Why does your car tick after you turn it off?", note: "A curious question, stress on tick."}
+    - {id: b1, group: A, shot: hot, text: "The exhaust gets hotter than a pizza oven. And hot metal grows.", note: "Amazed, amused."}
+    - {id: c1, group: A, shot: cool, text: "Turn the engine off, and it cools fast. Every part shrinks.", note: "Explaining, quick and clear."}
+    - {id: d1, group: A, shot: slip, text: "But not at the same speed. So they stick, and slip. Tick.", note: "Building up, a crisp tick."}
+    - {id: e1, group: A, shot: fine, text: "Nothing is broken. It is just metal, relaxing.", note: "Warm, reassuring."}
+    - {id: f1, group: A, shot: end, text: "Now you can tell the person next to you:", note: "Smiling, rising, unfinished: a question is about to follow."}

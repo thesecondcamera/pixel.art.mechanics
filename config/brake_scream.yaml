@@ -1,0 +1,20 @@
+# Bench reel "Why do your brakes scream?: the wear tab, a part made to annoy you."
+fps: 24
+voice:
+  gemini_voice: Orus
+  take: fl_brake_scream
+  profile: |-
+    AUDIO PROFILE: A friendly mechanic who explains cars on Instagram, a man with a warm, slightly gravelly voice.
+    THE SCENE: He sits next to ONE viewer and shares a little secret about something they have felt a hundred times.
+    DIRECTOR'S NOTES:
+    - Clear, direct, amused, like a friend who knows. Brisk pace, no announcer drama, never read-aloud.
+    - Questions really sound like questions. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .30, b1: .22, c1: .24, d1: .28, e1: .24, f1: .28}
+  lines:
+    - {id: a1, group: A, shot: ask, text: "Why do your brakes scream at you?", note: "A curious question, stress on scream."}
+    - {id: b1, group: A, shot: tab, text: "Many brake pads hide a small metal tab.", note: "Sharing a secret, quick."}
+    - {id: c1, group: A, shot: years, text: "For years, it does nothing.", note: "Dry."}
+    - {id: d1, group: A, shot: worn, text: "But when the pad wears thin, the tab touches the disc, and it screams. It was made to annoy you. It means: change me now.", note: "Building up, stress on screams, then amused, then firm."}
+    - {id: e1, group: A, shot: grind, text: "Ignore it, and metal grinds on metal.", note: "A short warning."}
+    - {id: f1, group: A, shot: end, text: "Now listen to your friend's car:", note: "Smiling, rising, unfinished: a question is about to follow."}
