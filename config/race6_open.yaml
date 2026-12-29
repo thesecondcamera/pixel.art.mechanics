@@ -1,0 +1,27 @@
+# Reel "Race 6: entries open": "Name any place. I'll turn it into a race track." One idea (places become tracks), shown with
+# real footage of the driving game on its two new tracks; the points and the entry sit inside it. The end runs into the start.
+# `at` is when a line starts, `tempo` how much it is sped up.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_race6_open
+  profile: |-
+    AUDIO PROFILE: The commentator of a crazy retro kart racing show on Instagram, a charismatic man with a warm, gravelly voice.
+    THE SCENE: He builds race tracks out of any place people name, and he is far too proud of it. He talks to ONE viewer.
+    DIRECTOR'S NOTES:
+    - Comedy acting, never read-aloud: real energy, wide pitch range, dry punchlines. Fast pace, but every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: a1, text: "Name any place. I'll turn it into a race track.", note: "A cocky dare, straight in, quick, no pause between the two sentences, stress on ANY."}
+    - {id: b1, text: "Medieval village?", note: "Reading a request out loud, curious, quick."}
+    - {id: b2, text: "Done. With real jousting. For no reason.", note: "DONE is a hammer blow, then proud, then deadpan on 'for no reason'."}
+    - {id: c1, text: "And from above... it's a piston.", note: "Hushed, a secret, then amazed on PISTON."}
+    - {id: c2, text: "Yes. I need help.", note: "Flat, deadpan confession, quick."}
+    - {id: d1, text: "City of the future?", note: "Reading the next request, excited, quick."}
+    - {id: d2, text: "Done. Everyone has a flying car. You get a kart.", note: "DONE is a hammer blow, then grand, then a dry insult on 'you get a kart'."}
+    - {id: e1, text: "And you can drive them right now, on your phone.", note: "Bright, inviting, quick."}
+    - {id: f1, text: "Three tracks, three chances to score. The faster your lap, the more points you get.", note: "Quick and very clear, rising."}
+    - {id: f2, text: "Add them all up: that's your power in the race. New track? More points.", note: "Low and dangerous on POWER, then a happy secret."}
+    - {id: g1, text: "Race six is open! Comment kart, and you're in.", note: "Loud, happy, the word kart stands out."}
+    - {id: h1, text: "And the next track? You choose. Grandma's kitchen? Your school? The moon?", note: "Playful, each idea sillier and more excited than the one before."}
+    - {id: h2, text: "Come on...", note: "Impatient, grinning, voice left hanging in the air as if the sentence goes on."}
