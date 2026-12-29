@@ -22,16 +22,16 @@ def vroom(t0, t1, off, db):
 
 
 def main():
-    g = lambda *k: W[k]; vroom(0, P["a2"] + .1, 0, -15); vroom(P["a2"] + .1, S["fuel"], 0, -21); vroom(P["e2"] - .15, DUR, -DUR, -16)
-    motor(S["fuel"], S["brake"], [(S["fuel"], 74), (g("b2", "burn"), 70), (S["brake"], 26)], -21); motor(S["brake"], S["park"], [(S["brake"], 70), (g("c2", "use"), 84), (g("c2", "use") + .4, 118), (S["park"], 84)], -21); motor(S["end"], P["e2"], [(S["end"], 52), (P["e2"], 58)], -20)
+    g = lambda *k: W[k]; E = D.END; vroom(S["rev"], P["a2"] + .1, -S["rev"], -16); vroom(P["a2"] + .1, E["rev"], -S["rev"], -21); vroom(P["e2"] - .15, DUR, -DUR, -16)
+    motor(S["fuel"], E["fuel"], [(S["fuel"], 74), (g("b2", "burn"), 70), (E["fuel"], 26)], -21); motor(S["brake"], E["brake"], [(S["brake"], 70), (g("c2", "use"), 84), (g("c2", "use") + .4, 118), (E["brake"], 84)], -21); motor(S["end"], P["e2"], [(S["end"], 52), (P["e2"], 58)], -20)
     put(0, sfx.impact(.6, db=-15))
-    for n in ("fuel", "brake", "park", "end"):
+    for n in ("fuel", "rev", "park", "end"):
         put(S[n] - .15, sfx.whoosh(.34, True, -18)); put(S[n] + .02, ding(-15, 1245 if n != "end" else 988))
-    put(g("a2", "oil"), sfx.pop(-16)); t0 = g("a2", "it"); d = S["fuel"] - t0 - .05; x = sfx.tt(d); put(t0, sfx.norm(sfx.band(sfx.noise(d), 1400, 6500) * (.55 + .45 * np.sign(np.sin(2 * np.pi * 15 * x))) * np.interp(x, [0, d * .6, d], [0, 1, .8]), -23))
+    put(g("a2", "oil"), sfx.pop(-16)); t0 = g("a2", "it"); d = E["rev"] - t0 - .05; x = sfx.tt(d); put(t0, sfx.norm(sfx.band(sfx.noise(d), 1400, 6500) * (.55 + .45 * np.sign(np.sin(2 * np.pi * 15 * x))) * np.interp(x, [0, d * .6, d], [0, 1, .8]), -23))
     for i in range(3):
         put(S["fuel"] + .35 + .33 * i, sfx.beep(784, .10, -20))
-    put(g("b2", "pump"), sfx.pop(-15)); d = S["brake"] - P["b2"] - .2; x = sfx.tt(d); f = np.interp(x + P["b2"], [P["b2"], g("b2", "low"), g("b2", "burn"), S["brake"] - .3], [330, 350, 690, 110]); put(P["b2"], sfx.norm(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .3 * np.interp(x, [0, .3, d - .1, d], [0, 1, 1, 0]) + np.sin(2 * np.pi * np.cumsum(f) / SR), -25)); put(g("b2", "burn"), hiss(1.0, -20)); put(g("b2", "burn") + .05, sfx.thump(.3, -11)); put(g("b2", "low"), sfx.beep(196, .2, -18))
-    put(S["brake"] + .2, sfx.screech(1.2, -21)); put(P["c2"] + .1, hiss(g("c2", "use") - P["c2"], -21, 1500, 9000)); put(g("c2", "hot"), sfx.pop(-14)); put(g("c2", "stop"), sfx.beep(165, .28, -17)); put(g("c2", "use"), sfx.tap(-13)); put(g("c2", "use") + .1, ding(-18, 1568))
+    put(g("b2", "pump"), sfx.pop(-15)); d = E["fuel"] - P["b2"] - .2; x = sfx.tt(d); f = np.interp(x + P["b2"], [P["b2"], g("b2", "low"), g("b2", "burn"), E["fuel"] - .3], [330, 350, 690, 110]); put(P["b2"], sfx.norm(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .3 * np.interp(x, [0, .3, d - .1, d], [0, 1, 1, 0]) + np.sin(2 * np.pi * np.cumsum(f) / SR), -25)); put(g("b2", "burn"), hiss(1.0, -20)); put(g("b2", "burn") + .05, sfx.thump(.3, -11)); put(g("b2", "low"), sfx.beep(196, .2, -18))
+    put(S["brake"], sfx.screech(1.4, -19)); put(S["brake"], hiss(P["c2"], -23, 1500, 9000)); put(P["c2"] + .1, hiss(g("c2", "use") - P["c2"], -21, 1500, 9000)); put(g("c2", "hot"), sfx.pop(-14)); put(g("c2", "stop"), sfx.beep(165, .28, -17)); put(g("c2", "use"), sfx.tap(-13)); put(g("c2", "use") + .1, ding(-18, 1568))
     t = S["park"] + .5
     while t < P["d3"]:                                                                                       # the metal that holds everything
         k = D.sm(t, g("d2", "holding"), g("d2", "car")); put(t, sfx.norm(sfx.sweep(300 + 80 * k, 170, .32) * sfx.decay(.32, .12) + .6 * sfx.band(sfx.noise(.32), 500, 1800) * sfx.decay(.32, .08), -25 + 7 * k)); t += .55 - .2 * k

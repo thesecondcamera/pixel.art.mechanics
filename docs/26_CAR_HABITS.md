@@ -1,7 +1,8 @@
 # 4 things your car hates
 
 28.7 s, 30 fps, published only as a trial reel. One car, four roads, one bad habit per road; the glass car shows the damage. The last
-words ("So tell them:") run into the first ones ("Stop revving a cold engine"), with the same camera: the video loops.
+words ("So tell them:") run into the first ones ("Riding the brakes downhill?"): the video loops. Order: brakes, fuel, engine, park; the brakes open
+because the red-hot disc is the clearest first frame.
 
 | Habit | Road | What the glass shows |
 | --- | --- | --- |

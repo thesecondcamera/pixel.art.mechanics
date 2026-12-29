@@ -20,9 +20,9 @@ from pkc_trailer import dash_lights as L  # noqa: E402
 from pkc_trailer.dash_lights import AMBER, DIM, GREEN, RED, chip, label  # noqa: E402
 from pkc_trailer.overlays import CREAM, CYAN, INK, NAVY, WHITE, ease_out, panel, paste, text_img  # noqa: E402
 
-L.FR = os.path.join(ROOT, os.environ.get("PKC_FRAMES", "renders/car_habits/frames")); L.PAL = os.path.join(L.FR, "palettes.json"); FR = L.FR
+L.FR = os.path.join(ROOT, os.environ.get("PKC_FRAMES", "renders/car_habits/frames")); L.PAL = L.FR.rstrip("/") + "_palettes.json"; FR = L.FR
 W, H, FPS, S, P, WORD, DUR = D.W, D.H, D.FPS, D.S, D.P, D.WORD, D.DUR
-ORDER = ["rev", "fuel", "brake", "park"]; COLOR = {"rev": RED, "fuel": AMBER, "brake": RED, "park": CYAN}
+ORDER = ["brake", "fuel", "rev", "park"]; COLOR = {"rev": RED, "fuel": AMBER, "brake": RED, "park": CYAN}
 TITLES = {"rev": ("COLD", "ENGINE", RED), "fuel": ("EMPTY", "TANK", AMBER), "brake": ("HOT", "BRAKES", RED), "park": ("JUST", "IN PARK", CYAN)}
 
 
@@ -82,13 +82,13 @@ def gauge(im, y, name, k, c, txt):
 
 def overlay(rgb, t, meta):
     im = Image.fromarray(rgb).convert("RGBA"); n = meta["shot"]; at = meta["at"]; u = t - S[n]; g = lambda *k: WORD[k]; blink = (t * 3) % 1 < .55
-    top = np.asarray(im).copy(); f = np.clip((150 - np.arange(H)) / 150, 0, 1)[:, None] * .45; top[..., :3] = (top[..., :3] * (1 - f[..., None])).astype(np.uint8); im = Image.fromarray(top, "RGBA"); head = t < P["a2"] - .15
+    top = np.asarray(im).copy(); f = np.clip((150 - np.arange(H)) / 150, 0, 1)[:, None] * .45; top[..., :3] = (top[..., :3] * (1 - f[..., None])).astype(np.uint8); im = Image.fromarray(top, "RGBA"); head = t < P["c2"] - .15
     if head:                                                                                                 # what the video is about, from frame 1
         paste(im, text_img("4 THINGS", (255, 217, 59), 4), 180, 124, "mm"); paste(im, text_img("YOUR CAR HATES", WHITE, 3), 180, 170, "mm")
     elif n in TITLES:
-        L.title(im, *TITLES[n], u); L.cluster(im, 180, 164, n, COLOR[n], True, 1 + .22 * (1 - ease_out((u if n != "rev" else t - P["a2"] + .15) / .15))); paste(im, text_img(f"{ORDER.index(n) + 1}/4", WHITE, 3), 288, 164, "mm")
+        L.title(im, *TITLES[n], u); L.cluster(im, 180, 164, n, COLOR[n], True, 1 + .22 * (1 - ease_out((u if n != "brake" else t - P["c2"] + .15) / .15))); paste(im, text_img(f"{ORDER.index(n) + 1}/4", WHITE, 3), 288, 164, "mm")
     if n == "rev":
-        th = D.throttle(t); k = .2 + .8 * th
+        th = D.throttle(u); k = .2 + .8 * th
         if t < g("a2", "oil") - .05:
             gauge(im, 456, "RPM", k, RED if k > .55 else AMBER, f"{int(1 + 7.4 * th)}000")
         label(im, at["pan"], (126, 474), "COLD OIL", (80, 160, 255), (t - g("a2", "oil")) if t < g("a2", "it") else -1); label(im, at["pistons"], (180, 474), "METAL ON METAL", RED, t - g("a2", "it"))

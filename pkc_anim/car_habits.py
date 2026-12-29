@@ -22,7 +22,7 @@ S, DUR = CLOCK["shots"], CLOCK["duration"]; P = {p["id"]: p["t"] for p in CLOCK[
 NAMES = list(S); END = {n: (S[NAMES[i + 1]] if i + 1 < len(NAMES) else DUR) for i, n in enumerate(NAMES)}
 WORD = {(p["id"], w[0].lower().strip(".,?:")): w[1] for p in reversed(CLOCK["phrases"]) for w in reversed(p["words"])}
 ENV = {"rev": "snow", "fuel": "desert", "brake": "coast", "park": "city", "end": "snow"}
-START = (1.95, 3.35, 1.42, 0, .90, .60)                                     # first and last camera: the video loops
+START = (1.62, 2.35, 1.20, -.04, .93, .60)                                     # the engine shot starts and the video ends here
 VROOM = .62                                                                  # seconds between two stabs of the throttle
 
 
@@ -39,13 +39,13 @@ def plan(t):
     n = [k for k in NAMES if t >= S[k] - 1e-6][-1]; T = S[n]; u = t - T; e = END[n]
     p = dict(xray=.96, lamps=1.0); inner = {}; fx = []; tilt = 0.0; ex = dict(fuel=.75, pump=0.0, disc=0.0, pawl=0.0, tank=0.0); d = 0.0; rev = t * 26
     if n in ("rev", "end"):
-        q = t if n == "rev" else t - DUR; th = throttle(q % (VROOM * 100)); rev = revs(q % (VROOM * 100)) if n == "rev" else revs(u); hot = sm(t, P["a2"] + .6, WORD["a2", "metal"]) if n == "rev" else 1 - sm(t, P["e2"], DUR)
-        p.update(shake=.045 * (.3 + th), bob=.014 * th, roll=.026 * th, look=0, wheel_ghost=("fr", .93))
-        inner = {"oil": ("#3E7BFF", .9), "crank": (mix("#B8C8DC", "#FF7A2A", hot), .4 + .8 * hot), **{f"piston{i}": (mix("#F2F6FF", "#FF4A1E", max(hot, .85 * th)), .5 + 1.1 * hot + .6 * th) for i in range(4)}}
+        q = u if n == "rev" else t - DUR; th = throttle(q % (VROOM * 100)); rev = revs(q % (VROOM * 100)) if n == "rev" else revs(u); hot = sm(t, P["a2"] + .6, WORD["a2", "metal"]) if n == "rev" else 1 - sm(t, P["e2"], DUR)
+        p.update(shake=.045 * (.3 + th), bob=.014 * th, roll=.026 * th, look=0, wheel_ghost=("fr", .93), lamps=.22)
+        inner = {"oil": ("#2E6BFF", 1.2, 0.0), "crank": (mix("#FFB070", "#FF3A10", hot), .8 + 1.0 * hot, 0.0), "radiator": ("#4FA8FF", .1, .93), "alternator": ("#FFB02E", .2, .85), "battery": ("#4A7CFF", .2, .85), **{f"piston{i}": (mix("#FF9A4A", "#FF1E08", max(hot, .85 * th)), 1.0 + 1.6 * max(hot, th), 0.0) for i in range(4)}}
         fx = [("smoke", (.44, -2.1, .33), .5 + .5 * th, 0), ("sparks", (0, .92, .84), .7 * th ** .6, 0)]
         if n == "rev":
             fx.append(("sparks", (0, .92, .60), .9 * hot * th ** .5, 0))
-            cam = keys(t, [(0, START), (P["a2"], (1.95, 2.95, 1.26, 0, .90, .56)), (P["a2"] + .8, (2.0, 2.05, .95, .02, .93, .52)), (e, (1.85, 1.70, .88, .02, .93, .52))])
+            cam = keys(t, [(T, START), (P["a2"], (1.72, 2.15, 1.10, 0, .92, .57)), (P["a2"] + .8, (1.78, 1.75, .92, .02, .93, .54)), (e, (1.55, 1.50, .84, .02, .93, .55))])
         else:
             b = 1 - sm(t, P["e2"] - .1, DUR - .1); p.update(look=.5 * math.sin(t * 6) * b, bob=.02 * abs(math.sin(t * 13)) * b + .010 * th); ex.update(fuel=.06, tank=b, pump=b, disc=b)
             fx += [("smoke", (.1, .9, .95), .9 * b, 0), ("flame", (.44, -2.1, .33), max(math.sin(t * 21), 0) ** 3 * b, 0), ("sparks", (0, .32, .55), .8 * b, 0)]
@@ -55,10 +55,10 @@ def plan(t):
         inner = {"belt": ("#33405C", .2)}; fx = [("smoke", (.05, -.90, .55), .7 * hot, sp), ("sparks", (.05, -.90, .50), .8 * hot, 0)]
         cam = keys(t, [(T, (-3.3, -4.6, 1.9, -.05, -.2, .75)), (P["b2"] - .1, (-3.0, -3.2, 1.5, 0, -.6, .60)), (P["b2"] + .9, (-2.05, -1.75, .95, .02, -.88, .45)), (e, (-1.75, -1.45, .82, .04, -.88, .45))])
     elif n == "brake":
-        low = sm(t, WORD["c2", "use"], WORD["c2", "use"] + .5); d, sp = travel(t, T, [(T, 17), (WORD["c2", "stop"], 24), (WORD["c2", "use"], 27), (e, 13)]); hot = sm(t, T, WORD["c2", "hot"] + .2) * (1 - .55 * low); ex["disc"] = hot; tilt = .16
-        p.update(brake=1.0 - low, pitch=-.02, xray=.75, wheel_ghost=("fl", .93 * sm(t, T, T + .35)))
+        low = sm(t, WORD["c2", "use"], WORD["c2", "use"] + .5); d, sp = travel(t, T, [(T, 17), (WORD["c2", "stop"], 24), (WORD["c2", "use"], 27), (e, 13)]); hot = (.72 + .28 * sm(t, T, WORD["c2", "hot"] + .2)) * (1 - .60 * low); ex["disc"] = hot; tilt = .16
+        p.update(brake=1.0 - low, pitch=-.02, xray=.75, wheel_ghost=("fl", .93))
         inner = {}; fx = [("smoke", (-.80, 1.22, .50), hot, sp), ("sparks", (-.83, 1.10, .30), .8 * hot, sp)]
-        cam = keys(t, [(T, (-4.6, 3.0, 1.35, -.1, .5, .62)), (P["c2"] - .1, (-3.9, 2.7, 1.1, -.4, .9, .52)), (P["c2"] + .7, (-2.45, 2.15, .68, -.72, 1.18, .37)), (WORD["c2", "use"], (-2.30, 1.95, .62, -.72, 1.18, .37)), (WORD["c2", "use"] + .6, (-4.7, 2.6, 1.3, -.1, .35, .6)), (e, (-4.9, 2.2, 1.3, -.1, .35, .6))])
+        cam = keys(t, [(T, (-3.15, 2.75, .92, -.60, .98, .44)), (P["c2"] - .1, (-3.0, 2.6, .86, -.62, 1.02, .43)), (P["c2"] + .7, (-2.45, 2.15, .68, -.72, 1.18, .37)), (WORD["c2", "use"], (-2.30, 1.95, .62, -.72, 1.18, .37)), (WORD["c2", "use"] + .6, (-4.7, 2.6, 1.3, -.1, .35, .6)), (e, (-4.9, 2.2, 1.3, -.1, .35, .6))])
     else:
         slip = sm(t, WORD["d2", "holding"], WORD["d2", "car"]); safe = sm(t, P["d3"], P["d3"] + .35); w = (1 - safe) * (.3 + .7 * slip); d = -.022 * w * (1 + math.sin(t * 19)); ex.update(pawl=1, strain=w, safe=safe); tilt = -.20; rev = 0
         p.update(brake=safe, shake=0, look=.25 * math.sin(t * 5) * w, pitch=.012 * w * math.sin(t * 19)); inner = {"block": ("#7FA0C8", .3)}
@@ -97,14 +97,17 @@ class Habits(Stage):
         from mathutils import Matrix, Vector
         pl = plan(t); ps = dict(pl["pose"]); d = ps["dist"]; x = pl["ex"]; ps["bob"] = ps.get("bob", 0) + (.006 * math.sin(d * .9) if abs(d) > 1 else 0); self.car.pose(**ps); self.road.move(d, t); n = pl["shot"]
         for k, v in self.G.INNER.items():
-            self.car.set_inner(k, *pl["inner"].get(k, (v, .3, .0 if n in ("rev", "end") and k in ("block", "head") else .72)))
+            self.car.set_inner(k, *pl["inner"].get(k, (v, .3, .55 if n in ("rev", "end") and k in ("block", "head") else .72)))
         for i in range(4):
             self.car.set_inner(f"piston{i}", *pl["inner"].get(f"piston{i}", (self.G.INNER["piston"], .3, .6)))
         for k in ("tank", "disc", "pawl"):
             for o in self.X[k]:
                 o.hide_render = x[k] <= .01
         self.fuel.scale = (1, 1, max(.31 * x["fuel"], .004)); self.tint(self.amb, mix("#FFB52E", "#FF3A2A", sm(-x["fuel"], -.2, -.06)), .9); self.tint(self.pump, mix("#7FE8FF", "#FF2A1A", x["pump"]), .6 + 1.2 * x["pump"], 0)
-        self.tint(self.disc, mix("#C9D3E0", "#FF3A12", x["disc"]), .2 + 2.0 * x["disc"]); st = x.get("strain", 0); self.pg.rotation_euler = (math.radians(18) + .05 * st * math.sin(t * 19), 0, 0); self.pw.rotation_euler = (.05 * st * math.sin(t * 19 + .4), 0, 0); self.tint(self.finger, mix(mix("#FFD23A", "#FF2A1A", st), "#34E082", x.get("safe", 0)), 1.0 + .6 * st, 0); self.tint(self.gear, mix("#8FC8FF", "#8FC8FF", 0), .5, 0)
+        self.tint(self.disc, mix("#C9D3E0", "#FF3208", sm(x["disc"], .2, .66)), .2 + 2.0 * x["disc"]); st = x.get("strain", 0); self.pg.rotation_euler = (math.radians(18) + .05 * st * math.sin(t * 19), 0, 0); self.pw.rotation_euler = (.05 * st * math.sin(t * 19 + .4), 0, 0); self.tint(self.finger, mix(mix("#FFD23A", "#FF2A1A", st), "#34E082", x.get("safe", 0)), 1.0 + .6 * st, 0); self.tint(self.gear, mix("#8FC8FF", "#8FC8FF", 0), .5, 0)
+        rim = .55 if n in ("rev", "end") else .9
+        for m in self.car.shell.values():                                                                   # thinner glass where the engine is the show
+            next(q for q in m.node_tree.nodes if q.type == "EMISSION").inputs[1].default_value = rim
         self.particles(pl); c = pl["cam"]; jit = np.array([math.sin(t * 5.1), math.sin(t * 4.3 + 1), math.sin(t * 6.2 + 2)]) * (.008 if 0 < t < DUR - .3 else 0); pos = Vector(c[:3] + jit); tgt = Vector(c[3:]); m = (tgt - pos).to_track_quat("-Z", "Y").to_matrix(); self.cam.location = pos; self.cam.rotation_euler = (m @ Matrix.Rotation(pl["tilt"], 3, "Z")).to_euler(); f = (tgt - pos).normalized(); side = f.cross(Vector((0, 0, 1)))
         for o, q in zip(self.key, (pos + side * 1.6 + Vector((0, 0, 1.4)), tgt + f * 3.0 - side * 1.8 + Vector((0, 0, 2.4)))):
             o.location = q; o.rotation_euler = (tgt - q).to_track_quat("-Z", "Y").to_euler()
