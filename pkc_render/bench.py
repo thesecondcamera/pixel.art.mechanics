@@ -295,6 +295,48 @@ class Corner:
         self.axle.rotation_euler = (0, roll / 1.235, math.pi); self.turn.rotation_euler = (0, 0, steer)
 
 
+class Exhaust:
+    """Four header pipes from the cylinder head into a collector, and a bolted joint whose upper half can slide."""
+    HEAD = (0, -.6, 1.9)                                                          # the pipes grow from the collector up
+
+    def __init__(self):
+        S = material("esteel", "#D3D7DE", 1, .24, .05, .06, 5, wear="#F2F4F7"); A = material("ehead", "#A9B1BC", .9, .50, .10, .9, 9, wear="#D5DAE1"); Z = material("ebolt", "#6E7682", 1, .30, .08, .05, 9, wear="#DDE2E8"); D = material("edark", "#3A3F48", 1, .38, .1, .1, 8, wear="#9AA2AE"); O = material("eorange", "#E8741C", 1, .30, .06, .2, 7, wear="#FFD9A0"); Y = material("epaint", "#FFC928", 0, .45, .1, .1, 9)
+        T = material("epipe", "#C9B08A", 1, .24, .07, .10, 5); n, l = T.node_tree.nodes, T.node_tree.links; b = n["Principled BSDF"]; tc = n.new("ShaderNodeTexCoord"); sep = n.new("ShaderNodeSeparateXYZ"); l.new(tc.outputs["Object"], sep.inputs[0])
+        nz = n.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 2.2; l.new(tc.outputs["Object"], nz.inputs["Vector"]); ad = n.new("ShaderNodeMath"); ad.operation = "MULTIPLY_ADD"; l.new(nz.outputs[0], ad.inputs[0]); ad.inputs[1].default_value = .7; l.new(sep.outputs[2], ad.inputs[2])
+        mr = n.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 1.7; mr.inputs["From Max"].default_value = 3.7; l.new(ad.outputs[0], mr.inputs[0]); cr = n.new("ShaderNodeValToRGB"); e = cr.color_ramp.elements; e[0].position, e[1].position = 0, 1; e[0].color, e[1].color = (*rgb("#C8CDD4"), 1), (*rgb("#C98A3A"), 1)      # colours that heat leaves on steel
+        for x, c in ((.25, "#4C86C6"), (.45, "#6B4FA8"), (.65, "#B0568A")):
+            q = e.new(x); q.color = (*rgb(c), 1)
+        l.new(mr.outputs[0], cr.inputs[0]); l.new(cr.outputs[0], b.inputs["Base Color"]); b.inputs["Emission Color"].default_value = (*rgb("#FF2A00"), 1); gl = n.new("ShaderNodeMath"); gl.operation = "MULTIPLY"; gl.inputs[1].default_value = 0; l.new(mr.outputs[0], gl.inputs[0]); l.new(gl.outputs[0], b.inputs["Emission Strength"]); self.glow = gl.inputs[1]
+        E = lambda nm, loc: (lambda o: (bpy.context.collection.objects.link(o), setattr(o, "location", loc), o)[2])(bpy.data.objects.new(nm, None)); self.hot = E("hot", self.HEAD); self.top = E("top", (0, 0, 0)); up = (math.pi / 2, 0, 0)
+
+        def put(o, par, off=(0, 0, 0)):
+            o.parent = par; o.location = tuple(a - c for a, c in zip(o.location, off)); return o
+        plate("ehead", [fillet([(-2.5, 2.35), (2.5, 2.35), (2.5, 4.1), (-2.5, 4.1)], .16, 6)], .9, A, .05, (0, 1.65, 0)); plate("ecover", [fillet([(-2.3, 4.1), (2.3, 4.1), (2.2, 4.75), (-2.2, 4.75)], .2, 6)], .7, material("ered", "#C4261C", .1, .30, .05, 0, 4, coat=.6), .08, (0, 1.65, 0))
+        for i in range(7):
+            plate("efin", [[(-2.45, 2.47 + i * .235), (2.45, 2.47 + i * .235), (2.45, 2.53 + i * .235), (-2.45, 2.53 + i * .235)]], .10, A, .02, (0, 1.17, 0))
+        for i, x in enumerate((-1.65, -.55, .55, 1.65)):
+            plate("eport", [fillet([(x - .46, 3.1), (x, 2.72), (x + .46, 3.1), (x, 3.48)], .16, 6)], .16, S, .025, (0, 1.05, 0))
+            for d in (-.33, .33):
+                plate("eb", [circle(.095, 6, x + d, 3.1)], .16, Z, .014, (0, .93, 0)); plate("est", [circle(.05, 20, x + d, 3.1)], .30, S, .01, (0, .90, 0))
+            f = abs(x) < 1; q = ((x, 1.05, 3.1), (x, -1.25, 3.55), (math.copysign(.17, x), -.6 + (.17 if f else -.17), 3.05 if f else 2.85), (math.copysign(.17, x), -.6 + (.17 if f else -.17), 2.12))
+            pts = [tuple(sum(w * c[k] for w, c in zip(((1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3), q)) for k in range(3)) for u in (j / 40 for j in range(41))] + [(*q[3][:2], 1.9), (*q[3][:2], 1.74)]; put(tube("epipe", pts, .235, T), self.hot, self.HEAD)
+        c = lathe("ecol", [(.56, 2.04), (.62, 2.04), (.63, 2.00), (.62, 1.76), (.37, 1.52), (.34, 1.34)], S); c.rotation_euler = up; c.location = (0, -.6, 0); put(c, self.top); w = lathe("eweld", [(.33, 1.36), (.41, 1.37), (.40, 1.42), (.34, 1.44)], D, n=72); w.rotation_euler = up; w.location = (0, -.6, 0); put(w, self.top)
+        oval = lambda k=1: fillet([(-1.02 * k, .0), (-.42, .60 * k), (.42, .60 * k), (1.02 * k, .0), (.42, -.60 * k), (-.42, -.60 * k)], .24, 8)
+
+        def flat(nm, out, z, h, m, par=None, bev=.022):
+            o = plate(nm, out, h, m, bev, (0, 0, 0)); o.rotation_euler = up; o.location = (0, -.6, z); return put(o, par) if par else o
+        flat("ef1", [oval()], 1.30, .13, O, self.top); flat("egask", [oval(.985)], 1.222, .03, D); flat("ef2", [oval()], 1.14, .13, S)
+        for x in (-.72, .72):
+            flat("ebh", [circle(.15, 6, x, 0)], 1.435, .14, Z); flat("ewash", [circle(.20, 48, x, 0)], 1.372, .025, S, None, .006); flat("ebn", [circle(.15, 6, x, 0)], 1.00, .14, Z); flat("ebt", [circle(.075, 24, x, 0)], 1.25, .72, S)
+        for z, par in ((1.30, self.top), (1.14, None)):
+            o = box("emark", (.12, -1.196, z), (.085, .012, .125), Y, .004); (put(o, par) if par else None)
+        c = lathe("edown", [(.32, 0), (.34, 0), (.34, 1.08), (.32, 1.08)], S); c.rotation_euler = up; c.location = (0, -.6, 0); c = lathe("ebase", [(.33, .02), (.66, .02), (.68, .05), (.68, .14), (.66, .17), (.38, .17), (.35, .22)], D); c.rotation_euler = up; c.location = (0, -.6, 0)
+
+    def pose(self, heat=0.0, grow=0.0, slide=0.0):
+        """heat: glow 0 to 1; grow: 1 = the pipes at their longest; slide: sideways shift of the upper half of the joint."""
+        self.glow.default_value = heat * 1.25; self.hot.scale = (1 + .05 * grow, 1 + .07 * grow, 1 + .03 * grow); self.top.location = (slide, 0, 0); self.hot.location = (slide, *self.HEAD[1:])
+
+
 def workshop():
     """Mat with a printed grid, lamps and tools far out of focus."""
     m = material("mat", "#0E1B33", 0, .62, .10, .35, 14); n, l = m.node_tree.nodes, m.node_tree.links; tc = n.new("ShaderNodeTexCoord"); br = n.new("ShaderNodeTexBrick"); br.offset = 0; br.inputs["Scale"].default_value = 1; br.inputs["Mortar Size"].default_value = .012; br.inputs["Mortar Smooth"].default_value = .1; br.inputs["Brick Width"].default_value = .8; br.inputs["Row Height"].default_value = .8
