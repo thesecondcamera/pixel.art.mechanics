@@ -195,7 +195,7 @@ def _line(name, u):
 
 def line_plan():
     """The camera on the line. Nobody breathes."""
-    f, ta, u = shot_frames("h_line"); m = len(u); B = Kitbag(m); karts, t, s = _line("h_line", u); B.O["finish"] = on_track(np.full(m, FIN), 0.0, 0.0).put(); karts[TY] = drive(u, TY, s - 12.0, .3 * np.sin(u)); karts.update(field(u, s, [41, 31, 27, 44], 19.0, 2.2)); B.eyes(M1, gaze=(0, 0), lid=.22, scowl=1.0); B.eyes(H1, gaze=(0, 0), lid=.22, scowl=1.0); x = u_of(u, 0, t); e = ease(x); return make("h_line", f, ta, karts, look(tp_arr(FIN + 4.6 - 1.2 * e, 3.0 + .6 * e, .55 + .1 * e), blend(tp_arr(s - 1.6, 0, .72), tp_arr(np.full(m, FIN - .6), 0, .65), .55 * e), 19.0 + 9 * e), (), preset=sunset(S0, 160, 7.0), bank=.06 - .06 * e, **B.props(), fill_light=np.full(m, .45), warm=.6)
+    f, ta, u = shot_frames("h_line"); m = len(u); B = Kitbag(m); karts, t, s = _line("h_line", u); B.O["finish"] = on_track(np.full(m, FIN), 0.0, 0.0).put(); karts[TY] = drive(u, TY, s - 12.0, .3 * np.sin(u)); karts.update(field(u, s, [41, 31, 27, 44], 19.0, 2.2)); B.eyes(M1, gaze=(0, 0), lid=.22, scowl=1.0); B.eyes(H1, gaze=(0, 0), lid=.22, scowl=1.0); x = u_of(u, 0, t); e = ease(x); return make("h_line", f, ta, karts, look(tp_arr(FIN + 4.6 - 1.2 * e, 3.0 + .6 * e, .55 + .1 * e), blend(tp_arr(s - 1.6, 0, .72), tp_arr(np.full(m, FIN - .6), 0, .65), .55 * e), 48.0 - 20 * e), (), preset=sunset(S0, 160, 7.0), bank=.06 - .06 * e, **B.props(), fill_light=np.full(m, .45), warm=.6)
 
 
 def photo_plan():

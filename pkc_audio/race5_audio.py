@@ -82,7 +82,10 @@ def build_sfx(cfg):
     for k in range(24):
         put(e + .014 * k, sfx.key(-16))
     put(ev["cta"] + .10, bell(1319, .9, -12)); put(ev["cta"] + .22, bell(1760, 1.0, -12))
-    x = np.tanh(track[:sfx.n_(dur)] * 1.1) / 1.1; x = x / max(1.0, np.max(np.abs(x)) / .89); k = sfx.n_(.06); x[-k:] *= np.linspace(1, 0, k); sf.write(os.path.join(OUT, "sfx.wav"), np.stack([x, x], 1).astype(np.float32), SR)
+    x = np.tanh(track[:sfx.n_(dur)] * 1.1) / 1.1
+    for ln in cfg["voice"]["lines"]:                                # a step back while somebody speaks: the names come first
+        i, j = sfx.n_(max(ln["t"] - .04, 0)), min(sfx.n_(ln["t1"] + .04), len(x)); k = sfx.n_(.04); w = np.full(j - i, .58); w[:k] = np.linspace(1, .58, k); w[-k:] = np.linspace(.58, 1, k); x[i:j] *= w
+    x = x / max(1.0, np.max(np.abs(x)) / .89); k = sfx.n_(.06); x[-k:] *= np.linspace(1, 0, k); sf.write(os.path.join(OUT, "sfx.wav"), np.stack([x, x], 1).astype(np.float32), SR)
 
 
 def one(cfg, ev, L, S, t0, t1, put, bed, away, boost):
