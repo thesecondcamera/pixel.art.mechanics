@@ -15,6 +15,7 @@ LOOK = {                             # sky: (elevation 0..1 of the ramp, colour)
     "desert": dict(sky=[(0, "#FFC45A"), (.08, "#FF7A3C"), (.28, "#C23A6E"), (.6, "#4A2470"), (1, "#22164E")], k=1.0, fog=("#E8693F", 190, .80), sun=("#FFB070", 3.2, (20, 245)), amb=1.0),
     "snow":   dict(sky=[(0, "#5FD0C8"), (.12, "#2E7FB8"), (.4, "#17337C"), (1, "#081238")], k=.8, fog=("#3C86B4", 110, .85), sun=("#A8C8FF", 2.2, (42, 160)), amb=1.0),
     "tunnel": dict(sky=[(0, "#1A1024"), (1, "#0A0814")], k=.6, fog=("#6A3012", 70, .85), sun=("#FFB060", 0.0, (60, 180)), amb=.6),
+    "circuit": dict(sky=[(0, "#2E6FA8"), (.10, "#2A3F92"), (.35, "#1C1F62"), (1, "#0A0B2C")], k=.8, fog=("#26407C", 130, .85), sun=("#9FB8FF", 1.5, (48, 205)), amb=1.0),
     "coast":  dict(sky=[(0, "#FFE08A"), (.08, "#FF9F7A"), (.25, "#F06AA0"), (.55, "#7A5AD0"), (1, "#3A3FA8")], k=1.05, fog=("#FF9A84", 200, .75), sun=("#FFD9A0", 3.0, (24, 120)), amb=1.0),
 }
 
@@ -42,7 +43,7 @@ class Road:
         t = Mesh(); h = L / 2; t.quad((-5.9, -h, 0), (2.3, -h, 0), (2.3, h, 0), (-5.9, h, 0), asphalt)
         for x in (-5.55, 1.75):
             t.box((x, 0, .004), (.13, L, .008), white)
-        for i in range(8):
+        for i in range(8 if env != "circuit" else 0):
             t.box((-1.90, -h + 6 * i + 1.5, .005), (.14, 2.6, .01), yellow)
         for _ in range(14):
             t.box((self.rng.uniform(-5, 1.4), self.rng.uniform(-22, 22), .002), (self.rng.uniform(.3, 1.4), self.rng.uniform(.5, 2.6), .004), dark)
@@ -94,6 +95,29 @@ class Road:
         for i, y in enumerate((-12, 12)):
             for x in xs:
                 s = -1 if x > 0 else 1; t.tube((x, y, 0), (x, y, 5.2), .06, pole, n=6).box((x + s * .6, y, 5.2), (1.3, .08, .08), pole).box((x + s * 1.1, y, 5.12), (.6, .22, .07), lamp)
+
+    def _circuit(self, t):
+        """A race track at night: kerbs, tyre walls, a grandstand, floodlights."""
+        M, r = self.M, self.rng; self._ground(t, M("grass", "#1F5A4A", .95)); red, wh = M("kred", "#E8333A", .5, .25), M("kwhite", "#F4F1E4", .5, .25)
+        for i in range(24):
+            for x in (2.02, -5.80):
+                t.box((x, -L / 2 + 2 * i + 1, .02), (.46, 2.0, .06), red if i % 2 else wh)
+        wall = M("wall", "#33407E", .8); band = [M(f"band{i}", c, .6, .9) for i, c in enumerate(("#17E6F0", "#FF4FA0", "#FFC21A"))]; ty = M("tyres", "#171A2C", .9)
+        for x in (4.2, -7.9):
+            s = 1 if x > 0 else -1; t.box((x, 0, .45), (.25, L, .9), wall)
+            for i in range(6):
+                t.box((x - s * .14, -L / 2 + 8 * i + 4, .55), (.03, 5.6, .42), band[i % 3])
+            for i in range(40):
+                t.tube((x - s * .42, -L / 2 + 1.2 * i + .6, 0), (x - s * .42, -L / 2 + 1.2 * i + .6, .5), .26, red if i % 5 == 0 else ty, n=8)
+        crowd = [M(f"crowd{i}", c, .8, .7) for i, c in enumerate(("#FF6FB5", "#FFD36B", "#5FE9FF", "#F4F1E4", "#8A6BFF"))]; st = M("stand", "#232A5E", .9); roof = M("roof", "#E9EEF7", .5, .6)
+        for s, x0 in ((-1, -10.0), (1, 6.4)):
+            for k in range(6):
+                t.box((x0 + s * k * 1.0, 0, .7 + .45 * k), (1.0, L - 8, 1.0), st)
+                for j in range(46):
+                    if r.random() < .7:
+                        t.box((x0 + s * k * 1.0, -L / 2 + 4.6 + .86 * j, 1.45 + .45 * k), (.34, .42, .55), r.choice(crowd))
+            t.box((x0 + s * 3.4, 0, 6.6), (6.4, L - 8, .22), st).box((x0 + s * .2, 0, 6.6), (.14, L - 8, .3), roof)
+        self._lamps(t, "#DFF4FF", (3.6, -7.2))
 
     def _desert(self, t):
         M, r = self.M, self.rng; sand = M("sand", "#D9824A", .95); self._ground(t, sand); rock = [M("rock0", "#A8483C", .95), M("rock1", "#C75F40", .95)]; cactus = M("cactus", "#2F8F5B", .8)

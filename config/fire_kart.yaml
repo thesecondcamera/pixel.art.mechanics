@@ -1,0 +1,23 @@
+# Reel "Why does a kart spit fire?": the flame on frame 1, time stops, the engine opens, the fuel is followed to the tailpipe,
+# and the last line runs into the first one, so the video loops.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_fire_kart
+  profile: |-
+    AUDIO PROFILE: A friendly race mechanic who explains engines on Instagram, a man with a warm, slightly gravelly voice.
+    THE SCENE: He crouches next to a kart at night with ONE viewer and shows them a secret inside the engine.
+    DIRECTOR'S NOTES:
+    - Direct, vivid, like a friend who knows. Brisk pace, no announcer drama, never read-aloud.
+    - Every word perfectly clear. No music, no effects. Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: a1, group: A, text: "this kart spits fire when you take your foot OFF the gas.", note: "Straight in, mid-sentence, a surprising fact. Strong stress on off."}
+    - {id: a2, group: A, text: "Freeze. Let's open the engine.", note: "Freeze is a sharp command, then a curious, quick invitation."}
+    - {id: b1, group: A, text: "Flat out, air and fuel go in, the spark lights them, and the bang pushes the piston.", note: "Quick, rhythmic, explaining step by step."}
+    - {id: b2, group: A, text: "Now you lift. Almost no air gets in, but some fuel still does.", note: "Now you lift is a turning point; stress on fuel."}
+    - {id: c1, group: B, text: "The spark fires, and nothing. Not enough air to burn.", note: "A tiny pause before nothing; nothing is flat and deadpan."}
+    - {id: c2, group: B, text: "So the fuel leaves unburned, down a scorching hot pipe.", note: "Lower, building suspense."}
+    - {id: d1, group: B, text: "Then it meets fresh air. Boom.", note: "Suspense, then a satisfied boom."}
+    - {id: e1, group: C, text: "That's not power. That's wasted fuel, showing off.", note: "Dry humour, a smirk on showing off."}
+    - {id: e2, group: C, text: "Send this to the friend who does exactly the same.", note: "Teasing, smiling."}
+    - {id: f1, group: C, text: "And that is why", note: "The start of a sentence that is about to continue: rising, unfinished, no full stop."}
