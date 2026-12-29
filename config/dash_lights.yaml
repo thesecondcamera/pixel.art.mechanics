@@ -1,0 +1,30 @@
+# Reel "5 dashboard lights": one car, five roads, one warning light per road, and the car turns to glass to show the part that is failing.
+# Structure learned from a road-rules reel (docs/24): the first rule starts on the first frame, the title at the top changes with the rule.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_dash_lights
+  profile: |-
+    AUDIO PROFILE: A friendly mechanic who explains cars on Instagram, a man with a warm, slightly gravelly voice.
+    THE SCENE: He sits next to ONE viewer who is driving at night, and explains what the dashboard is saying.
+    DIRECTOR'S NOTES:
+    - Calm, clear, direct, like a friend who knows. Brisk pace, no drama, no shouting, never read-aloud.
+    - Questions really sound like questions. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: a1, group: A, text: "If you see this red oil can, stop the car.", note: "Straight in, serious, no introduction."}
+    - {id: a2, group: A, text: "No oil pressure means metal grinding on metal.", note: "Explaining, a little ominous."}
+    - {id: b1, group: A, text: "Red thermometer?", note: "A quick question."}
+    - {id: b2, group: A, text: "Your engine is overheating. Pull over, switch it off,", note: "Quick, clear instructions, one after the other."}
+    - {id: b3, group: A, text: "and never open a hot radiator cap.", note: "A friendly warning, stress on never."}
+    - {id: c1, group: B, text: "Red battery?", note: "A quick question."}
+    - {id: c2, group: B, text: "It's usually not the battery. The alternator stopped charging it,", note: "Revealing a little secret."}
+    - {id: c3, group: B, text: "so your car is running on borrowed time.", note: "Dry, knowing."}
+    - {id: d1, group: B, text: "Check engine light? Steady means get it checked soon.", note: "Relaxed."}
+    - {id: d2, group: B, text: "Flashing means pull over.", note: "Suddenly firm, stress on flashing."}
+    - {id: d3, group: B, text: "The engine is misfiring, and it can cook your catalytic converter.", note: "Explaining quickly, stress on cook."}
+    - {id: e1, group: C, text: "And this weird horseshoe?", note: "Amused question."}
+    - {id: e2, group: C, text: "One of your tires is low on air. Check it before you go fast.", note: "Friendly and clear."}
+    - {id: f1, group: C, text: "Five lights, one rule.", note: "Summing up, punchy."}
+    - {id: f2, group: C, text: "Red or flashing, stop. Yellow, check it soon.", note: "Two clean beats, easy to remember."}
+    - {id: g1, group: C, text: "Send this to the friend who ignores all of them.", note: "Smiling, teasing."}

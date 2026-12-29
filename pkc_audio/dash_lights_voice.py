@@ -1,0 +1,51 @@
+"""Voice of "5 dashboard lights": records groups with Gemini, cuts them, and times every word with Whisper (offline).
+
+    .venv/bin/python -I pkc_audio/dash_lights_voice.py A B C   # record these groups, then time the words
+    .venv/bin/python -I pkc_audio/dash_lights_voice.py         # only time the words -> words.json
+"""
+from __future__ import annotations
+import json
+import os
+import sys
+
+import soundfile as sf
+import yaml
+from scipy.signal import resample_poly
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from pkc_audio import vo_gemini  # noqa: E402
+
+with open(os.path.join(ROOT, "config/dash_lights.yaml")) as _f:
+    V = yaml.safe_load(_f)["voice"]
+DIR = os.path.join(ROOT, "cache/vo_gemini", V["gemini_voice"], V["take"])
+
+
+def record(group):
+    lines = [ln for ln in V["lines"] if ln["group"] == group]
+    a, sr = vo_gemini.synth([(ln["text"], ln["note"]) for ln in lines], V["gemini_voice"], retries=4)
+    parts, gaps = vo_gemini.split(a, sr, len(lines))
+    for ln, p in zip(lines, parts):
+        sf.write(os.path.join(DIR, ln["id"] + ".wav"), p, sr)
+    print(f"[voice] {group}: {len(a) / sr:.1f} s, pauses {[round(g, 2) for g in gaps]}", flush=True)
+
+
+def main(groups):
+    os.makedirs(DIR, exist_ok=True); vo_gemini.PROFILE = V["profile"]
+    for g in groups:
+        record(g)
+    from faster_whisper import WhisperModel
+    m = WhisperModel("base.en", device="cpu", compute_type="int8"); out = {}
+    for ln in V["lines"]:
+        a, sr = sf.read(os.path.join(DIR, ln["id"] + ".wav"), dtype="float32")
+        seg, _ = m.transcribe(resample_poly(a, 2, 3) if sr == 24000 else a, word_timestamps=True, initial_prompt=ln["text"])
+        w = [(x.word.strip(), round(float(x.start), 2), round(float(x.end), 2)) for s in seg for x in s.words]
+        out[ln["id"]] = {"dur": round(len(a) / sr, 3), "words": w}
+        print(f"{ln['id']} {len(a) / sr:5.2f} s {len(ln['text'].split())}/{len(w)}  {' '.join(x[0] for x in w)}")
+    with open(os.path.join(DIR, "words.json"), "w") as f:
+        json.dump(out, f, indent=0)
+    print("total", round(sum(v["dur"] for v in out.values()), 1))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
