@@ -102,7 +102,7 @@ class Reel(P1.Reel):
         ms = [self.cfg["laps"][k_] for k_ in (self.F.M1, self.F.H1)]; f = lambda x: f"{x // 60000}:{x % 60000 / 1000:06.3f}"                                  # noqa: E731
         for i, (p, s) in enumerate(((self.F.M1, f(ms[0])), (self.F.H1, f"+{(ms[1] - ms[0]) / 1000:.3f}"))):
             if u > .10 + .25 * i:
-                y = 496 + 38 * i; d = int((1 - ease_out((u - .10 - .25 * i) / .12)) * 330); fill(im, 10 - d, y, 310, 36, INK); fill(im, 12 - d, y + 2, 306, 32, (120, 90, 10) if i == 0 else NAVY); paste(im, fit_text(self.name(p), GOLD, 208, styles=(("ps2p", 2), ("silkb", 2), ("ps2p", 1)), outline=None), 20 - d, y + 9); paste(im, ps(s, WHITE, 1 if i == 0 else 2), 312 - d, y + (12 if i == 0 else 7), "rt")
+                y = 496 + 38 * i; d = int((1 - ease_out((u - .10 - .25 * i) / .12)) * 330); fill(im, 10 - d, y, 310, 36, INK); fill(im, 12 - d, y + 2, 306, 32, (120, 90, 10) if i == 0 else NAVY); paste(im, fit_text(self.name(p), GOLD, 190, styles=(("ps2p", 2), ("silkb", 2), ("ps2p", 1)), outline=None), 20 - d, y + 9); paste(im, ps(s, WHITE, 1 if i == 0 else 2), 312 - d, y + (12 if i == 0 else 7), "rt")
         if u < .10:
             dither_mix(im, WHITE, 1 - u / .10)
         return im
