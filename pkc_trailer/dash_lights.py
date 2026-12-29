@@ -136,7 +136,7 @@ CH = chunks()
 def caption(im, t, y=226, hot=CYAN):
     cur = None
     for i, c in enumerate(CH):
-        nx = CH[i + 1][0][1] if i + 1 < len(CH) else DUR; end = min(nx, c[-1][2] + .45)
+        nx = CH[i + 1][0][1] if i + 1 < len(CH) else DUR; end = min(nx, c[-1][2] + .45); end = min([end] + [x for x in S.values() if x > c[-1][1]])        # words never outlive their road
         if c[0][1] - .04 <= t < end - .001:
             cur = c
     if not cur:
