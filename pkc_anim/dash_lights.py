@@ -105,7 +105,7 @@ def plan(t):
 
 def mix(a, b, k):
     from pkc_render.glass_car import hexlin
-    x, y = hexlin(a), hexlin(b); return tuple(i + (j - i) * k for i, j in zip(x, y))
+    x, y = (hexlin(v) if isinstance(v, str) else v for v in (a, b)); return tuple(i + (j - i) * k for i, j in zip(x, y))
 
 
 class Stage:

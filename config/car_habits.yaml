@@ -1,0 +1,25 @@
+# Trial reel "4 things your car hates": one car, four roads, one bad habit per road, and the glass car shows what it does inside.
+# Sibling of "5 dashboard lights". What it tests: a subject about PEOPLE (send it to who does this) instead of symbols, 30 s, a loop.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_car_habits
+  profile: |-
+    AUDIO PROFILE: A friendly mechanic who explains cars on Instagram, a man with a warm, slightly gravelly voice.
+    THE SCENE: He sits next to ONE viewer and teases them about the bad habits that ruin their car.
+    DIRECTOR'S NOTES:
+    - Clear, direct, amused, like a friend who knows. Brisk pace, no announcer drama, never read-aloud.
+    - Questions really sound like questions. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: a1, group: A, shot: rev, text: "Stop revving a cold engine.", note: "Straight in, firm, stress on stop."}
+    - {id: a2, group: A, shot: rev, text: "Cold oil is thick. It needs time to protect the metal.", note: "Explaining, quick and clear."}
+    - {id: b1, group: A, shot: fuel, text: "Always driving on empty?", note: "A teasing question."}
+    - {id: b2, group: A, shot: fuel, text: "Fuel also cools the pump inside your tank. Run it low, and the pump can burn out.", note: "Revealing a little secret, stress on cools."}
+    - {id: c1, group: B, shot: brake, text: "Riding the brakes downhill?", note: "A quick, worried question."}
+    - {id: c2, group: B, shot: brake, text: "They can get so hot that they stop braking. Use a lower gear.", note: "Serious, then a short friendly instruction."}
+    - {id: d1, group: D, shot: park, text: "Leaving your car on a hill, just in park?", note: "A quick teasing question, amused disbelief."}
+    - {id: d2, group: D, shot: park, text: "One small piece of metal is holding the whole car.", note: "A statement, amazed, brisk pace, stress on whole."}
+    - {id: d3, group: D, shot: park, text: "Parking brake first. Then park.", note: "Two clean beats, easy to remember."}
+    - {id: e1, group: C, shot: end, text: "You know exactly who needs to see this.", note: "Smiling, knowing, teasing."}
+    - {id: e2, group: C, shot: end, text: "So tell them:", note: "Rising, unfinished: another sentence is about to follow."}

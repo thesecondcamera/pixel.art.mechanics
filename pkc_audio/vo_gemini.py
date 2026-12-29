@@ -30,7 +30,7 @@ import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, "cache/vo_gemini")
-MODEL = "gemini-3.8-flash-tts"
+MODEL = os.environ.get("PKC_TTS", "gemini-3.8-flash-tts")          # free tier: 10 requests a day PER MODEL; gemini-3.8-flash-lite-tts has its own
 SR = 24000
 
 PROFILE = """AUDIO PROFILE: The announcer of a retro arcade racing game trailer. A charismatic man with a warm,
@@ -145,8 +145,9 @@ def synth(items, voice, retries=3):
             time.sleep(25 * (attempt + 1))
 
 
-def split(a, sr, n):
-    """Cut a take into n pieces at the n-1 longest silences; returns pieces (trimmed) and the gap lengths."""
+def split(a, sr, n, lead=0.01):
+    """Cut a take into n pieces at the n-1 longest silences; returns pieces (trimmed) and the gap lengths.
+    lead: seconds kept before each piece (a soft F or H starts below the threshold)."""
     hop = int(sr * 0.01)
     env = np.array([np.sqrt(np.mean(a[i:i + hop] ** 2)) for i in range(0, len(a) - hop, hop)])
     thr = max(env.max() * 0.03, 1e-4)
@@ -169,7 +170,7 @@ def split(a, sr, n):
     out = []
     for b0, b1 in zip(bounds, bounds[1:]):
         idx = np.where(loud[b0:b1])[0]
-        s0 = (b0 + idx[0]) * hop - int(0.01 * sr); s1 = (b0 + idx[-1] + 1) * hop + int(0.10 * sr)
+        s0 = (b0 + idx[0]) * hop - int(lead * sr); s1 = (b0 + idx[-1] + 1) * hop + int(0.10 * sr)
         out.append(a[max(s0, 0):s1])
     return out, [c[0] * 0.01 for c in cuts]
 
