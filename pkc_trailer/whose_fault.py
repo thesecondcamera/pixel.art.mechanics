@@ -30,6 +30,12 @@ def overlay(t, j):
         u = t - CTA; o = int(3 * abs(math.sin(u * 4.2))); plate(d, 270, 298 - o, 476, 50, (255, 110, 24)); paste(im, text_img("COMMENT", WHITE, 4, shadow=False), 160, 300 - o, "mm")
         for i, q in enumerate("ABC"):
             badge(im, q, 328 + 64 * i, 298 - o, 4, .18 * (int(u / .5) % 3 == i))
+    if HIT <= t < HIT + .23:                                                                               # comic burst on the contact
+        x, y = p(j["hit"]); u = (t - HIT) / .30; R = 34 + 56 * (1 - (1 - u) ** 3)
+        for k, c in ((1.16, INK), (1, (255, 255, 255) if u < .25 else (255, 214, 40)), (.62, (255, 110, 24)), (.3, (255, 255, 255))):
+            if k < 1 and u > .75:
+                continue
+            d.polygon([(x + math.cos(i * math.pi / 9) * R * k * (1 if i % 2 else .56), y + math.sin(i * math.pi / 9) * R * k * (1 if i % 2 else .56)) for i in range(18)], fill=(*c, 255))
     hot = int((t - CTA) / .5) % 3 if t > CTA else -1
     if t >= 2.4:
         b, r = p(j["blue"]), p(j["red"]); dy = 74 if t > HOLD - .3 else 60; tag(im, b[0] - 6, b[1] + dy if t < ON["A"][0] else b[1] - dy, "BLUE", (32, 84, 230)); tag(im, r[0] + 6, max(r[1] - dy, 352), "RED", (214, 36, 44))
@@ -48,7 +54,7 @@ def frame(f):
         j = json.load(h)
     im = PC.picture(g)
     if HIT <= t < HIT + .16:                                                                               # the flash of the contact
-        v = .5 * (1 - (t - HIT) / .16); im = Image.fromarray((255 * (1 - (1 - np.asarray(im, np.float32) / 255) * (1 - v * np.array([1, .93, .75], np.float32)))).astype(np.uint8))
+        v = .2 * (1 - (t - HIT) / .16); im = Image.fromarray((255 * (1 - (1 - np.asarray(im, np.float32) / 255) * (1 - v * np.array([1, .93, .75], np.float32)))).astype(np.uint8))
     if BACK <= t < HOLD:                                                                                   # rewind: torn lines, like a tape
         a = np.asarray(im).copy(); r = np.random.RandomState(f)
         for _ in range(9):
