@@ -1,0 +1,9 @@
+// node site.cjs <job.json>: films garage or museum. job: {what, out, d, fps, setup, each}
+const {chromium}=require('/opt/node22/lib/node_modules/playwright'),fs=require('fs');const L=JSON.parse(fs.readFileSync(process.argv[2]));
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+for(const j of L){const p=await(await b.newContext({viewport:{width:1080,height:1920},deviceScaleFactor:1})).newPage();p.on('pageerror',e=>console.log('ERR',e.message));fs.mkdirSync(j.out,{recursive:true});
+await p.goto('file:///home/user/w/gsite/dist/preview.html?still#'+j.what);await p.waitForFunction(()=>window.pam&&pam.ready,null,{timeout:90000});await p.waitForFunction(w=>pam[w],j.what,{timeout:60000});await p.waitForTimeout(800);
+await p.evaluate(j=>{pam.stop=true;const m=pam[j.what];m.px.box=()=>({width:1080,height:1920});m.px.rows=j.rows||640;m.px.w=0;const n=m.px.canvas.parentElement;Object.defineProperty(n,'clientWidth',{get:()=>1080});Object.defineProperty(n,'clientHeight',{get:()=>1920});window.Y=j.kart;new Function('m',j.setup||'')(m);window.EA=new Function('m','u',j.each||'');for(let i=0;i<30;i++){EA(m,0);m.frame(i/30,.1)}},j);
+const N=Math.round(j.d*j.fps),t0=Date.now();for(let i=0;i<N;i++){if(j.only&&!j.only.includes(i)){await p.evaluate(([i,f])=>{const m=pam[location.hash.slice(1)];EA(m,i/f);if(m.a!==undefined&&m.ta!==undefined){m.a=m.ta;m.e=m.te;m.r=m.tr}},[i,j.fps]);continue}
+const r=await p.evaluate(([w,i,f])=>{const m=pam[w];EA(m,i/f);m.frame(1+i/f,1/f);return m.px.canvas.toDataURL('image/png').split(',')[1]},[j.what,i,j.fps]);fs.writeFileSync(`${j.out}/${String(i).padStart(4,'0')}.png`,Buffer.from(r,'base64'))}
+console.log(j.out,N,((Date.now()-t0)/1000).toFixed(1));await p.close()}await b.close()})();

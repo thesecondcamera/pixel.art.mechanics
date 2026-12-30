@@ -1,0 +1,36 @@
+# "How it works": the tutorial of the website. It names no race number, no number of tracks and no number of karts, so that it
+# stays true when a circuit is added. Order of the lines = order in the video.
+voice:
+  gemini_voice: Orus
+  profile: |-
+    AUDIO PROFILE: The commentator of a crazy retro kart racing show, a charismatic man with a warm, gravelly voice.
+    THE SCENE: He takes ONE newcomer by the shoulder and shows them around, like the opening of a video game. Friendly and proud.
+    DIRECTOR'S NOTES:
+    - Clear first: the listener hears these rules for the first time. Lively, natural, smiling, never rushed, never read-aloud.
+    - No music, no effects. Read every word exactly as written. PIN is said as one word, "pin". Accent: General American.
+  takes:
+    - - {id: a1, text: "New here? Good. Here's how it works.", note: "Warm, grinning welcome, straight in."}
+      - {id: a2, text: "This is a kart race that lives on Instagram. And the drivers? They're the people in the comments.", note: "Proud; the second sentence is a fun reveal."}
+      - {id: b1, text: "Step one. Get a kart.", note: "A clear chapter title, punchy."}
+      - {id: b2, text: "When entries open, comment one word: kart. That's it. You're in.", note: "Simple and clear, the word kart stands out."}
+      - {id: b3, text: "You'll get a private message with your PIN and your friend code. Keep them. They work for every race.", note: "Helpful, stress on PIN and on friend code."}
+      - {id: b4, text: "Next race? Just comment kart again.", note: "Light and quick."}
+      - {id: c1, text: "Step two. Make it yours.", note: "A clear chapter title, punchy."}
+      - {id: c2, text: "Open the garage with your username and your PIN. Paint, lines, shapes, helmet, lights.", note: "Building up the list with delight."}
+      - {id: c3, text: "The kart you build here is the kart you'll see in the race.", note: "A proud promise."}
+    - - {id: d1, text: "Step three. Drive.", note: "A clear chapter title, punchy."}
+      - {id: d2, text: "Tap play, pick a track, and turn your phone sideways. No app needed.", note: "Simple instructions, easy."}
+      - {id: d3, text: "Race through a medieval village. A neon city. The home of the gods.", note: "Epic, each place bigger than the one before."}
+      - {id: d4, text: "And more!", note: "Explosive, a huge grin."}
+      - {id: d5, text: "Do your best lap on every track. It stays saved until you beat it.", note: "Clear, encouraging."}
+      - {id: d6, text: "Want to practice? Race against eleven karts. That one's just for fun.", note: "Playful aside."}
+      - {id: e1, text: "Step four. Score points.", note: "A clear chapter title, punchy."}
+      - {id: e2, text: "On each track, the slowest lap gets one point. The next one gets two. And so on, up to the fastest. No lap? No points.", note: "Slow and very clear, counting; deadpan on 'No lap? No points.'"}
+      - {id: e3, text: "Add up all the tracks, and that's your power in the race.", note: "Low and dangerous on POWER."}
+    - - {id: e4, text: "Want more? Ask a friend to comment your code under our reels. Every friend gives you two extra points.", note: "A secret tip, conspiratorial, then bright."}
+      - {id: f1, text: "Step five. Watch the race.", note: "A clear chapter title, punchy, excited."}
+      - {id: f2, text: "It comes out as reels. Karts crash, explode, turn into giant robots. Anything can happen.", note: "Growing excitement, then a dark little laugh in 'Anything can happen'."}
+      - {id: g1, text: "Win, and your name is engraved on a trophy in the museum. It turns gold, and your kart gets a star.", note: "Solemn and grand, then delighted."}
+      - {id: g2, text: "And the first twelve score points in the drivers' championship. Pure glory.", note: "Proud, savouring 'Pure glory'."}
+      - {id: h1, text: "So. Comment. Paint. Drive. Score. Win.", note: "Five quick hammer blows, rising."}
+      - {id: h2, text: "See you on the grid.", note: "Warm, low, a smile you can hear."}

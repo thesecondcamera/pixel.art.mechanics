@@ -1,0 +1,9 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright'),fs=require('fs'),{Y}=require('./mk.cjs');const [,,track,t0,d,out,only]=process.argv;
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const p=await(await b.newContext({viewport:{width:844,height:390},deviceScaleFactor:1.6,hasTouch:true,isMobile:true})).newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+await p.addInitScript(t=>{window.PREVIEW_TRACK=t;try{localStorage.setItem('pam.track',t)}catch(e){}},track);
+await p.goto('file:///home/user/w/gsite/dist/preview.html');await p.waitForFunction(()=>window.pam&&pam.ready,null,{timeout:90000});await p.evaluate(()=>{location.hash='play'});await p.waitForFunction(()=>pam.play&&pam.play.world,null,{timeout:90000});
+await p.addStyleTag({content:'.preview,#demo,#demo-cut,#game .board{display:none!important}.pads{display:block!important}*{transition:none!important}'});
+await p.evaluate(([Y,track,t0])=>{pam.stop=true;const g=pam.play;g.root.classList.add('on');g.setKart('your name',Y);g.film&&(g.film.pace=()=>{});g.reset();g.mode='drive';g.root.dataset.mode='drive';for(const k of ['engine','chirp','bump','whoosh'])g.sound[k]=()=>{};window.r=[];BOT(CIRC[track])(.95,true,undefined,(s,b)=>r.push(b));window.tk=0;while(tk<t0*60){g.keys=r[tk++]??4;g.tick();if(tk>t0*60-240)g.sync(1/60,1)}for(let i=0;i<10;i++)g.world.update(.05,0,g.cam.position,g.kart.position,g.s)},[Y,track,+t0]);
+fs.mkdirSync(out,{recursive:true});const n=Math.round(d*30);for(let i=0;i<n;i++){await p.evaluate(()=>{const g=pam.play;for(let k=0;k<2;k++){g.keys=r[tk++]??4;g.tick()}g.show();g.t+=1/30;g.sync(1/30,1);g.mapn=3;g.hud();g.draw(1/30)});if(only&&i%+only)continue;await p.screenshot({path:`${out}/${String(i).padStart(4,'0')}.jpg`,type:'jpeg',quality:95})}
+console.log(out,n);await b.close()})();
