@@ -1,0 +1,22 @@
+# Reel "Whose fault?": two karts touch in a hairpin. A blue, B red, C nobody. No right answer on purpose: "How do you pass?" got almost only C.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_whose_fault
+  profile: |-
+    AUDIO PROFILE: An excited race commentator turning to the viewer, a man with a warm, slightly gravelly voice.
+    THE SCENE: Last lap. Two karts touch in the last corner and he wants ONE viewer to be the judge.
+    DIRECTOR'S NOTES:
+    - Fast, urgent, playful. A dare between friends, never read-aloud.
+    - The letters A, B and C are clear and separate. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .10, a2: .16, a3: .22, b1: .40, c1: .30, d1: .26, e1: .26, f1: .34}
+  lines:
+    - {id: a1, group: A, shot: dive, text: "Blue dives inside.", note: "Urgent, quick, rising."}
+    - {id: a2, group: A, shot: turn, text: "Red turns in.", note: "Faster, alarmed."}
+    - {id: a3, group: A, shot: hit, text: "Crash!", note: "A short shout."}
+    - {id: b1, group: A, shot: ask, text: "Whose fault is it?", note: "A real question, a dare, stress on fault."}
+    - {id: c1, group: A, shot: A, text: "A, blue.", note: "Quick, accusing."}
+    - {id: d1, group: A, shot: B, text: "B, red.", note: "Quick, accusing."}
+    - {id: e1, group: A, shot: C, text: "C, nobody. That's racing.", note: "Shrugging, amused."}
+    - {id: f1, group: A, shot: cta, text: "You are the judge.", note: "Teasing the listener, pointing at them."}
