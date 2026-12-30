@@ -1,0 +1,21 @@
+# Bench reel "This engine toasts a marshmallow": why a kart spits fire, second version (20 s). The engine is already open on frame 1,
+# no explanation of normal running, the request to send is inside the gag, the last line runs into the first.
+fps: 24
+voice:
+  gemini_voice: Orus
+  take: fl_fire_toast
+  profile: |-
+    AUDIO PROFILE: A friendly mechanic who explains cars on Instagram, a man with a warm, slightly gravelly voice.
+    THE SCENE: He sits next to ONE viewer and shares a little secret about an engine that throws fire.
+    DIRECTOR'S NOTES:
+    - Clear, direct, amused, like a friend who knows. Brisk pace, no announcer drama, never read-aloud.
+    - Questions really sound like questions. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .24, b1: .20, c1: .22, d1: .26, e1: .22, f1: .02}
+  lines:
+    - {id: a1, group: A, shot: toast, text: "This kart engine can toast a marshmallow. All you do is lift your foot.", note: "Proud and amused, straight in. Stress on marshmallow."}
+    - {id: b1, group: A, shot: shut, text: "That shuts off the air. But a little fuel still sneaks in.", note: "Quick, then conspiratorial on sneaks in."}
+    - {id: c1, group: A, shot: spark, text: "The spark fires, and gets nothing.", note: "Deadpan on nothing."}
+    - {id: d1, group: A, shot: pipe, text: "So raw fuel rolls down a glowing pipe, finds fresh air, and... dinner's ready.", note: "Building suspense, then a cheerful, dry punchline."}
+    - {id: e1, group: A, shot: snack, text: "Send this to whoever thinks flames mean speed. It's a grill.", note: "Teasing, smiling, flat on grill."}
+    - {id: f1, group: A, shot: end, text: "And that's how", note: "The start of a sentence that is about to continue: rising, unfinished, no full stop."}
