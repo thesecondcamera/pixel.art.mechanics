@@ -46,7 +46,7 @@ def plan(t):
                 if t < LIFT + .08 or u < .20:
                     air.append(flow(K.IN, i, u))
     elif n == "shut":
-        gas = 0; s = sm(t, T + .1, e); th = TAU * .02 + math.pi * .93 * s; vin = math.sin(math.pi * min(max(w * 1.05, 0), 1)) ** .7 if w < .95 else 0; cam = blend(((-1.7, -4.7, 4.2), (-.62, -.1, 3.68), 52), ((-1.0, -4.9, 3.8), (-.25, -.1, 3.32), 56), sm(t, T, T + 2.2)); focus = (-.4, -.1, 3.6)
+        gas = 0; s = sm(t, T + .1, e); th = TAU * .02 + math.pi * .93 * s; vin = math.sin(math.pi * min(max(w * 1.05, 0), 1)) ** .7 if w < .95 else 0; mv = sm(t, g("b1", "air") + .2, g("b1", "fuel") + .35); cam = blend(blend(GASC, ((-1.9, -4.3, 4.30), (-.90, -.1, 3.80), 52), sm(t, T, T + 1.2)), ((-1.0, -4.9, 3.8), (-.25, -.1, 3.32), 56), mv); focus = (-.4, -.1, 3.6)
         air = [flow(K.IN, i, .06 + .13 * RND[i][3] + .012 * math.sin(t * 9 + i)) for i in range(22)]
         for i in range(22, 26):                                                                                 # the little air that leaks past
             u = .30 + .9 * (w * 1.3 - .18 * (i - 22)); air.append(flow(K.IN, i, u) if .30 < u < 1 else cloud(i, th) if u >= 1 else None)
@@ -115,8 +115,26 @@ def flame(im, p0, p1, t, power):
     a = np.asarray(im.convert("RGB")).astype(float) / 255; al = np.clip(T * 1.5, 0, .92)[..., None]; a = a * (1 - al) + col * al; g = np.clip(glow, 0, 1); a = 1 - (1 - np.clip(a, 0, 1)) * (1 - g); return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).convert("RGBA")
 
 
+def zap(im, at, t):
+    """The electric arc at the plug, drawn on the frame."""
+    from PIL import Image, ImageDraw, ImageFilter
+    for k in (0, .30, .55):
+        u = t - FIRES - k
+        if -.01 <= u < .13:
+            r = random.Random(int(t * 24)); lay = Image.new("RGBA", im.size, (90, 170, 255, 0)); d = ImageDraw.Draw(lay)
+            for _ in range(4):
+                a = r.uniform(0, TAU); x, y = at[0], at[1] - 6; pts = [(x, y)]
+                for _ in range(5):
+                    a += r.uniform(-.9, .9); x += 13 * math.cos(a); y += 9 * math.sin(a); pts.append((x, y))
+                d.line(pts, fill=(110, 190, 255, 255), width=5)
+                d.line(pts, fill=(245, 252, 255, 255), width=2)
+            im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(9))); im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(3))); im.alpha_composite(lay)
+
+
 def overlay(im, t, m, T):
     n, at = m["shot"], m["at"]; F = fire(t); im.paste(flame(im, at["nozzle"], at["mallow"], t, F))
+    if n == "spark":
+        zap(im, at["plug"], t)
     if n == "toast" and t < LOOK:
         T.title(im, "ENGINE OR", "GRILL?", t); return
     if n == "end":
@@ -133,16 +151,18 @@ def overlay(im, t, m, T):
         T.tag(im, at["disc"], (270, 760), "GAS OFF", T.RED, t - LIFT - .1)
     elif n == "shut" and t < g("b1", "but"):
         T.tag(im, at["disc"], (270, 760), "AIR BLOCKED", T.CYAN, t - g("b1", "off"))
-    elif n == "shut":
+    elif n == "shut" and t < g("b1", "sneaks"):
         T.tag(im, at["fuel"], (270, 760), "FUEL", T.YEL, t - g("b1", "fuel"))
-    elif n == "spark" and t < NIL:
+    elif n == "spark" and t < FIRES - .03:
         T.tag(im, at["plug"], (270, 760), "SPARK", T.YEL, t - g("c1", "spark"))
-    elif n == "spark":
+    elif n == "spark" and t >= NIL:
         T.tag(im, at["bore"], (270, 760), "NO AIR, NO BANG", T.RED, t - NIL)
+    elif n == "pipe" and g("d1", "finds") + .1 <= t < IGN:
+        T.tag(im, (at["nozzle"][0] - 90, at["nozzle"][1] + 6), (270, 770), "FUEL + AIR", T.YEL, t - g("d1", "finds") - .1)
     elif n == "pipe" and g("d1", "glowing") <= t < IGN:
         T.tag(im, at["nozzle"] if at["nozzle"][0] < 520 and at["nozzle"][1] < 740 else at["pipe"], (270, 770), "RED HOT", T.RED, t - g("d1", "glowing"))
-    elif n == "snack" and g("e1", "thinks") <= t < g("e1", "it's") - .04:
-        T.tag(im, at["nozzle"], (300, 770), "0 HP EXTRA", T.RED, t - g("e1", "flames"))
+    elif n == "snack" and g("e1", "thinks") <= t < g("e1", "speed") + .45:
+        T.tag(im, (min(at["mallow"][0] + 175, 505), at["mallow"][1] + 8), (300, 770), "0 HP EXTRA", T.RED, t - g("e1", "flames"))
 
 
 def sound(m, D):
