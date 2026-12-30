@@ -1,0 +1,3 @@
+# "5 dashboard lights", second version: the same takes as config/dash_lights.yaml, edited shorter (pkc_audio/dash_bench_cut.py), on the workshop bench (docs/29).
+fps: 24
+voice: {gemini_voice: Orus, take: fl_dash_bench}
