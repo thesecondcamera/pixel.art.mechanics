@@ -306,7 +306,10 @@ class Exhaust:
         mr = n.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 1.7; mr.inputs["From Max"].default_value = 3.7; l.new(ad.outputs[0], mr.inputs[0]); cr = n.new("ShaderNodeValToRGB"); e = cr.color_ramp.elements; e[0].position, e[1].position = 0, 1; e[0].color, e[1].color = (*rgb("#C8CDD4"), 1), (*rgb("#C98A3A"), 1)      # colours that heat leaves on steel
         for x, c in ((.25, "#4C86C6"), (.45, "#6B4FA8"), (.65, "#B0568A")):
             q = e.new(x); q.color = (*rgb(c), 1)
-        l.new(mr.outputs[0], cr.inputs[0]); l.new(cr.outputs[0], b.inputs["Base Color"]); b.inputs["Emission Color"].default_value = (*rgb("#FF2A00"), 1); gl = n.new("ShaderNodeMath"); gl.operation = "MULTIPLY"; gl.inputs[1].default_value = 0; l.new(mr.outputs[0], gl.inputs[0]); l.new(gl.outputs[0], b.inputs["Emission Strength"]); self.glow = gl.inputs[1]
+        l.new(mr.outputs[0], cr.inputs[0]); mx = n.new("ShaderNodeMix"); mx.data_type = "RGBA"; l.new(cr.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (*rgb("#2B1410"), 1); mx.inputs[0].default_value = 0; l.new(mx.outputs[2], b.inputs["Base Color"]); self.scale = mx.inputs[0]
+        lw = n.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = .45; ec = n.new("ShaderNodeValToRGB"); c = ec.color_ramp.elements; c[0].position, c[1].position = .05, .85; c[0].color, c[1].color = (1.0, .13, .0, 1), (.45, .015, .0, 1); l.new(lw.outputs["Facing"], ec.inputs[0]); l.new(ec.outputs[0], b.inputs["Emission Color"])      # bright orange heart, dark red edge
+        gl = n.new("ShaderNodeMath"); gl.operation = "MULTIPLY"; gl.inputs[1].default_value = 0; mr2 = n.new("ShaderNodeMapRange"); mr2.inputs["From Min"].default_value = 2.0; mr2.inputs["From Max"].default_value = 3.7; mr2.inputs["To Min"].default_value = .03; l.new(ad.outputs[0], mr2.inputs[0]); l.new(mr2.outputs[0], gl.inputs[0]); l.new(gl.outputs[0], b.inputs["Emission Strength"]); self.glow = gl.inputs[1]
+        self.lights = [(o, o.data.energy) for o in bpy.data.objects if o.type == "LIGHT"]
         E = lambda nm, loc: (lambda o: (bpy.context.collection.objects.link(o), setattr(o, "location", loc), o)[2])(bpy.data.objects.new(nm, None)); self.hot = E("hot", self.HEAD); self.top = E("top", (0, 0, 0)); up = (math.pi / 2, 0, 0)
 
         def put(o, par, off=(0, 0, 0)):
@@ -334,7 +337,10 @@ class Exhaust:
 
     def pose(self, heat=0.0, grow=0.0, slide=0.0):
         """heat: glow 0 to 1; grow: 1 = the pipes at their longest; slide: sideways shift of the upper half of the joint."""
-        self.glow.default_value = heat * 1.25; self.hot.scale = (1 + .05 * grow, 1 + .07 * grow, 1 + .03 * grow); self.top.location = (slide, 0, 0); self.hot.location = (slide, *self.HEAD[1:])
+        self.glow.default_value = heat * .85; self.scale.default_value = min(heat * .4, .3)
+        for o, e in self.lights:                                                                         # the shop goes dark while the metal glows
+            o.data.energy = e * (1 - .55 * min(heat * 1.25, 1))
+        self.hot.scale = (1 + .05 * grow, 1 + .07 * grow, 1 + .03 * grow); self.top.location = (slide, 0, 0); self.hot.location = (slide, *self.HEAD[1:])
 
 
 def workshop():
