@@ -48,20 +48,40 @@ def overlay(t, j):
         if t < 1.75:
             pill(im, "JUST GRAVITY", NAVY)
         elif u >= 0:
-            pill(im, "COMMENT", ORA, s=4, o=hop); 
+            pill(im, "COMMENT A, B OR C", ORA, s=3, o=hop)
         else:
             pill(im, {0: "SAME START, SAME FINISH", 1: "3", 2: "2", 3: "1", 4: "GO!"}[n], NAVY if n < 4 else (32, 170, 80), s=2 if n == 0 else 4)
         for i, (q, on) in enumerate((("A", 1.8), ("B", 3.15), ("C", 4.45))):
             hot = on <= t < on + 1.2 or (u >= 0 and int(u / .4) % 3 == i); x, y = j["ramps"][q][1]; PC.badge(im, q, x * 540 - 118, y * 960 - (62 if q != "A" else 74), 5, .35 * hot)
-            if on <= t < END:
-                txt = {"A": "STRAIGHT", "B": "CURVED", "C": "STRAIGHT DOWN"}[q]; PC.tag(im, x * 540 - 118, y * 960 - (62 if q != "A" else 74) - 46, txt, (24, 30, 76))
+            w = (t - on) / 1.15
+            if 0 <= w <= 1.25:                                                                             # a light runs down the ramp being named
+                L = j["path"][q]; pts = [(L[int(e)][0] * 540, L[int(e)][1] * 960) for e in np.linspace(0, len(L) - 1, 60)]
+                for m in range(9):
+                    e = w - m * .03
+                    if 0 <= e <= 1:
+                        X, Y = pts[int(e * 59)]; r = 9 - m; d.rectangle([X - r, Y - 8 - r, X + r, Y - 8 + r], fill=(255, 255, 255, 255 - 25 * m))
+            if on <= t < Q.GO:
+                txt = {"A": "STRAIGHT", "B": "CURVED", "C": "STRAIGHT DOWN"}[q]; PC.tag(im, min(x * 540 - 118, 528 - 8 * len(txt)), y * 960 - (62 if q != "A" else 74) - 46, txt, (24, 30, 76))
         if u >= 0:
             for (x, y) in K:
-                paste(im, text_img("?", YEL, 5), int(x) + 44, int(y) - 34, "mm")
+                paste(im, text_img("?", YEL, 5), int(x) + 60, int(y) + 2, "mm")
     return im.resize((1080, 1920), Image.NEAREST)
 
 
 PC.overlay = overlay
+
+
+def frame(f):
+    """The picture, plus for the still camera of the ramps a slow push and a lean towards what is being named."""
+    if NAME != "gravity":
+        return PC.frame(f)
+    with open(os.path.join(FR, f"f_{f:04d}.json")) as h:
+        j = json.load(h)
+    t = f / FPS; e = lambda a, b: Q.ss((t - a) / .35) * (1 - Q.ss((t - b) / .35)); g = [e(a, b) for a, b in ((1.7, 3.05), (3.05, 4.35), (4.35, 5.9), (Q.GO - .1, 99))]       # noqa: E731
+    z = 1 + .012 * t / 10 + .10 * sum(g[:3]) + .16 * g[3]; cx, cy = .5 - .42 * g[3], .58 - .22 * g[0] + .12 * g[2] + .02 * g[3]; tr = lambda q: [cx + (q[0] - cx) * z, cy + (q[1] - cy) * z]     # noqa: E731
+    im = PC.picture(f); w, h_ = 1080 / z, 1920 / z; x0, y0 = cx * (1080 - w), cy * (1920 - h_); im = im.resize((1080, 1920), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h_))
+    j["karts"] = [tr(q) for q in j["karts"]]; j["ramps"] = {k: [tr(q) for q in v] for k, v in j["ramps"].items()}; j["path"] = {k: [tr(q) for q in v] for k, v in j["path"].items()}
+    o = overlay(t, j); im.paste(o, (0, 0), o); return im
 
 
 def sound(out):
@@ -85,14 +105,14 @@ def sound(out):
 
 if __name__ == "__main__":
     if "--stills" in sys.argv:
-        o = sys.argv[-1]; os.makedirs(o, exist_ok=True); [PC.frame(round(float(x) * FPS)).resize((540, 960)).save(os.path.join(o, f"s_{round(float(x) * FPS):04d}.png")) for x in arg("--stills").split(",")]
+        o = sys.argv[-1]; os.makedirs(o, exist_ok=True); [frame(round(float(x) * FPS)).resize((540, 960)).save(os.path.join(o, f"s_{round(float(x) * FPS):04d}.png")) for x in arg("--stills").split(",")]
     elif "--cover" in sys.argv:
-        PC.frame(round({"follow": .4, "count": 4.4, "gravity": .5}[NAME] * FPS)).save(arg("--cover"), quality=93)
+        frame(round({"follow": .4, "count": 4.4, "gravity": .5}[NAME] * FPS)).save(arg("--cover"), quality=93)
     else:
         wav = os.path.join(ROOT, f"renders/quiz_{NAME}_mix.wav"); sound(wav)
         c = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-maxrate", "20M", "-bufsize", "30M", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-t", str(DUR), "-movflags", "+faststart", arg("--video")], stdin=subprocess.PIPE)
         from multiprocessing import Pool
         with Pool(4) as pool:
-            for im in pool.imap(PC.frame, range(round(DUR * FPS)), 4):
+            for im in pool.imap(frame, range(round(DUR * FPS)), 4):
                 c.stdin.write(im.tobytes())
         c.stdin.close(); sys.exit(c.wait())

@@ -151,9 +151,10 @@ def main():
         else:
             look((0, -40, 8.6), (0, 0, 8.1), 104)
             for i, k in enumerate(K):
-                k.scale = (1.3,) * 3; q = "ABC"[i]; T, x, z, g = roads[q]; u = min(max(t - GO, 0), .85); px, pz, sl = float(np.interp(u, T, x)), float(np.interp(u, T, z)), 0.0; b = [float(np.interp(px + e, np.r_[-3, x], np.r_[z[0], z])) for e in (-.5, .5)]; sl = math.atan2(b[1] - b[0], 1.0); shake = .012 * math.sin(t * 70 + i) * (GO - 1.6 < t < GO)
-                place(k, (px - L3 / 2 - .55 * math.cos(sl), 0, (b[0] + b[1]) / 2 + BASE[q] + shake), -math.pi / 2, pitch=0.0); k.rotation_mode = "XYZ"; k.rotation_euler = (0, -sl, -math.pi / 2) if False else (Vector((math.cos(sl), 0, math.sin(sl))).to_track_quat("Y", "Z").to_euler()); pose_wheels(k, px); info["karts"].append(P((px - L3 / 2, 0, pz + BASE[q] + .5)))
-            info["ramps"] = {q: [P((-L3 / 2 - 1.9, -1, BASE[q] + H3)), P((L3 / 2 + .5, -1, BASE[q]))] for q in "ABC"}
+                k.scale = (1.3,) * 3; q = "ABC"[i]; T, x, z, g = roads[q]; u = min(max(t - GO, 0), .85); px, pz = float(np.interp(u, T, x)), float(np.interp(u, T, z)); shake = .012 * math.sin(t * 70 + i) * (GO - 1.6 < t < GO)
+                XX, ZZ = np.r_[-3, x], np.r_[z[0], z]; back = np.linspace(px - 1.3, px, 400); bz = np.interp(back, XX, ZZ); at = int(np.argmin(np.abs(np.hypot(px - back, pz - bz) - 1.3)[:390])); rx, rz = float(back[at]), float(bz[at])      # both axles on the road
+                k.location = ((px + rx) / 2 - L3 / 2, 0, (pz + rz) / 2 + BASE[q] + shake); k.rotation_mode = "XYZ"; k.rotation_euler = Vector((px - rx, 0, pz - rz)).to_track_quat("Y", "Z").to_euler(); pose_wheels(k, px); info["karts"].append(P((px - L3 / 2, 0, pz + BASE[q] + .5)))
+            info["path"] = {q: [P((x_ - L3 / 2, -1, z_ + BASE[q])) for x_, z_ in zip(roads[q][1][::200], roads[q][2][::200])] for q in "ABC"}; info["ramps"] = {q: [P((-L3 / 2 - 1.9, -1, BASE[q] + H3)), P((L3 / 2 + .5, -1, BASE[q]))] for q in "ABC"}
         bpy.context.view_layer.update(); return info
 
     def shoot(path, box=None):
