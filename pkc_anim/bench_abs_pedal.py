@@ -66,8 +66,10 @@ def overlay(im, t, m, T):
     T.caption(im, t)
     if n == "lock":
         T.tag(im, at_["tyre"], (270, 790), "LOCKED" if t < NOSTEER else "CAN'T STEER", T.RED, t - LOCK if t < NOSTEER else t - NOSTEER)
+    elif n == "pulse" and t >= FAST:
+        T.tag(im, at_["pad"], (270, 760), "ON-OFF-ON-OFF", T.YEL, t - FAST)
     elif n == "pulse" and t >= GO:
-        o = (t < GRAB) if t < FAST else math.cos(2 * math.pi * HZ * (t - FAST)) < 0; T.tag(im, at_["pad"], (270, 760), "LET GO" if o else "GRAB", T.GRN if o else T.RED, t - (GO if t < GRAB else GRAB) if t < FAST else 1)
+        o = t < GRAB; T.tag(im, at_["pad"], (270, 760), "LET GO" if o else "GRAB", T.GRN if o else T.RED, t - (GO if o else GRAB))
     elif n == "feel":
         T.tag(im, at_["pad"], (270, 800), "IT WORKS!", T.GRN, t - g("d1", "feel"))
     elif n == "rule" and t < STEER:
