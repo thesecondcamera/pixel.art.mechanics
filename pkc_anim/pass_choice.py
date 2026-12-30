@@ -82,8 +82,12 @@ def cubes(name, items, mats):
     return mesh(name, V, F, mats, I)
 
 
-def edge(r, y0=-95.0, n=72):
+Y0 = -95.0                                           # where the straight begins (a longer one for other reels)
+
+
+def edge(r, y0=None, n=72):
     """Edge of the track at distance r from the centre line of the hairpin: up one side, round, back down."""
+    y0 = Y0 if y0 is None else y0
     return np.array([(r, y) for y in np.linspace(y0, 0, 96)] + [(r * math.cos(a), r * math.sin(a)) for a in np.linspace(0, math.pi, n)[1:]] + [(-r, y) for y in np.linspace(0, y0, 96)[1:]])
 
 
@@ -129,13 +133,13 @@ def tree(rnd, x, y, s, M):
     return it
 
 
-def build():
+def build(karts=True, track=True):
     from pkc_render.kart_factory import make_kart
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; rnd = random.Random(7)
     grass, grass2 = mat("grass", "#2F8A3C", .95, color2="#256F33", scale=.35), mat("grass2", "#3E9E45", .95, color2="#328A3D", scale=.35); asphalt = mat("asphalt", "#33363F", .62, color2="#23262E", scale=1.3, bump=.35); rubber = mat("rubber", "#17191F", .5)
     red, white, dark = mat("red", "#E8262E", .45), mat("white", "#F2F2EC", .5), mat("dark", "#141A38", .5); sand = mat("sand", "#D9A866", .95, color2="#C08F50", scale=2.5, bump=.6); cyan, orange = mat("cyan", "#19C8E8", .4), mat("orange", "#FF7A1C", .45)
     # ground: mown stripes, gravel outside the bend, asphalt, white lines, kerbs
-    n = 60; V = [(x, -140 + 4 * i, -.03) for i in range(n + 1) for x in (-160, 160)]; mesh("grass", V, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n)], [grass, grass2], [i % 2 for i in range(n)])
+    n = int((100 - Y0 + 45) / 4); V = [(x, Y0 - 45 + 4 * i, -.03) for i in range(n + 1) for x in (-160, 160)]; mesh("grass", V, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n)], [grass, grass2], [i % 2 for i in range(n)])
     a = np.linspace(-.15, math.pi + .15, 60); strip("sand", [(12.2 * math.cos(t), 12.2 * math.sin(t)) for t in a], [((16.5 + 2.4 * math.sin(t)) * math.cos(t), (16.5 + 2.4 * math.sin(t)) * math.sin(t)) for t in a], -.015, [sand])
     I, O = edge(RI), edge(RO); strip("track", O, I, 0, [asphalt]); [strip("wl", edge(r + .09), edge(r - .09), .004, [white]) for r in (RI + .3, RO - .3)]
     def kerb(r, w, a0, a1, y0):
@@ -153,7 +157,7 @@ def build():
         x, y = R * math.cos(th), R * math.sin(th); [ty.append((x, y, .22 + .42 * k, .84, .86, .4, (0, 1, 2)[(i // 3) % 3], th)) for k in range(3)]
     cubes("tyres", ty, [dark, white, orange])
     # barriers along the straights with the page's colours
-    cubes("rail", [(s * 15, y, .55, .25, 3.9, 1.1, (i + (s > 0)) % 3) for s in (-1, 1) for i, y in enumerate(np.arange(-118, -5, 4.0))], [dark, cyan, white])
+    cubes("rail", [(s * 15, y, .55, .25, 3.9, 1.1, (i + (s > 0)) % 3) for s in (-1, 1) for i, y in enumerate(np.arange(Y0 - 23, -5, 4.0))], [dark, cyan, white])
     # stand behind the bend, crowd of cubes
     st, cr = [], []; PAL = 7
     for r in range(8):
@@ -168,6 +172,8 @@ def build():
         side = rnd.choice((-1, 1)); y = rnd.uniform(-60, 62); x = side * rnd.uniform(24 if y > 16 else 19, 62); it += tree(rnd, x, y, rnd.uniform(.85, 1.5), M)
     for x, y in ((-24, 20), (25, 19), (28, 12), (-27, 11), (21.5, -6), (22, -18), (-21, -2), (-22, -16), (0, -46), (0, -66)):
         it += tree(rnd, x, y, 1.05 if x else .45, M)
+    for y in np.arange(-64, Y0 - 30, -9.0):                    # a longer straight needs more of them
+        it += tree(rnd, rnd.uniform(18.5, 24), y, rnd.uniform(.9, 1.4), M) + tree(rnd, -rnd.uniform(18.5, 24), y + 4, rnd.uniform(.9, 1.4), M)
     cubes("trees", it, M)
     cubes("hills", [(x, 150 + rnd.uniform(-12, 12), 0, 24, 24, h, 0) for x, h in ((x, 14 + 12 * math.sin(x / 31) + rnd.uniform(0, 12)) for x in range(-210, 211, 22))], [mat("hill", "#6A4C93", 1)])
     # lights of the day: a low warm sun and a painted sky
@@ -177,6 +183,11 @@ def build():
     for p, c in ((.07, "#FF7F6E"), (.18, "#B95BA8"), (.33, "#5A4FC0")):
         k = e.new(p); k.color = (*lin(c), 1)
     nt.links.new(r.outputs[0], nt.nodes["Background"].inputs[0]); nt.nodes["Background"].inputs[1].default_value = .85
+    if not track:                                              # the same place without the circuit
+        for o in [o for o in sc.objects if o.name.split(".")[0] in ("sand", "track", "wl", "kerb", "skid", "tyres", "rail")]:
+            bpy.data.objects.remove(o)
+    if not karts:
+        cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam; cam.data.sensor_fit = "HORIZONTAL"; cam.data.clip_end = 900; return sc, cam
     you = make_kart(sc, 1, "YOU", "blue"); foe = make_kart(sc, 2, "RIVAL", "red"); lines = {k: ribbon(k) for k in "ABC"}
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam; cam.data.sensor_fit = "HORIZONTAL"; cam.data.clip_end = 900
     return sc, cam, you, foe, lines

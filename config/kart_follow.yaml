@@ -1,0 +1,17 @@
+# Quiz: follow your kart, five identical karts swap places
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_kart_follow
+  profile: |-
+    AUDIO PROFILE: An excited race engineer on the radio with his driver, a man with a warm, slightly gravelly voice.
+    THE SCENE: He dares ONE person, the listener, to solve a very fast little challenge.
+    DIRECTOR'S NOTES:
+    - Fast, playful, a dare between friends, never read-aloud. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .1, a2: .1, b1: .1, b2: .1}
+  lines:
+    - {id: a1, group: A, shot: a1, text: "This kart is you.", note: "Pointing, quick."}
+    - {id: a2, group: A, shot: a2, text: "Don't lose it.", note: "A dare, low and fast."}
+    - {id: b1, group: A, shot: b1, text: "So. Which one are you?", note: "Teasing, rising."}
+    - {id: b2, group: A, shot: b2, text: "One, two, three, four, or five?", note: "Quick count, rising at the end."}

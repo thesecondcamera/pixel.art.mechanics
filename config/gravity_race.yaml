@@ -1,0 +1,17 @@
+# Quiz: no engine, who wins? Three ramps, same start, same finish
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_gravity_race
+  profile: |-
+    AUDIO PROFILE: An excited race engineer on the radio with his driver, a man with a warm, slightly gravelly voice.
+    THE SCENE: He dares ONE person, the listener, to solve a very fast little challenge.
+    DIRECTOR'S NOTES:
+    - Fast, playful, a dare between friends, never read-aloud. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .1, a2: .1, b1: .1, b2: .1}
+  lines:
+    - {id: a1, group: A, shot: a1, text: "No engine. Just gravity.", note: "Quick, intriguing."}
+    - {id: a2, group: A, shot: a2, text: "A, straight. B, curved. C, straight down.", note: "Three clear items, quick."}
+    - {id: b1, group: A, shot: b1, text: "Three, two, one, go!", note: "A race countdown, fast, excited on go."}
+    - {id: b2, group: A, shot: b2, text: "Who gets there first?", note: "Teasing, rising."}
