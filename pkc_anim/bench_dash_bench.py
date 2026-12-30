@@ -78,9 +78,9 @@ def steam(im, at, k, t, big):
         r = np.random.default_rng(5); y, x = np.mgrid[-1:1:160j, -1:1:160j]
         for _ in range(6):
             n = sum(gaussian_filter(r.normal(size=(160, 160)), s) * s for s in (4, 9, 18)); n = (n - n.min()) / (n.max() - n.min()); a = np.clip(1 - np.hypot(x, y), 0, 1) ** 1.1 * np.clip((n - .22) * 1.7, 0, 1); q = np.zeros((160, 160, 4), np.uint8); q[..., :3] = (np.array([232, 238, 248]) * (.72 + .28 * n[..., None])).astype(np.uint8); q[..., 3] = (a * 255).astype(np.uint8); _PF.append(Image.fromarray(q, "RGBA"))
-    m, life = (30, .75) if big else (10, 1.6); lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    m, life = (54, .70) if big else (10, 1.6); lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
     for i in range(m):
-        ph = (t / life + i * .618) % 1; j = math.sin(i * 12.9) ; s = int((70 + (380 if big else 170) * ph) * (1 + .2 * j)); x = at[0] + j * (34 + (190 if big else 60) * ph); y = at[1] - (560 if big else 230) * ph ** .75; al = k * (.95 if big else .6) * min(ph * 9, 1) * (1 - ph) ** 1.1; p = _PF[i % 6].resize((s, s), Image.BILINEAR); b = np.asarray(p).copy(); b[..., 3] = (b[..., 3] * al).astype(np.uint8); lay.alpha_composite(Image.fromarray(b, "RGBA"), (max(int(x - s / 2), 0), max(int(y - s / 2), 0))) if x - s / 2 < 540 and y - s / 2 < 960 and x > 0 and y > 0 else None
+        ph = (t / life + i * .618) % 1; j = math.sin(i * 12.9) ; s = int((64 + (420 if big else 170) * ph) * (1 + .2 * j)); x = at[0] + j * (34 + (190 if big else 60) * ph); y = at[1] + (-6 if big else 0) - (620 if big else 230) * ph ** (1.25 if big else .75); al = k * (.95 if big else .6) * min(ph * (30 if big else 9) + (.3 if big else 0), 1) * (1 - ph) ** 1.1; p = _PF[i % 6].resize((s, s), Image.BILINEAR); b = np.asarray(p).copy(); b[..., 3] = (b[..., 3] * al).astype(np.uint8); lay.alpha_composite(Image.fromarray(b, "RGBA"), (max(int(x - s / 2), 0), max(int(y - s / 2), 0))) if x - s / 2 < 540 and y - s / 2 < 960 and x > 0 and y > 0 else None
     im.alpha_composite(lay)
 
 
