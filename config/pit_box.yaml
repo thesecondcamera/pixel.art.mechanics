@@ -1,0 +1,20 @@
+# Reel "Stop it in the box!": hold the screen to stop the kart in the pit box, four levels, each faster.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_pit_box
+  profile: |-
+    AUDIO PROFILE: An excited race engineer on the radio with his driver, a man with a warm, slightly gravelly voice.
+    THE SCENE: A game: the listener must stop a kart inside the pit box by holding the screen, and it gets faster and faster.
+    DIRECTOR'S NOTES:
+    - Fast, urgent, playful. A dare between friends, never read-aloud.
+    - The letters A, B and C are clear and separate. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .10, a2: .10, b1: .45, c1: .60, d1: .50, e1: .45}
+  lines:
+    - {id: a1, group: A, shot: one, text: "Stop the kart in the box!", note: "Urgent, a dare."}
+    - {id: a2, group: A, shot: hold, text: "Hold the screen.", note: "Quick instruction."}
+    - {id: b1, group: A, shot: two, text: "Level two.", note: "Quick, rising."}
+    - {id: c1, group: A, shot: three, text: "Level three.", note: "Faster, excited."}
+    - {id: d1, group: A, shot: four, text: "Level four. Good luck.", note: "Low, amused."}
+    - {id: e1, group: A, shot: cta, text: "How far did you get?", note: "Teasing."}

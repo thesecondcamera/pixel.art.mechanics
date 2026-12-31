@@ -1,0 +1,20 @@
+# Reel "Where do you go?": the kart in front spins. A inside, B outside, C aim at the crash.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_crash_ahead
+  profile: |-
+    AUDIO PROFILE: An excited race engineer on the radio with his driver, a man with a warm, slightly gravelly voice.
+    THE SCENE: Last corner of the race. ONE driver, the listener, sees the kart in front spin and has half a second to choose where to go.
+    DIRECTOR'S NOTES:
+    - Fast, urgent, playful. A dare between friends, never read-aloud.
+    - The letters A, B and C are clear and separate. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .10, a2: .10, b1: .16, c1: .12, d1: .12, e1: .16}
+  lines:
+    - {id: a1, group: A, shot: ask, text: "Crash ahead!", note: "A shout, alarmed."}
+    - {id: a2, group: A, shot: how, text: "Where do you go?", note: "A real question, very urgent."}
+    - {id: b1, group: A, shot: A, text: "A, inside.", note: "Quick."}
+    - {id: c1, group: A, shot: B, text: "B, outside.", note: "Quick."}
+    - {id: d1, group: A, shot: C, text: "C, aim straight at the crash.", note: "Sly, as if it were crazy."}
+    - {id: e1, group: A, shot: cta, text: "You have half a second. Choose.", note: "Low, urgent, teasing."}
