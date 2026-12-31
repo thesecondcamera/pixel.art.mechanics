@@ -1,0 +1,22 @@
+# Reel "Race 7: entries open": "Can 1,000 karts make this jump?" 1, 10, 100, 1,000. Only 999 jump: the last kart has no driver.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_race7_open
+  profile: |-
+    AUDIO PROFILE: The commentator of a crazy retro kart racing show on Instagram, a charismatic man with a warm, gravelly voice.
+    THE SCENE: He tests a ridiculous jump between two airships with more and more karts, as if it were serious science. He talks to ONE viewer.
+    DIRECTOR'S NOTES:
+    - Comedy acting, never read-aloud: real energy, wide pitch range, dry punchlines. Fast pace, but every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  lines:
+    - {id: a1, text: "Can one thousand karts make this jump?", note: "A cocky dare, straight in, quick, stress on ONE THOUSAND."}
+    - {id: b1, text: "One kart? Easy.", note: "Curious, then smug on EASY."}
+    - {id: c1, text: "Ten karts? Nine made it. Fine.", note: "Quick, then a tiny wince, FINE is unconvincing."}
+    - {id: d1, text: "One hundred? Oh. Oh no.", note: "Confident question, then quiet horror."}
+    - {id: e1, text: "One thousand.", note: "Low, slow, epic, savouring it."}
+    - {id: e2, text: "Why is nobody braking?!", note: "Shouting over the noise, panicking, cracking voice."}
+    - {id: f1, text: "Wait. Nine hundred and ninety-nine.", note: "Stops dead, suspicious, counting again."}
+    - {id: f2, text: "One kart didn't jump. It has no driver.", note: "Hushed, a secret, then a pause for effect before 'it has no driver'."}
+    - {id: g1, text: "That's your seat. Comment kart, and you're in race seven.", note: "Warm grin, then loud and clear, the word KART stands out."}
+    - {id: h1, text: "And send this to the friend who'd push you off.", note: "Quick, mischievous, laughing under the words."}
