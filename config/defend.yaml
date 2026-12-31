@@ -1,0 +1,20 @@
+# Reel "How do you defend?": the other side of "How do you pass?". A block the inside, B racing line, C let them dive and cut back.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_defend
+  profile: |-
+    AUDIO PROFILE: An excited race engineer on the radio with his driver, a man with a warm, slightly gravelly voice.
+    THE SCENE: Last corner of the race. ONE driver, the listener, has a rival right behind and must decide in seconds how to defend.
+    DIRECTOR'S NOTES:
+    - Fast, urgent, playful. A dare between friends, never read-aloud.
+    - The letters A, B and C are clear and separate. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .12, a2: .10, b1: .16, c1: .10, d1: .10, e1: .16}
+  lines:
+    - {id: a1, group: A, shot: ask, text: "Last corner. They're right behind you!", note: "Urgent, quick, alarmed."}
+    - {id: a2, group: A, shot: how, text: "How do you defend?", note: "A real question, a dare, stress on defend."}
+    - {id: b1, group: A, shot: A, text: "A, block the inside.", note: "Quick, stubborn."}
+    - {id: c1, group: A, shot: B, text: "B, keep the racing line.", note: "Quick, calm."}
+    - {id: d1, group: A, shot: C, text: "C, let them dive, and cut back.", note: "Sly."}
+    - {id: e1, group: A, shot: cta, text: "Choose wrong, and you lose the race.", note: "Low, teasing."}
