@@ -1,0 +1,18 @@
+# Reel "Beat the lights!": tap the screen when the red lights go out, the frozen clock is your reaction. Three rounds.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_start_lights
+  profile: |-
+    AUDIO PROFILE: An excited race engineer on the radio with his driver, a man with a warm, slightly gravelly voice.
+    THE SCENE: Last corner of the race. ONE driver, the listener, sits on the grid under five red lights and must react the moment they go out.
+    DIRECTOR'S NOTES:
+    - Fast, urgent, playful. A dare between friends, never read-aloud.
+    - The letters A, B and C are clear and separate. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .10, a2: .10, b1: .45, c1: .45, e1: .45}
+  lines:
+    - {id: a1, group: A, shot: one, text: "Tap when the lights go out!", note: "Urgent, a dare."}
+    - {id: b1, group: A, shot: two, text: "Round two.", note: "Quick, rising."}
+    - {id: c1, group: A, shot: three, text: "Last one. Don't jump the start.", note: "Low, tense."}
+    - {id: e1, group: A, shot: cta, text: "What's your time?", note: "Teasing."}

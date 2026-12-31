@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.ins
 from pkc_audio import sfx  # noqa: E402
 from pkc_audio.bench_audio import Mix  # noqa: E402
 
-DUR = 324 / 30; D = os.path.join(ROOT, "cache/vo_gemini/Orus/fl_pit_box"); AT = {"a1": .03, "a2": 1.5, "b1": 3.75, "c1": 5.78, "d1": 7.25, "e1": 9.42}; v = np.zeros(int(DUR * 48000), "f")
+DUR = 324 / 30; D = os.path.join(ROOT, "cache/vo_gemini/Orus/fl_pit_box"); AT = {"a1": .03, "a2": 1.5, "b1": 3.75, "c1": 5.78, "d1": 7.1, "e1": 9.2}; v = np.zeros(int(DUR * 48000), "f")
 for k, t in AT.items():
     a, sr = sf.read(os.path.join(D, k + ".wav"), dtype="float32"); a = a if sr == 48000 else resample_poly(a, 48000, sr); i = int(t * 48000); a = a[:len(v) - i]; v[i:i + len(a)] += a
 sf.write(os.path.join(D, "voice.wav"), v, 48000)

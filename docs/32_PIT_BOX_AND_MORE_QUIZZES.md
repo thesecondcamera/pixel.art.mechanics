@@ -8,3 +8,7 @@
 **Where do you go?** (8.6 s, `crash_ahead`) and **How do you pass both?** (10.6 s, `pass_two`): method of [31](31_RAIN_AND_DEFEND.md), files with those names in `pkc_anim`, `pkc_trailer`, `pkc_audio`, `config`. No official answer for either.
 - `SPOT` is where each letter rests at the end: put it on its own colour, away from where the lines cross.
 - `pass_two`: Gemini laughed before "B", the audio script leaves out the first 1.16 s of that line.
+
+**Beat the lights!** (10.7 s, `start_lights` in the same four folders): the viewer taps when the lamps go out and the frozen clock is the reaction time. Frame 0 is the wait, 1 to 40 the launch (8 minutes of render); lamps and clock are drawn in 2D. `ROUNDS` (first frame, frames between lamps, lights out) must match in trailer and audio.
+
+Since March 2026 one tap pauses a reel: say "tap", never "hold the screen".

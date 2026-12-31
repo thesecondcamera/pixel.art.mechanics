@@ -41,7 +41,7 @@ def outline(hit):
 def overlay(f, pos, lv):
     t = f / FPS; im = Image.new("RGBA", (540, 960)); d = ImageDraw.Draw(im); paste(im, text_img("STOP IT IN", WHITE, 5), 272, 138, "mm"); paste(im, text_img("THE BOX!", (255, 214, 40), 7), 274, 200, "mm")
     if t < CTA:
-        o = int(3 * abs(math.sin(t * 5))); PC.plate(d, 270, 288 - o, 24 * 15 + 30, 42, NAVY); paste(im, text_img("HOLD THE SCREEN", WHITE, 3, outline=None, shadow=False), 271, 289 - o, "mm")
+        o = int(3 * abs(math.sin(t * 5))); PC.plate(d, 270, 288 - o, 24 * 15 + 30, 42, NAVY); paste(im, text_img("TAP TO STOP IT", WHITE, 3, outline=None, shadow=False), 271, 289 - o, "mm")
     else:
         o = int(3 * abs(math.sin((t - CTA) * 4.2))); PC.plate(d, 270, 288 - o, 24 * 18 + 36, 50, (255, 110, 24)); paste(im, text_img("COMMENT YOUR LEVEL", WHITE, 3, shadow=False), 271, 289 - o, "mm")
     f0 = next(a for a, _, _, v in PASS[::-1] if v == lv); k = 1 + .35 * math.exp(-max(f - f0 + 22, 0) / 4) * (lv > 1); w = text_img(f"LEVEL {lv}", COL[lv], 6); w = w.resize((int(w.width * k), int(w.height * k)), Image.NEAREST); paste(im, w, 272, 730, "mm"); paste(im, text_img(NAME[lv], WHITE, 3), 272, 780, "mm")

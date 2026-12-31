@@ -13,7 +13,7 @@ voice:
   gap: {a1: .10, a2: .10, b1: .45, c1: .60, d1: .50, e1: .45}
   lines:
     - {id: a1, group: A, shot: one, text: "Stop the kart in the box!", note: "Urgent, a dare."}
-    - {id: a2, group: A, shot: hold, text: "Hold the screen.", note: "Quick instruction."}
+    - {id: a2, group: A, shot: hold, text: "Tap to stop it.", note: "Quick instruction."}
     - {id: b1, group: A, shot: two, text: "Level two.", note: "Quick, rising."}
     - {id: c1, group: A, shot: three, text: "Level three.", note: "Faster, excited."}
     - {id: d1, group: A, shot: four, text: "Level four. Good luck.", note: "Low, amused."}
