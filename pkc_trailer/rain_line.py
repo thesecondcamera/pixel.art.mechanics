@@ -14,7 +14,7 @@ from pkc_trailer.overlays import INK, NAVY, WHITE, ease_out, paste, text_img  # 
 arg = PC.arg; FR = arg("--frames", os.path.join(ROOT, "renders/rain_line")); FPS, N = 30, 326; DUR = N / FPS; RISE, TOP, CTA = 2.3, 3.0, 9.15; LAST = round(TOP * FPS)
 GROW = {"A": (3.05, 4.5), "B": (4.9, 6.6), "C": (7.2, 8.6)}; SAY = {"A": "RACING LINE", "B": "WIDE OUTSIDE", "C": "TIGHT INSIDE"}; COL = PC.COL; plate, badge, tag = PC.plate, PC.badge, PC.tag; W, H = 1080, 1920
 TITLE, ANIM, MIX, HOW, ORDER = ("WHICH LINE IN", 4, "RAIN?", 9), "rain_line", "rain_line_mix.wav", 1.74, "CAB"; WET = True             # pkc_trailer/defend.py sets its own
-SPOT = {"A": (-7.35, -3.0), "B": (6.6, 7.0), "C": (3.8, -1.2)}
+YOUDY = 52; SPOT = {"A": (-7.35, -3.0), "B": (6.6, 7.0), "C": (3.8, -1.2)}
 
 
 def spline(pts):
@@ -86,11 +86,11 @@ def overlay(t, j, heads):
         u = t - CTA; o = int(3 * abs(math.sin(u * 4.2))); plate(d, 270, 298 - o, 476, 50, (255, 110, 24)); paste(im, text_img("COMMENT", WHITE, 4, shadow=False), 160, 300 - o, "mm")
         for i, q in enumerate("ABC"):
             badge(im, q, 328 + 64 * i, 298 - o, 4, .18 * (int(u / .5) % 3 == i))
-    if t < RISE:
+    if t < 1.05:                                                                                          # then the lines bend away from under them
         for q, x, y in zip(ORDER, (.17, .50, .83), (.74, .775, .74)):
             badge(im, q, x * 540, y * 960, 5)
     if t >= TOP:
-        x, y = j["you"][0] * 540, j["you"][1] * 960; tag(im, x, y + 52, "YOU", (32, 84, 230)); f = j.get("foe"); f and tag(im, f[0] * 540, f[1] * 960 + 52, "RIVAL", (214, 36, 44)); M = still()[3]
+        x, y = j["you"][0] * 540, j["you"][1] * 960; tag(im, x, y + YOUDY, "YOU", (32, 84, 230)); f = j.get("foe"); f and tag(im, f[0] * 540, f[1] * 960 + 52, "RIVAL", (214, 36, 44)); M = still()[3]
         for q, (a, b) in GROW.items():
             if t >= a:
                 h, s = heads[q], ground(M, SPOT[q]); v = ease_out(min(max((t - b + .1) / .35, 0), 1)); hot = t > CTA and int((t - CTA) / .5) % 3 == "ABC".index(q); badge(im, q, min(max(h[0] + (s[0] - h[0]) * v, 34), 506), h[1] + (s[1] - h[1]) * v, 4, .35 * math.exp(-(t - a) * 8) + .2 * hot)

@@ -97,7 +97,7 @@ def main(build=build, pose=pose, top=T_TOP, out="renders/rain_line", exposure=.4
         p = os.path.join(a.out, f"f_{f:04d}")
         if os.path.exists(p + ".json") and not a.times:
             continue
-        t0 = time.time(); j = pose(S, f / FPS); r.filepath = p + ".jpg"
+        t0 = time.time(); j = pose(S, top if f == last else f / FPS); r.filepath = p + ".jpg"
         if f == last:
             c.samples = 64; r.resolution_x, r.resolution_y = 1080, 1920
         bpy.ops.render.render(write_still=True)
