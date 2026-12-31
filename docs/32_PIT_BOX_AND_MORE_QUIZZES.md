@@ -12,3 +12,5 @@
 **Beat the lights!** (10.7 s, `start_lights` in the same four folders): the viewer taps when the lamps go out and the frozen clock is the reaction time. Frame 0 is the wait, 1 to 40 the launch (8 minutes of render); lamps and clock are drawn in 2D. `ROUNDS` (first frame, frames between lamps, lights out) must match in trailer and audio.
 
 Since March 2026 one tap pauses a reel: say "tap", never "hold the screen".
+
+**How late do you brake?** (9 s, `brake_late` in the same folders): one picture every 0.45 m, from 10 to 111 (about 20 minutes of render); the three runs play them 1, 2 and 3 at a time. The counter is the distance from the nose to the last line. Render with `--frames 10,12,...` and `11,13,...` in two processes.

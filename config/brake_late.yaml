@@ -1,0 +1,19 @@
+# Reel "How late do you brake?": tap to brake, the frozen counter says how many metres were left. Three rounds, faster each time.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_brake_late
+  profile: |-
+    AUDIO PROFILE: An excited race engineer on the radio with his driver, a man with a warm, slightly gravelly voice.
+    THE SCENE: Last corner of the race. ONE driver, the listener, rushes at a hairpin and must brake as late as possible without flying off.
+    DIRECTOR'S NOTES:
+    - Fast, urgent, playful. A dare between friends, never read-aloud.
+    - The letters A, B and C are clear and separate. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .10, a2: .10, b1: .45, c1: .45, e1: .45}
+  lines:
+    - {id: a1, group: A, shot: one, text: "How late do you brake?", note: "A dare."}
+    - {id: a2, group: A, shot: tap, text: "Tap to brake!", note: "Urgent instruction."}
+    - {id: b1, group: A, shot: two, text: "Twice as fast.", note: "Quick, rising."}
+    - {id: c1, group: A, shot: three, text: "Full speed!", note: "Excited, a shout."}
+    - {id: e1, group: A, shot: cta, text: "How many meters left?", note: "Teasing."}
