@@ -1,0 +1,22 @@
+# "This kart game was made with AI": the same corner rebuilt in six layers, one better prompt at a time.
+voice:
+  gemini_voice: Orus
+  take: fl_ai_kart_game
+  profile: |-
+    AUDIO PROFILE: A charismatic man with a warm, slightly gravelly voice, talking to ONE friend across a desk, showing a trick on his screen.
+    DIRECTOR'S NOTES:
+    - Natural, quick and conversational, never an announcer, never robotic: real breaths, varied pitch, a grin.
+    - Dry humour at the start, growing excitement layer after layer, a cheeky dare at the end.
+    - PACE: brisk, tight, no pauses inside a line. Accent: General American.
+  lines:
+    - {id: a1, text: "This kart game was made with AI.", note: "Calm, proud, close to the mic."}
+    - {id: a2, text: "But just type: make me a kart game, and you get this.", note: "Dry, amused, deadpan on the last word."}
+    - {id: a3, text: "Same AI. Same corner. Six better prompts.", note: "Snappy, building, a dare."}
+    - {id: b1, text: "One. Shape. Give it a real city to build.", note: "Quick, clear, like a list."}
+    - {id: b2, text: "Two. Materials. Paint, rubber, metal.", note: "Quick, tasting each word."}
+    - {id: b3, text: "Three. Light. Kill the sun, and switch on every sign.", note: "Lower, then a lift, excited."}
+    - {id: b4, text: "Four. Reflections. Now the road copies the whole city.", note: "Impressed, almost whispering."}
+    - {id: b5, text: "Five. Weather. Make it pour.", note: "Short, a grin."}
+    - {id: b6, text: "Six. Life. A crowd, traffic, and somebody to beat.", note: "Rising to the peak."}
+    - {id: c1, text: "Send this to the friend who says AI can't make games.", note: "Cheeky, direct."}
+    - {id: c2, text: "Then beat them on this track.", note: "A smiling dare, final."}
