@@ -58,7 +58,7 @@ def grade(im):
     g = Image.fromarray((np.clip(hot, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7)).resize((W, H), Image.BICUBIC); a = 1 - (1 - a) * (1 - np.asarray(g, np.float32) / 255 * .5); y = np.linspace(0, 1, H)[:, None, None]; return Image.fromarray((np.clip(a * (1 - .28 * np.clip(.42 - y, 0, 1) / .42), 0, 1) * 255).astype(np.uint8))
 
 
-FOEDY = 52
+FOEDY = 52                                                                # None: no RIVAL tag (two rivals side by side)
 R = np.random.RandomState(3); DROPS = [(R.rand(), R.rand(), R.uniform(.7, 1.6), R.uniform(.35, 1)) for _ in range(230)]; RING = [(R.uniform(-10.4, 10.4), R.uniform(-20, 10.4), R.rand(), R.uniform(.8, 1.5)) for _ in range(500)]
 
 
@@ -91,7 +91,7 @@ def overlay(t, j, heads):
         for q, x, y in zip(ORDER, (.17, .50, .83), (.74, .775, .74)):
             badge(im, q, x * 540, y * 960, 5)
     if t >= TOP:
-        x, y = j["you"][0] * 540, j["you"][1] * 960; tag(im, x, y + YOUDY, "YOU", (32, 84, 230)); [tag(im, f[0] * 540, f[1] * 960 + FOEDY, "RIVAL", (214, 36, 44)) for f in (j.get("foe"), j.get("foe2")) if f]; M = still()[3]
+        x, y = j["you"][0] * 540, j["you"][1] * 960; tag(im, x, y + YOUDY, "YOU", (32, 84, 230)); [tag(im, f[0] * 540, f[1] * 960 + FOEDY, "RIVAL", (214, 36, 44)) for f in (j.get("foe"),) if f and FOEDY]; M = still()[3]
         for q, (a, b) in GROW.items():
             if t >= a:
                 h, s = heads[q], ground(M, SPOT[q]); v = ease_out(min(max((t - b + .1) / .35, 0), 1)); hot = t > CTA and int((t - CTA) / .5) % 3 == "ABC".index(q); badge(im, q, min(max(h[0] + (s[0] - h[0]) * v, 34), 506), h[1] + (s[1] - h[1]) * v, 4, .35 * math.exp(-(t - a) * 8) + .2 * hot)
