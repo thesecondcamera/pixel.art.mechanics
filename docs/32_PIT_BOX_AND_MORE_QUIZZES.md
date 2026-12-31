@@ -1,0 +1,10 @@
+# Pause game "Stop it in the box!" and two more hairpin quizzes
+
+**Stop it in the box!** (10.8 s): the viewer holds the screen when the kart is inside the outline. Four levels, 1, 2, 5 and 10 positions per frame.
+- `pkc_anim/pit_box.py --part 0/2 --threads 2` and `1/2`: 61 still positions, the empty box and the mask of the kart (about 20 minutes in all).
+- `pkc_trailer/pit_box.py --video`: `PASS` holds the passes. Every pass must land exactly on position 30: there the outline is green and says PERFECT!, so whoever stops well sees it.
+- `pkc_audio/pit_box_audio.py`: places the voice by hand. `Mix` reads the voice at 48 kHz: a 24 kHz file plays twice as fast.
+
+**Where do you go?** (8.6 s, `crash_ahead`) and **How do you pass both?** (10.6 s, `pass_two`): method of [31](31_RAIN_AND_DEFEND.md), files with those names in `pkc_anim`, `pkc_trailer`, `pkc_audio`, `config`. No official answer for either.
+- `SPOT` is where each letter rests at the end: put it on its own colour, away from where the lines cross.
+- `pass_two`: Gemini laughed before "B", the audio script leaves out the first 1.16 s of that line.
