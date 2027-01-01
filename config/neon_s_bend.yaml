@@ -1,0 +1,16 @@
+# Ten-second quiz "Two bends, one rival: where do you pass?" in Neon city
+voice:
+  gemini_voice: Orus
+  take: fl_neon_s_bend
+  profile: |-
+    AUDIO PROFILE: A charismatic man with a warm, slightly gravelly voice, daring ONE friend who is about to overtake.
+    DIRECTOR'S NOTES:
+    - Urgent, quick, a grin in the voice, never an announcer, never robotic. The race is happening NOW.
+    - PACE: brisk and tight, no pauses inside a line. Accent: General American.
+  lines:
+    - {id: q1, text: "Two bends, one rival.", note: "Fast, leaning in, tense."}
+    - {id: q2, text: "Where do you pass?", note: "A dare, stress on WHERE."}
+    - {id: a, text: "A: around the outside.", note: "Quick, bold."}
+    - {id: b, text: "B: wait for the exit.", note: "Quick, cool and patient."}
+    - {id: c, text: "C: dive down the inside.", note: "Quick, reckless, excited."}
+    - {id: d, text: "Comment A, B or C!", note: "A snappy challenge."}
