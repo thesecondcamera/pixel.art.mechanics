@@ -14,3 +14,5 @@
 Since March 2026 one tap pauses a reel: say "tap", never "hold the screen".
 
 **How late do you brake?** (9 s, `brake_late` in the same folders): one picture every 0.45 m, from 10 to 111 (about 20 minutes of render); the three runs play them 1, 2 and 3 at a time. The counter is the distance from the nose to the last line. Render with `--frames 10,12,...` and `11,13,...` in two processes.
+
+**How do you win this?** (9.7 s, `win_this`): the chase never stops, all 290 frames are rendered (50 minutes), the lines travel with the kart and the rival covers each move. Made to test whether the frozen world of the fast method is what holds the other quizzes back. The trailer reads four-digit names: link `f_0NNN` to `f_NNN` first.

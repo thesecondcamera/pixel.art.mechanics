@@ -1,0 +1,20 @@
+# Reel "How do you win this?": final straight, one rival who covers. A left, B right, C wait in the slipstream.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_win_this
+  profile: |-
+    AUDIO PROFILE: An excited race engineer on the radio with his driver, a man with a warm, slightly gravelly voice.
+    THE SCENE: Last corner of the race. ONE driver, the listener, chases one rival down the final straight and has a single move left.
+    DIRECTOR'S NOTES:
+    - Fast, urgent, playful. A dare between friends, never read-aloud.
+    - The letters A, B and C are clear and separate. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .10, a2: .10, b1: .16, c1: .12, d1: .12, e1: .16}
+  lines:
+    - {id: a1, group: A, shot: ask, text: "Final straight. One rival.", note: "Tense, fast."}
+    - {id: a2, group: A, shot: how, text: "How do you win this?", note: "A real question, a dare."}
+    - {id: b1, group: A, shot: A, text: "A, go left.", note: "Quick."}
+    - {id: c1, group: A, shot: B, text: "B, go right.", note: "Quick."}
+    - {id: d1, group: A, shot: C, text: "C, stay behind and wait.", note: "Sly."}
+    - {id: e1, group: A, shot: cta, text: "You get one move.", note: "Low, final."}
