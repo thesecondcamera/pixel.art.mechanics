@@ -1,0 +1,22 @@
+# Reel "Follow your kart": memory game, sixteen karts on turntables, the answer at the end.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_spin_cups
+  profile: |-
+    AUDIO PROFILE: A game show host who loves tricking his friends, a man with a warm, slightly gravelly voice.
+    THE SCENE: Sixteen karts on spinning platforms. ONE viewer must keep an eye on his own kart while everything moves. The host teases, and it gets harder and harder.
+    DIRECTOR'S NOTES:
+    - Close to the mic, playful, lively. Starts calm, gets faster and more amused at every line. Never read-aloud.
+    - Every word perfectly clear. Short pause between lines.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .10, b1: .16, c1: .12, d1: .12, e1: .16, f1: .16, g1: .16, h1: .16}
+  lines:
+    - {id: a1, group: A, shot: ask, text: "This one's yours. Don't lose it.", note: "Calm, a dare."}
+    - {id: b1, group: A, shot: L1, text: "Lights out. Keep your eyes on it.", note: "Low, conspiratorial."}
+    - {id: c1, group: A, shot: L2, text: "Still got it? Faster.", note: "Amused."}
+    - {id: d1, group: A, shot: L3, text: "Careful, now it fakes.", note: "Sly."}
+    - {id: e1, group: A, shot: L4, text: "And the floor spins too!", note: "Laughing at his own trick."}
+    - {id: f1, group: A, shot: L5, text: "Flat out!", note: "Shouted, excited."}
+    - {id: g1, group: A, shot: pick, text: "Stop. Which one is yours? Pick a number.", note: "Sudden calm, then a real question."}
+    - {id: h1, group: A, shot: answer, text: "Be honest. Did you get it?", note: "Warm, teasing."}
