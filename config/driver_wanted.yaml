@@ -1,0 +1,19 @@
+# Three very short reels that look for drivers, for trial reels: COMMENT KART from the first second
+voice:
+  gemini_voice: Orus
+  take: fl_driver_wanted
+  profile: |-
+    AUDIO PROFILE: A charismatic man with a warm, slightly gravelly voice, talking to ONE friend with a straight face while absurd things happen.
+    DIRECTOR'S NOTES:
+    - Dry humour, a grin in the voice, never an announcer, never robotic.
+    - PACE: brisk and tight, no pauses inside a line. Accent: General American.
+  lines:
+    - {id: a1, text: "Comment KART! This one has no driver.", note: "Urgent and fast, as if it is happening right now."}
+    - {id: a2, text: "It's doing its best.", note: "Deadpan, sympathetic, as it hits a wall."}
+    - {id: a3, text: "Please. Somebody drive it.", note: "Begging, comic."}
+    - {id: b1, text: "Comment KART, and this happens.", note: "Quick, conspiratorial."}
+    - {id: b2, text: "That's yours now.", note: "Casual, as if handing over keys."}
+    - {id: b3, text: "And those are the people you have to beat.", note: "Amused, slightly worried for the listener."}
+    - {id: c1, text: "Comment KART, and I'll throw you off this airship.", note: "Cheerful, like a generous offer."}
+    - {id: c2, text: "Look how much fun they're having.", note: "Deadpan, proud."}
+    - {id: c3, text: "You're next.", note: "Short, warm, a little threatening."}
