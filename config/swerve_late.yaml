@@ -1,0 +1,19 @@
+# Reel "How late do you swerve?": tap to swerve, the frozen counter says how much room was left behind the rival. Three rounds, faster each time.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_swerve_late
+  profile: |-
+    AUDIO PROFILE: An excited race engineer on the radio with his driver, a man with a warm, slightly gravelly voice.
+    THE SCENE: Full speed on the straight. ONE driver, the listener, catches a slower kart and must swerve at the very last moment without hitting it.
+    DIRECTOR'S NOTES:
+    - Fast, urgent, playful. A dare between friends, never read-aloud.
+    - The letters A, B and C are clear and separate. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .10, a2: .10, b1: .45, c1: .45, e1: .45}
+  lines:
+    - {id: a1, group: A, shot: one, text: "How late do you swerve?", note: "A dare."}
+    - {id: a2, group: A, shot: tap, text: "Tap before you hit!", note: "Urgent instruction."}
+    - {id: b1, group: A, shot: two, text: "Again, faster.", note: "Quick, rising."}
+    - {id: c1, group: A, shot: three, text: "Flat out!", note: "Excited, a shout."}
+    - {id: e1, group: A, shot: cta, text: "How close did you get?", note: "Teasing."}
