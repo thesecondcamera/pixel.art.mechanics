@@ -1,0 +1,19 @@
+# Reel "When do you shift?": tap to shift, the frozen rev counter judges you. Three gears, faster each time, until the engine blows.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_shift_late
+  profile: |-
+    AUDIO PROFILE: An excited race engineer on the radio with his driver, a man with a warm, slightly gravelly voice.
+    THE SCENE: Full throttle down the straight, side by side with a rival. ONE driver, the listener, must change gear at the very last moment before the engine blows up.
+    DIRECTOR'S NOTES:
+    - Fast, urgent, playful. A dare between friends, never read-aloud.
+    - The letters A, B and C are clear and separate. Every word perfectly clear.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .10, a2: .10, b1: .45, c1: .45, e1: .45}
+  lines:
+    - {id: a1, group: A, shot: one, text: "When... do you shift?", note: "A dare, slowly, each word clear, stress on WHEN."}
+    - {id: a2, group: A, shot: tap, text: "Tap before it blows!", note: "Urgent instruction."}
+    - {id: b1, group: A, shot: two, text: "Second gear.", note: "Quick, rising."}
+    - {id: c1, group: A, shot: three, text: "Third, flat out!", note: "Excited, a shout."}
+    - {id: e1, group: A, shot: cta, text: "So, how high did you go?", note: "Teasing."}
