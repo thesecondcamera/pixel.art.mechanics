@@ -1,0 +1,20 @@
+# Reel "Feet on the floor": a rhythm game for the viewer's own feet. Left foot brakes, right foot is the gas, as in a real kart.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_feet_game
+  profile: |-
+    AUDIO PROFILE: An excited race engineer on the radio with his driver, a man with a warm, slightly gravelly voice.
+    THE SCENE: ONE driver, the listener, is about to drive a kart through a village using only their own two feet, tapping on the floor.
+    DIRECTOR'S NOTES:
+    - Fast, urgent, playful. A dare between friends, never read-aloud.
+    - Every word perfectly clear, short pauses.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .10, a2: .10, b1: .45, c1: .45, e1: .45, e2: .2}
+  lines:
+    - {id: a1, group: A, shot: one, text: "Feet on the floor, you're driving!", note: "A fast order, excited."}
+    - {id: a2, group: A, shot: one, text: "Left foot brakes, right foot gas.", note: "Quick, clear instruction."}
+    - {id: b1, group: A, shot: two, text: "Double brake!", note: "Urgent, a warning."}
+    - {id: c1, group: A, shot: three, text: "Don't lift now!", note: "Excited, a shout."}
+    - {id: e1, group: A, shot: cta, text: "How many did you hit?", note: "Teasing."}
+    - {id: e2, group: A, shot: cta, text: "Send this to your worst passenger.", note: "Laughing."}

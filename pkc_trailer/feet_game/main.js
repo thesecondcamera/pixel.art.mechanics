@@ -1,0 +1,26 @@
+import * as THREE from 'three';
+import {Pixel} from '@site/pixel.js';
+import {Kart, loadKart} from '@site/kart.js';
+import {defaults} from '@site/options.js';
+import * as piston from '@site/game/piston/world.js';
+import {CIRCUITS} from '@site/game/sim.js';
+import {path} from '@site/game/path.js';
+import {Real} from '@site/game/piston/real.js';
+import {lit} from '@site/game/piston/mat.js';
+import RUN from './run.json';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), C = CIRCUITS.piston, {place, mod} = path(C), SIZE = 1.5, X = window.X = {};
+const wr = a => Math.atan2(Math.sin(a), Math.cos(a)), dirAt = s => { const a = place(s + .6), b = place(s - .6); return Math.atan2(-(a.x - b.x), -(a.z - b.z)); }, bend = s => { let k = 0; for (let i = -2; i <= 2; i++) k += wr(dirAt(s + 2.5 + i) - dirAt(s - 1.5 + i)) / 5; return k; };
+window.boot = async (w, h) => {
+  loadKart(await (await fetch('assets/kart.json')).json());
+  const px = new Pixel(document.querySelector('canvas'), {rows: 270}); px.box = () => ({width: w, height: h});
+  const W = await piston.buildWorld(px.r, f => 'assets/piston/' + f, () => {}), film = new Real(px, false, true); film.pace = () => {}; W.pixel?.(false); W.air?.set?.(window.WX || 'sun', true);
+  film.resize = () => { if (film.w !== w) { film.w = w; film.h = h; film.r.setPixelRatio(1); film.r.setSize(w, h, false); film.rt.setSize(w, h); film.a.setSize(w >> 2, h >> 2); film.b.setSize(w >> 2, h >> 2); film.R?.size?.(w, h); } return true; };
+  const look = o => ({...defaults({color: 'silver'}), finish: 'gloss', ...o}), mk = (n, l) => { const k = new Kart(n, look(l)); k.scale.setScalar(SIZE); k.rotation.order = 'YXZ'; const seen = new Set(); k.traverse(o => { if (o.material?.isMeshStandardMaterial && !seen.has(o.material)) { seen.add(o.material); lit(o.material, {key: 'kart'}); } }); W.scene.add(k); return k; };
+  const me = mk('', {base: '#FF5A1F', line: 'twin', lineColor: '#FFD93B', rim: '#FFD93B'}), foe = mk('', {base: '#1E6BFF', line: 'center', lineColor: '#FFFFFF', helmet: '#FFFFFF', helmetColor: '#1E6BFF'});
+  me.head.visible = me.steerW.visible = false; me.body.children.forEach((o, i) => { if (i > 5 && o.isMesh) o.visible = false; if (i === 5) o.visible = false; }); me.glow.visible = foe.glow.visible = false; const cam = new THREE.PerspectiveCamera(74, w / h, .06, 1500); cam.userData.shift = [0, 0]; Object.assign(X, {W, film, cam, me, foe, THREE});
+  const at = (k, s, t, v, lean) => { const off = k.off = 0, p = place(s, off, .06), a = place(s + 1.2), b = place(s - .3); k.position.copy(p); const d = Math.atan2(-(a.x - b.x), -(a.z - b.z)), st = bend(s); k.rotation.set(Math.atan2(a.y - b.y, Math.hypot(a.x - b.x, a.z - b.z)), d + st * .25, 0); k.body.position.y = Math.abs(Math.sin(t * 31)) * .006 * v / 25; k.body.rotation.z = -st * .10; k.body.rotation.x = lean; k.drive(s * 2.5 / SIZE, Math.max(-1, Math.min(1, st * 2.2))); return st; };
+  window.shot = (t, draw = true) => { const i = Math.min(RUN.length - 1, Math.max(0, Math.round(t * 30))), [s, v, br, gas] = RUN[i], st = at(me, s, t, v, br * .05 - gas * .03), g = RUN[i][4]; foe.visible = g > 0; if (g > 0) at(foe, s + g, t, v, br * .04);
+    me.updateMatrixWorld(true); const e = X.E || [0, .74, .12, .42, -1.3, 72]; cam.position.copy(me.body.localToWorld(V(e[0] + st * .05, e[1] + Math.sin(t * 47) * .0015, e[2]))); const ahead = place(s + 7, 0, 0), l = me.body.localToWorld(V(0, e[3], e[4])), dir = l.clone().sub(cam.position).normalize(), to = ahead.clone().sub(cam.position).normalize(); to.y = dir.y; dir.lerp(to, .55).normalize(); cam.up.set(0, 1, 0).addScaledVector(V(1, 0, 0).applyQuaternion(me.quaternion), st * .12); cam.fov = e[5] + (v - 24) * .5; cam.aspect = w / h; cam.lookAt(cam.position.clone().add(dir)); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    W.update(1 / 30, 40 + t, cam.position, me.position, {i: mod(Math.floor(s)), v, vx: 0, vz: 0}); if (!draw) return 1; const m = film.mix.uniforms; if (W.air) { m.e.value = W.air.exp ?? 1; m.warm.value = W.air.warm ?? 0; } m.speed.value = Math.max(0, (v - 20) / 10) * .5; film.render(W.scene, cam); return [document.querySelector('canvas').toDataURL('image/jpeg', .95).split(',')[1], [st, v]]; };
+  return Object.keys(W);
+};
