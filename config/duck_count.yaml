@@ -1,0 +1,18 @@
+# Reel "Count the blue karts": a counting test; one of the other drivers is a rubber duck and most people will miss it.
+fps: 30
+voice:
+  gemini_voice: Orus
+  take: fl_duck_count
+  profile: |-
+    AUDIO PROFILE: A playful race commentator, a man with a warm, slightly gravelly voice, hiding a joke.
+    THE SCENE: He gives the viewer a counting test while a pack of karts rushes past, and he already knows what they will miss.
+    DIRECTOR'S NOTES:
+    - Fast, clear, teasing. Never read-aloud.
+    - No music, no effects. Read every word exactly as written. Accent: General American.
+  gap: {a1: .10, b1: .45, b2: .45, c1: .45, e1: .45, e2: .2}
+  lines:
+    - {id: a1, group: A, shot: count, text: "Count the blue karts. Don't blink!", note: "A quick challenge."}
+    - {id: b1, group: A, shot: answer, text: "Nine! Easy, right?", note: "Praising, fast."}
+    - {id: c1, group: A, shot: duck, text: "Then how did you miss... the duck?", note: "Slow, teasing, a tiny pause before the duck."}
+    - {id: e1, group: A, shot: front, text: "He's been racing the whole time.", note: "Dead serious."}
+    - {id: e2, group: A, shot: front, text: "Send it to someone who'll miss him too.", note: "Amused."}
